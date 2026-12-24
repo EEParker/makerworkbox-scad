@@ -1,0 +1,25 @@
+[package]
+name = "makerworkbox-scad-desktop"
+description = "Desktop app for OpenSCAD models"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+notify = "8"
+percent-encoding = "2"
+scad-engine = { path = "../crates/scad-engine" }
+scad-mcp = { path = "../crates/scad-mcp" }
+scad-project = { path = "../crates/scad-project" }
+scad-service = { path = "../crates/scad-service" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+
+[dev-dependencies]
+tempfile = "3"

@@ -1,0 +1,10 @@
+{
+ "kind": "empty",
+ "log": [
+  "WARNING: Can't open library 'inc/missing.scad'. in file use_semantics.scad, line 5",
+  "WARNING: Can't find include file 'inc/missing2.scad'. in file use_semantics.scad, line 6",
+  "WARNING: Ignoring unknown variable \"libvar\" in file use_semantics.scad, line 3",
+  "WARNING: Ignoring unknown variable \"$libspecial\" in file inc/lib.scad, line 3",
+  "Current top level object is empty."
+ ]
+}

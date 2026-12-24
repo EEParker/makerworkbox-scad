@@ -1,0 +1,8 @@
+import(file = "shape.svg", origin = [0, 0], dpi = 72, scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+multmatrix([[1, 0, 0, 40], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	import(file = "shape.svg", origin = [0, 0], dpi = 72, scale = 1, center = true, convexity = 1, $fn = 12, $fa = 12, $fs = 2);
+}
+multmatrix([[1, 0, 0, 80], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	import(file = "shape.svg", origin = [0, 0], dpi = 72, scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+}
+

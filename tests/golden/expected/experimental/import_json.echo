@@ -1,0 +1,7 @@
+ECHO: { a = 1; b = [1, 2.5, "x", undef, true]; c = { d = "é"; }; }
+WARNING: Experimental builtin function 'is_object' is not enabled in file import_json.scad, line 1
+WARNING: Ignoring unknown function 'is_object' in file import_json.scad, line 1
+ECHO: 1, [1, 2.5, "x", undef, true], "é", undef, undef, 3
+ECHO: "a", 1
+ECHO: "b", [1, 2.5, "x", undef, true]
+ECHO: "c", { d = "é"; }

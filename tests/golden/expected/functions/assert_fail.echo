@@ -1,0 +1,7 @@
+ECHO: "before"
+ERROR: Assertion '(y < 2)' failed: "too big: 6" in file assert_fail.scad, line 1
+TRACE: called by 'assert' in file assert_fail.scad, line 1
+TRACE: call of 'b(y = 6)' in file assert_fail.scad, line 1
+TRACE: called by 'b' in file assert_fail.scad, line 1
+TRACE: call of 'a(x = 5)' in file assert_fail.scad, line 1
+TRACE: called by 'a' in file assert_fail.scad, line 2

@@ -1,0 +1,2 @@
+WARNING: Problem converting rotate(a=[0, 0, inf]) parameter in file not_finite.scad, line 4
+WARNING: Problem converting rotate(a=[nan, 0, 0]) parameter in file not_finite.scad, line 5

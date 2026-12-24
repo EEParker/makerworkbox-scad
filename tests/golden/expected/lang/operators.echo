@@ -1,0 +1,20 @@
+ECHO: -4, 0.5, 512, 4, -1.41421, nan
+ECHO: 1, -1, 1, 1.5, nan
+ECHO: 5, true, true, false
+ECHO: true, false, true, false, true, false
+ECHO: 1, 3
+WARNING: undefined operation (number < string) in file operators.scad, line 6
+WARNING: undefined operation (string < number) in file operators.scad, line 6
+WARNING: undefined operation (number < bool) in file operators.scad, line 6
+WARNING: undefined operation (undefined < number) in file operators.scad, line 6
+ECHO: true, undef, undef, false, true, undef, true, true, undef, true, false
+WARNING: begin is greater than the end, but step is positive in file operators.scad, line 7
+WARNING: begin is greater than the end, but step is positive in file operators.scad, line 7
+ECHO: false, false, false, true, true, false, false, true, true
+ECHO: [11, 22, 33], [2, 4], [0, 1, 2], [2, 4, 6], [2, 4, 6], [1, 2], [2, 1]
+WARNING: vector*vector requires matching lengths (2 != 3) in file operators.scad, line 9
+ECHO: 32, [17, 39], [23, 34], [[2, 1], [4, 3]], undef
+WARNING: undefined operation (-bool) in file operators.scad, line 10
+ECHO: [-1, 2, [-3]], [1], undef, true, true
+ECHO: 1, 2, 3, undef, undef, undef, 1, undef
+ECHO: true, false, false, 1, nan

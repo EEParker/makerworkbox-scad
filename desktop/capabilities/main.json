@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "What the user interface may ask of the system, besides the commands of the app",
+  "windows": ["main"],
+  "permissions": ["core:event:default", "core:window:allow-set-title", "core:window:allow-destroy"]
+}

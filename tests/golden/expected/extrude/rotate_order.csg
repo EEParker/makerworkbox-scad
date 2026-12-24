@@ -1,0 +1,6 @@
+rotate_extrude(angle = 90, start = 0, convexity = 2, $fn = 4, $fa = 12, $fs = 2) {
+	multmatrix([[1, 0, 0, 2], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+		square(size = [1, 1], center = false);
+	}
+}
+

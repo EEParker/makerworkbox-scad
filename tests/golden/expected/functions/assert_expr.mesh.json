@@ -1,0 +1,7 @@
+{
+ "kind": "empty",
+ "log": [
+  "ERROR: Assertion '(x > 0)' failed: \"neg\" in file assert_expr.scad, line 1",
+  "Current top level object is empty."
+ ]
+}

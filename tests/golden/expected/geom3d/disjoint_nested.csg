@@ -1,0 +1,9 @@
+difference() {
+	sphere($fn = 24, $fa = 12, $fs = 2, r = 10);
+	sphere($fn = 24, $fa = 12, $fs = 2, r = 8);
+}
+sphere($fn = 24, $fa = 12, $fs = 2, r = 3);
+multmatrix([[1, 0, 0, 30], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [2, 2, 2], center = false);
+}
+

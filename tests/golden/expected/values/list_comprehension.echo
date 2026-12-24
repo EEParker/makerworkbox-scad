@@ -1,0 +1,12 @@
+ECHO: [[0, 0], [0, 1], [0, 2], [1, 1], [1, 2], [2, 2]]
+ECHO: [[0, 0], [1, 1], [2, 3], [3, 6], [4, 10]]
+ECHO: [4, 9]
+ECHO: [1, 10, 2, 20, 3, 30]
+ECHO: ["odd", "even", "odd"]
+ECHO: [1, 3, 4, 5]
+ECHO: [1, 2, 2, 4]
+ECHO: [1, 2]
+ECHO: [3, 7]
+WARNING: Ignoring duplicate variable assignment "a" = 9 in file list_comprehension.scad, line 10
+ECHO: [1, 2]
+ECHO: [10, 20, 30]

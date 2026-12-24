@@ -1,0 +1,64 @@
+group() {
+	group() {
+		group() {
+			group() {
+				cube(size = [1, 1, 1], center = false);
+				cube(size = [2, 2, 2], center = false);
+			}
+		}
+	}
+}
+group() {
+	group();
+}
+group() {
+	group();
+}
+group() {
+	group() {
+		sphere($fn = 0, $fa = 12, $fs = 2, r = 1);
+	}
+}
+group();
+group();
+group();
+group() {
+	group();
+}
+group() {
+	group();
+}
+group() {
+	group();
+}
+group() {
+	cube(size = [3, 3, 3], center = false);
+}
+group() {
+	group() {
+		multmatrix([[1, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+			cube(size = [1, 1, 1], center = false);
+		}
+	}
+}
+group() {
+	group();
+}
+multmatrix([[1, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	multmatrix([[0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+		cube(size = [1, 1, 1], center = false);
+	}
+	sphere($fn = 0, $fa = 12, $fs = 2, r = 2);
+}
+cube(size = [1, 1, 1], center = false);
+cube(size = [2, 2, 2], center = false);
+union() {
+	cube(size = [3, 3, 3], center = false);
+}
+color([1, 0, 0, 1]) {
+	cube(size = [1, 1, 1], center = false);
+	color([0, 0, 1, 1]) {
+		cube(size = [2, 2, 2], center = false);
+	}
+}
+

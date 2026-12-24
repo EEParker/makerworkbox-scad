@@ -1,0 +1,47 @@
+WARNING: Ignoring unknown variable "b" in file scoping.scad, line 3
+ECHO: "lm", 10, 12, 4
+WARNING: Ignoring unknown variable "libv" in file scoping.scad, line 2
+ECHO: 11, undef, 12
+ECHO: "lm", 10, 12, 4
+ECHO: "lm", 10, 5, 4
+ECHO: "lm", 10, 12, 7
+ECHO: undef, 3
+ECHO: 9, 5
+ECHO: 1, 9
+ECHO: 3, 1, "r"
+WARNING: Children index (5) out of bounds (3 children) in file scoping.scad, line 4
+WARNING: Children index (-1) out of bounds (3 children) in file scoping.scad, line 4
+ECHO: 8
+ECHO: 8
+ECHO: 1, 3
+ECHO: 2, 3
+ECHO: 5, 5
+ECHO: "x"
+ECHO: a = 1, "b", c = [1]
+ECHO: 
+ECHO: 50
+ECHO: 100000
+WARNING: Ignoring unknown variable "$children" in file scoping.scad, line 11
+ECHO: 12, 12, 2, 0, [55, 0, 25], [0, 0, 0], 140, 22.5, true, undef
+WARNING: Ignoring unknown variable "$undefd" in file scoping.scad, line 11
+ECHO: undef
+WARNING: Ignoring radius variable "r" as diameter "d" is defined too. in file scoping.scad, line 12
+WARNING: Cylinder parameters ambiguous in file scoping.scad, line 12
+WARNING: Unable to convert cube(size="a", ...) parameter to a number or a vec3 of numbers in file scoping.scad, line 12
+WARNING: Unable to convert cube(size=[1, 2], ...) parameter to a number or a vec3 of numbers in file scoping.scad, line 12
+WARNING: Unable to convert points = undef to a vector of coordinates in file scoping.scad, line 12
+WARNING: Unable to convert points[0] = [1] to a vec2 of numbers in file scoping.scad, line 12
+WARNING: Unable to convert translate(undef) parameter to a vec3 or vec2 of numbers in file scoping.scad, line 13
+WARNING: Unable to convert translate(1) parameter to a vec3 or vec2 of numbers in file scoping.scad, line 13
+WARNING: Unable to convert translate([1, 2, 3, 4]) parameter to a vec3 or vec2 of numbers in file scoping.scad, line 13
+WARNING: Unable to convert translate("a") parameter to a vec3 or vec2 of numbers in file scoping.scad, line 13
+WARNING: Problem converting rotate(a="a") parameter in file scoping.scad, line 13
+WARNING: Unable to convert scale("a") parameter to a number, a vec3 or vec2 of numbers or a number in file scoping.scad, line 13
+WARNING: Unable to convert mirror(undef) parameter to a vec3 or vec2 of numbers in file scoping.scad, line 13
+WARNING: Unable to parse color "nocolor" in file scoping.scad, line 14
+For a list of valid color names, see the <a href="open-window://colorlist"><b>Color List</b></a> window.
+WARNING: color() expects numbers between 0.0 and 1.0. Value of 2.0 is out of range in file scoping.scad, line 14
+WARNING: color() expects numbers between 0.0 and 1.0. Value of 3.0 is out of range in file scoping.scad, line 14
+WARNING: color() expects alpha between 0.0 and 1.0. Value of 2.0 is out of range in file scoping.scad, line 14
+WARNING: Unable to parse color "#f" in file scoping.scad, line 14
+For a list of valid color names, see the <a href="open-window://colorlist"><b>Color List</b></a> window.

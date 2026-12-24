@@ -1,0 +1,48 @@
+{
+  "name": "makerworkbox-scad-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:desktop": "tsc --noEmit && vite build --mode desktop --outDir dist-desktop",
+    "desktop": "cd ../desktop && tauri",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "format": "prettier --write src tests vite.config.ts"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.4",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "@lezer/highlight": "^1.2.5",
+    "@tauri-apps/api": "^2.13.0",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "three-mesh-bvh": "^0.10.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,39 @@
+rotate_extrude(angle = 360, start = 180, convexity = 2, $fn = 24, $fa = 12, $fs = 2) {
+	multmatrix([[1, 0, 0, 5], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+		circle($fn = 12, $fa = 12, $fs = 2, r = 2);
+	}
+}
+multmatrix([[1, 0, 0, 20], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	rotate_extrude(angle = 90, start = 0, convexity = 2, $fn = 24, $fa = 12, $fs = 2) {
+		multmatrix([[1, 0, 0, 5], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+			square(size = [2, 2], center = false);
+		}
+	}
+}
+multmatrix([[1, 0, 0, 40], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	rotate_extrude(angle = -45, start = 0, convexity = 2, $fn = 0, $fa = 12, $fs = 2) {
+		multmatrix([[1, 0, 0, 3], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+			square(size = [2, 2], center = false);
+		}
+	}
+}
+multmatrix([[1, 0, 0, 60], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	rotate_extrude(angle = 360, start = 180, convexity = 2, $fn = 0, $fa = 12, $fs = 2) {
+		square(size = [3, 2], center = false);
+	}
+}
+multmatrix([[1, 0, 0, 80], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	rotate_extrude(angle = 360, start = 0, convexity = 2, $fn = 0, $fa = 12, $fs = 2) {
+		multmatrix([[1, 0, 0, 2], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+			square(size = [1, 1], center = false);
+		}
+	}
+}
+multmatrix([[1, 0, 0, 100], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	rotate_extrude(angle = 120, start = 30, convexity = 2, $fn = 36, $fa = 12, $fs = 2) {
+		multmatrix([[1, 0, 0, 4], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+			square(size = [1, 1], center = false);
+		}
+	}
+}
+

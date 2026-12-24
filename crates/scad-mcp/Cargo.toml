@@ -1,0 +1,25 @@
+[package]
+name = "scad-mcp"
+description = "Lets AI assistants read, change, run and look at OpenSCAD projects"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64 = "0.22"
+rmcp = { version = "3.17", default-features = false, features = ["macros", "server", "transport-io"] }
+scad-check = { path = "../scad-check" }
+scad-engine = { path = "../scad-engine" }
+scad-format = { path = "../scad-format" }
+scad-language = { path = "../scad-language" }
+scad-project = { path = "../scad-project" }
+scad-service = { path = "../scad-service" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread"] }
+
+[dev-dependencies]
+rmcp = { version = "3.17", default-features = false, features = ["client"] }
+tempfile = "3"
+tokio = { version = "1", features = ["macros"] }

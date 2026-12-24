@@ -1,0 +1,8 @@
+{
+ "kind": "empty",
+ "log": [
+  "DEPRECATED: Variable names starting with digits (\"2x\") will be removed in future releases. in file lexer_odd.scad, line 1",
+  "DEPRECATED: Variable names starting with digits (\"2x\") will be removed in future releases. in file lexer_odd.scad, line 2",
+  "Current top level object is empty."
+ ]
+}

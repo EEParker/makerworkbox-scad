@@ -1,0 +1,7 @@
+{
+ "kind": "empty",
+ "log": [
+  "WARNING: Invalid entry in search vector at index 0, required number of values in the entry: 1. Invalid entry: \"abc\" in file values/search_tables.scad, line 3",
+  "Current top level object is empty."
+ ]
+}

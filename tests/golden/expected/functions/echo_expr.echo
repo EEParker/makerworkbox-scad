@@ -1,0 +1,6 @@
+ECHO: "dbg", x = 4
+ECHO: 8
+ECHO: 5, 2
+ECHO: 
+ECHO: 3
+ECHO: "e"

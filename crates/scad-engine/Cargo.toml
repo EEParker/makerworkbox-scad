@@ -1,0 +1,21 @@
+[package]
+name = "scad-engine"
+description = "OpenSCAD-compatible modelling engine: source text in, geometry and files out"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["fonts"]
+# Embeds the Liberation fonts, about 4 MB.
+fonts = []
+
+[dependencies]
+scad-eval = { path = "../scad-eval" }
+scad-geom = { path = "../scad-geom" }
+scad-syntax = { path = "../scad-syntax" }
+serde_json = "1"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+fontdb = { version = "0.24", default-features = false, features = ["std", "fs", "memmap", "fontconfig"] }

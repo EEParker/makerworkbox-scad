@@ -1,0 +1,33 @@
+WARNING: undefined operation (number + string) in file undef_propagation.scad, line 11
+WARNING: undefined operation (undefined + number) in file undef_propagation.scad, line 1
+WARNING: undefined operation (undefined * number) in file undef_propagation.scad, line 1
+WARNING: undefined operation (-undefined) in file undef_propagation.scad, line 1
+ECHO: undef, undef, undef, true, false, true, 2
+WARNING: len() parameter could not be converted: argument 0: expected string, found undefined (undef) in file undef_propagation.scad, line 2
+WARNING: len() parameter could not be converted: argument 0: expected string, found number (5) in file undef_propagation.scad, line 2
+ECHO: undef, undef, undef, undef, undef, 2, 2
+WARNING: undefined operation (vector + undefined) in file undef_propagation.scad, line 3
+WARNING: undefined operation (string + number) in file undef_propagation.scad, line 3
+WARNING: undefined operation (vector + number) in file undef_propagation.scad, line 3
+ECHO: undef, [2, undef], [2, undef], undef, undef
+WARNING: Ignoring unknown variable "nosuch" in file undef_propagation.scad, line 4
+WARNING: Ignoring unknown variable "nosuch" in file undef_propagation.scad, line 4
+WARNING: undefined operation (undefined + number) in file undef_propagation.scad, line 4
+ECHO: undef, undef
+WARNING: Ignoring unknown function 'nofn' in file undef_propagation.scad, line 5
+ECHO: undef
+ECHO: "undef", [undef, 1], [1, undef], [], [1, 2, [3], "x"]
+WARNING: sqrt() parameter could not be converted: argument 0: expected number, found undefined (undef) in file undef_propagation.scad, line 7
+WARNING: max() parameter could not be converted: argument 0: expected number, found undefined (undef) in file undef_propagation.scad, line 7
+WARNING: sin() parameter could not be converted: argument 0: expected number, found undefined (undef) in file undef_propagation.scad, line 7
+WARNING: round() parameter could not be converted: argument 0: expected number, found string ("x") in file undef_propagation.scad, line 7
+ECHO: undef, undef, undef, undef
+ECHO: undef, undef, undef, undef, undef
+WARNING: Ignoring unknown variable "sin" in file undef_propagation.scad, line 9
+ECHO: true, true, false, true, false, true, true, false, true
+WARNING: Can't call function on number in file undef_propagation.scad, line 10
+WARNING: Can't call function on string in file undef_propagation.scad, line 10
+WARNING: Ignoring unknown function 'a' in file undef_propagation.scad, line 10
+ECHO: undef, undef, undef
+ECHO: undef
+ECHO: [2], [1, -2, 3]

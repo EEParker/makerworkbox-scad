@@ -1,0 +1,14 @@
+text(text = "Hello", size = 10, spacing = 1, font = "", direction = "ltr", language = "en", script = "Latn", halign = "default", valign = "default", $fn = 0, $fa = 12, $fs = 2);
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 20], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	text(text = "Ag", size = 20, spacing = 1, font = "Liberation Sans:style=Bold", direction = "ltr", language = "en", script = "Latn", halign = "default", valign = "default", $fn = 0, $fa = 12, $fs = 2);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 60], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	text(text = "mid", size = 10, spacing = 1, font = "", direction = "ltr", language = "en", script = "Latn", halign = "center", valign = "center", $fn = 0, $fa = 12, $fs = 2);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 80], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	text(text = "sp", size = 10, spacing = 2, font = "", direction = "ltr", language = "en", script = "Latn", halign = "default", valign = "default", $fn = 8, $fa = 12, $fs = 2);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 100], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	text(text = "äß€", size = 10, spacing = 1, font = "", direction = "ltr", language = "en", script = "Latn", halign = "right", valign = "top", $fn = 0, $fa = 12, $fs = 2);
+}
+

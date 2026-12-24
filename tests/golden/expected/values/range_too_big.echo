@@ -1,0 +1,3 @@
+ECHO: 100000
+WARNING: Bad range parameter in for statement: too many elements (10000001) in file range_too_big.scad, line 3
+ECHO: []

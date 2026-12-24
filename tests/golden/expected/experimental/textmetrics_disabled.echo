@@ -1,0 +1,9 @@
+WARNING: Experimental builtin function 'textmetrics' is not enabled in file textmetrics_disabled.scad, line 1
+WARNING: Ignoring unknown function 'textmetrics' in file textmetrics_disabled.scad, line 1
+WARNING: Experimental builtin function 'textmetrics' is not enabled in file textmetrics_disabled.scad, line 1
+WARNING: Ignoring unknown function 'textmetrics' in file textmetrics_disabled.scad, line 1
+ECHO: undef
+ECHO: undef, undef, undef, undef
+WARNING: Experimental builtin function 'fontmetrics' is not enabled in file textmetrics_disabled.scad, line 1
+WARNING: Ignoring unknown function 'fontmetrics' in file textmetrics_disabled.scad, line 1
+ECHO: undef

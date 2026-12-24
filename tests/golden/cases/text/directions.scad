@@ -1,0 +1,1 @@
+text("abc",direction="ttb"); translate([50,0]) text("abc",direction="rtl"); translate([100,0]) text("fi",language="en",script="latin"); translate([150,0]) text("AV"); translate([200,0]) text("",size=5);

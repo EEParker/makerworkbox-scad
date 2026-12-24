@@ -1,0 +1,1 @@
+color("red") cube(2); color([0,1,0,0.5]) translate([5,0,0]) cube(2); render(convexity=4) translate([10,0,0]) difference(){cube(2);cube(1);} color("#0000ff80") translate([15,0,0]) cube(1); color("blue",0.3) translate([20,0,0]) color("red") cube(1);

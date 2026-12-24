@@ -1,0 +1,30 @@
+# A workspace of its own: it needs a patched copy of `manifold3d-sys`, which the native build does not.
+# Build with tools/build-wasm.ps1.
+[workspace]
+
+[package]
+name = "scad-wasm"
+description = "The engine for browsers and Node, without Emscripten or wasm-bindgen"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-2.0-or-later"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+manifold3d = { version = "0.5.1", default-features = false, features = ["unstable-wasm-uu"] }
+scad-engine = { path = "../crates/scad-engine", default-features = false }
+scad-service = { path = "../crates/scad-service", default-features = false }
+serde_json = "1"
+
+[patch.crates-io]
+manifold3d-sys = { path = "../target/patched/manifold3d-sys" }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+panic = "abort"
+strip = true

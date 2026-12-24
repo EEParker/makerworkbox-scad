@@ -1,0 +1,20 @@
+difference() {
+	cube(size = [20, 20, 20], center = true);
+	sphere($fn = 48, $fa = 12, $fs = 2, r = 12);
+	cylinder($fn = 24, $fa = 12, $fs = 2, h = 50, r1 = 4, r2 = 4, center = true);
+}
+multmatrix([[1, 0, 0, 40], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	intersection() {
+		cube(size = [15, 15, 15], center = true);
+		sphere($fn = 48, $fa = 12, $fs = 2, r = 10);
+	}
+}
+multmatrix([[1, 0, 0, 80], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	union() {
+		cube(size = [10, 10, 10], center = false);
+		multmatrix([[1, 0, 0, 5], [0, 1, 0, 5], [0, 0, 1, 5], [0, 0, 0, 1]]) {
+			cube(size = [10, 10, 10], center = false);
+		}
+	}
+}
+

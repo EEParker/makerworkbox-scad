@@ -1,0 +1,1 @@
+sphere(5); translate([20,0,0]) sphere(5,$fn=7); translate([40,0,0]) sphere(5,$fn=8); translate([60,0,0]) cylinder(h=5,r1=1,r2=5); translate([80,0,0]) cylinder(h=5,d=3,$fs=0.2,$fa=3); translate([100,0,0]) sphere(0.5); translate([120,0,0]) sphere(d=4,$fn=5);

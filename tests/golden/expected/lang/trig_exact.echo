@@ -1,0 +1,21 @@
+ECHO: true, true, true, true, true, true, true
+ECHO: true, true, true, true, true, true, true
+ECHO: true, true, inf, -inf, true, true, false, true
+ECHO: true, true, true, true, 180, nan, true, true, 90
+ECHO: -0.984808, nan, nan, true
+ECHO: 1, -1, 2, 3, -3, 0, -1, -1, 0, 4
+ECHO: nan, -inf, nan, 2, 3, 1.41421, nan, 1, 2.71828
+WARNING: Incorrect arguments to norm() in file trig_exact.scad, line 8
+WARNING: Invalid vector size of parameter for cross() in file trig_exact.scad, line 8
+ECHO: 5, 0, undef, [0, 0, 1], -2, undef
+WARNING: min() number of parameters does not match: expected at least 1 vector element, found 0 in file trig_exact.scad, line 9
+WARNING: min() parameter could not be converted: argument 0: expected number, found string ("a") in file trig_exact.scad, line 9
+WARNING: max() parameter could not be converted: argument 1: expected number, found string ("a") in file trig_exact.scad, line 9
+WARNING: min() number of parameters does not match: expected at least 1, found 0 in file trig_exact.scad, line 9
+ECHO: undef, 1, 3, undef, undef, undef
+WARNING: sin() parameter could not be converted: argument 0: expected number, found string ("a") in file trig_exact.scad, line 10
+WARNING: sqrt() parameter could not be converted: argument 0: expected number, found vector ([4]) in file trig_exact.scad, line 10
+WARNING: abs() number of parameters does not match: expected 1, found 0 in file trig_exact.scad, line 10
+WARNING: sin() number of parameters does not match: expected 1, found 2 in file trig_exact.scad, line 10
+WARNING: floor() parameter could not be converted: argument 0: expected number, found undefined (undef) in file trig_exact.scad, line 10
+ECHO: undef, undef, undef, undef, undef

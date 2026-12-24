@@ -1,0 +1,4 @@
+linear_extrude(height = 2, $fn = 0, $fa = 12, $fs = 2) {
+	polygon(points = [[0, 0], [3, 0], [0, 3]], paths = undef, convexity = 1);
+}
+

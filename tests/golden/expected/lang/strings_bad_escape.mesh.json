@@ -1,0 +1,9 @@
+{
+ "kind": "empty",
+ "log": [
+  "WARNING: Undefined escape sequence in file strings_bad_escape.scad, line 1",
+  "WARNING: Undefined escape sequence in file strings_bad_escape.scad, line 1",
+  "WARNING: Undefined escape sequence in file strings_bad_escape.scad, line 1",
+  "Current top level object is empty."
+ ]
+}

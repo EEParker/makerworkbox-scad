@@ -1,0 +1,27 @@
+{
+ "kind": "empty",
+ "log": [
+  "WARNING: undefined operation (number + string) in file undef_propagation.scad, line 11",
+  "WARNING: undefined operation (undefined + number) in file undef_propagation.scad, line 1",
+  "WARNING: undefined operation (undefined * number) in file undef_propagation.scad, line 1",
+  "WARNING: undefined operation (-undefined) in file undef_propagation.scad, line 1",
+  "WARNING: len() parameter could not be converted: argument 0: expected string, found undefined (undef) in file undef_propagation.scad, line 2",
+  "WARNING: len() parameter could not be converted: argument 0: expected string, found number (5) in file undef_propagation.scad, line 2",
+  "WARNING: undefined operation (vector + undefined) in file undef_propagation.scad, line 3",
+  "WARNING: undefined operation (string + number) in file undef_propagation.scad, line 3",
+  "WARNING: undefined operation (vector + number) in file undef_propagation.scad, line 3",
+  "WARNING: Ignoring unknown variable \"nosuch\" in file undef_propagation.scad, line 4",
+  "WARNING: Ignoring unknown variable \"nosuch\" in file undef_propagation.scad, line 4",
+  "WARNING: undefined operation (undefined + number) in file undef_propagation.scad, line 4",
+  "WARNING: Ignoring unknown function 'nofn' in file undef_propagation.scad, line 5",
+  "WARNING: sqrt() parameter could not be converted: argument 0: expected number, found undefined (undef) in file undef_propagation.scad, line 7",
+  "WARNING: max() parameter could not be converted: argument 0: expected number, found undefined (undef) in file undef_propagation.scad, line 7",
+  "WARNING: sin() parameter could not be converted: argument 0: expected number, found undefined (undef) in file undef_propagation.scad, line 7",
+  "WARNING: round() parameter could not be converted: argument 0: expected number, found string (\"x\") in file undef_propagation.scad, line 7",
+  "WARNING: Ignoring unknown variable \"sin\" in file undef_propagation.scad, line 9",
+  "WARNING: Can't call function on number in file undef_propagation.scad, line 10",
+  "WARNING: Can't call function on string in file undef_propagation.scad, line 10",
+  "WARNING: Ignoring unknown function 'a' in file undef_propagation.scad, line 10",
+  "Current top level object is empty."
+ ]
+}

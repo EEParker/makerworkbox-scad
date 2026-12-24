@@ -1,0 +1,1 @@
+cube(1); translate([1,0,0]) cube(1); translate([3,0,0]){cube(1);translate([1,1,0])cube(1);} translate([6,0,0]){cube(1);translate([1,1,1])cube(1);} translate([9,0,0]) difference(){cube(2);translate([0,0,1])cube(2);}

@@ -1,0 +1,20 @@
+WARNING: "a" was assigned on line 2 but was overwritten in file hoisting.scad, line 4
+WARNING: "z" was assigned on line 7 but was overwritten in file hoisting.scad, line 7
+WARNING: Ignoring unknown variable "d" in file hoisting.scad, line 6
+ECHO: "global before", 5
+ECHO: 5, 6
+ECHO: undef, 7
+ECHO: "in m", 2
+ECHO: "in m2", 2
+ECHO: "inner", 99
+ECHO: "outer", 5
+ECHO: "brace scope q", 3
+ECHO: "q leaks", 3
+WARNING: Parameter "x" is overwritten with a literal in file hoisting.scad, line 10
+ECHO: "default", 8
+ECHO: "literal overrides param", 8
+ECHO: 6
+ECHO: 6
+ECHO: 0
+ECHO: 2
+ECHO: 4

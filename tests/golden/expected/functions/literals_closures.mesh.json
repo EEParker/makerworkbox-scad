@@ -1,0 +1,8 @@
+{
+ "kind": "empty",
+ "log": [
+  "WARNING: Ignoring unknown variable \"named\" in file literals_closures.scad, line 6",
+  "WARNING: Can't call function on undefined in file literals_closures.scad, line 10",
+  "Current top level object is empty."
+ ]
+}

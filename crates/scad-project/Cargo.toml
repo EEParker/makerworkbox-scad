@@ -1,0 +1,13 @@
+[package]
+name = "scad-project"
+description = "A folder of OpenSCAD files that nothing can reach out of"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+scad-engine = { path = "../scad-engine" }
+
+[dev-dependencies]
+tempfile = "3"

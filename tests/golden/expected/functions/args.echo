@@ -1,0 +1,17 @@
+WARNING: argument "a" overrides positional argument in file args.scad, line 2
+WARNING: Too many unnamed arguments supplied in file args.scad, line 2
+WARNING: variable "z" not specified as parameter in file args.scad, line 2
+WARNING: argument "a" supplied more than once in file args.scad, line 2
+ECHO: [undef, 2, undef], [1, 2, undef], [1, undef, undef], [1, 2, 3], [9, 2, undef], [1, 5, 2], [1, 2, 3], [undef, 2, undef], [2, 2, undef]
+ECHO: undef, 2
+ECHO: 2, 1
+WARNING: Too many unnamed arguments supplied in file args.scad, line 3
+ECHO: 1, 2
+WARNING: variable "q" not specified as parameter in file args.scad, line 3
+ECHO: undef, 2
+ECHO: undef, 2
+WARNING: Ignoring unknown module 'nosuchmodule' in file args.scad, line 4
+WARNING: Too many unnamed arguments supplied in file args.scad, line 4
+ECHO: "module f; separate namespace"
+ECHO: "module f; separate namespace"
+ECHO: 5, [1, 2, undef]

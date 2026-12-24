@@ -1,0 +1,11 @@
+echo(search("a", [["abc", 1]]));
+echo(search("ab", [["abc", 1], ["b", 2], ["bcd", 3]], 0));
+echo(search("a", ["abc", "xa", "a"]));
+echo(search("b", [["abc", 1], ["bc", 3]], 0, 0));
+echo(search(["a"], [["abc", 1]]));
+echo(search("a", [["", 1], ["ab", 2]]));
+echo(search("a", [["x", "abc"], ["y", "b"]], 0, 1));
+echo(search("é", [["éa"], ["e"]]));
+echo(search("a", [["b"], ["ab"], ["a"]], 1), search("ax", [["b"], ["ab"], ["a"]], 0), search("ax", [["b"], ["ab"], ["a"]], 1));
+echo(search("ab", [["a", 1], ["a", 2], ["a", 3], ["b", 4]], 2));
+echo(search("a", [["a"], []]));

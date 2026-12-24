@@ -1,0 +1,102 @@
+{
+ "kind": "3d",
+ "volume": 24.754834,
+ "area": 83.7645021,
+ "bbox": {
+  "min": [
+   -2,
+   -2,
+   -0.5
+  ],
+  "max": [
+   7,
+   11,
+   6
+  ]
+ },
+ "vertices": 56,
+ "triangles": 92,
+ "components": 5,
+ "openEdges": 0,
+ "degenerate": 0,
+ "parts": [
+  {
+   "volume": 13.754834,
+   "triangles": 44,
+   "vertices": 24,
+   "min": [
+    -2,
+    -2,
+    -0.5
+   ],
+   "max": [
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "volume": 1,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    0,
+    0,
+    5
+   ],
+   "max": [
+    1,
+    1,
+    6
+   ]
+  },
+  {
+   "volume": 1,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    0,
+    5,
+    5
+   ],
+   "max": [
+    1,
+    6,
+    6
+   ]
+  },
+  {
+   "volume": 1,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    0,
+    10,
+    5
+   ],
+   "max": [
+    1,
+    11,
+    6
+   ]
+  },
+  {
+   "volume": 8,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    5,
+    0,
+    0
+   ],
+   "max": [
+    7,
+    2,
+    2
+   ]
+  }
+ ],
+ "log": [
+  "   Status:     NoError"
+ ]
+}

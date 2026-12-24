@@ -1,0 +1,11 @@
+{
+  "name": "makerworkbox-scad",
+  "short_name": "makerworkbox-scad",
+  "description": "Design 3D models with code",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9ecf0",
+  "theme_color": "#2f3f9f",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

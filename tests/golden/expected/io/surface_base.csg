@@ -1,0 +1,8 @@
+surface(file = "inc/high.dat", center = false, invert = false);
+multmatrix([[1, 0, 0, 5], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	surface(file = "inc/low.dat", center = false, invert = false);
+}
+multmatrix([[1, 0, 0, 10], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	surface(file = "inc/near.dat", center = false, invert = false);
+}
+

@@ -1,0 +1,13 @@
+[package]
+name = "scad-language"
+description = "Editor support for OpenSCAD source: completion, hover, signatures, outline and reference"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+rustc-hash = "2"
+scad-eval = { path = "../scad-eval" }
+scad-syntax = { path = "../scad-syntax" }
+serde = { version = "1", features = ["derive"] }

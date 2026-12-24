@@ -1,0 +1,7 @@
+ECHO: { a = 1; b = "x"; }, 1, "x", true
+ECHO: { a = 5; b = "x"; c = [1]; }
+ECHO: { k = 1; z = 2; }
+ECHO: { b = "x"; }
+ECHO: true
+ECHO: true
+ECHO: 3

@@ -1,0 +1,13 @@
+projection(cut = false, convexity = 0) {
+	multmatrix([[0.939693, 0.17101, 0.296198, 0], [0, 0.866025, -0.5, 0], [-0.34202, 0.469846, 0.813798, 0], [0, 0, 0, 1]]) {
+		cube(size = [10, 10, 10], center = true);
+	}
+}
+multmatrix([[1, 0, 0, 30], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	projection(cut = true, convexity = 0) {
+		multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 2], [0, 0, 0, 1]]) {
+			sphere($fn = 24, $fa = 12, $fs = 2, r = 5);
+		}
+	}
+}
+

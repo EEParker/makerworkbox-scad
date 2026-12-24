@@ -1,0 +1,9 @@
+minkowski(convexity = 0) {
+	linear_extrude(height = 2, $fn = 0, $fa = 12, $fs = 2) {
+		polygon(points = [[0, 0], [20, 0], [20, 5], [5, 5], [5, 20], [0, 20]], paths = undef, convexity = 1);
+	}
+	multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 0], [0, 0, 0, 1]]) {
+		cylinder($fn = 16, $fa = 12, $fs = 2, h = 1, r1 = 1, r2 = 1, center = false);
+	}
+}
+

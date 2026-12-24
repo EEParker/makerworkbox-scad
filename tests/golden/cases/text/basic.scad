@@ -1,0 +1,1 @@
+text("Hello"); translate([0,20]) text("Ag",size=20,font="Liberation Sans:style=Bold"); translate([0,60]) text("mid",halign="center",valign="center"); translate([0,80]) text("sp",spacing=2,$fn=8); translate([0,100]) text("äß€",halign="right",valign="top");

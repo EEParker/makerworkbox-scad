@@ -1,0 +1,18 @@
+[package]
+name = "scad-lsp"
+description = "Language server for OpenSCAD source"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+lsp-server = "0.10"
+lsp-types = "0.97"
+scad-engine = { path = "../scad-engine" }
+scad-eval = { path = "../scad-eval" }
+scad-format = { path = "../scad-format" }
+scad-language = { path = "../scad-language" }
+scad-project = { path = "../scad-project" }
+serde = "1"
+serde_json = "1"

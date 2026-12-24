@@ -1,0 +1,20 @@
+WARNING: height when specified should be a number in file geometry.scad, line 1
+WARNING: v when specified should be a 3d vector in file geometry.scad, line 1
+WARNING: Ignoring "delta" argument as "r" is defined too. in file geometry.scad, line 3
+WARNING: text(..., text=5) Invalid type: expected string, found number in file geometry.scad, line 4
+WARNING: text(..., text=["a"]) Invalid type: expected string, found vector in file geometry.scad, line 4
+WARNING: Unable to convert points = undef to a vector of coordinates in file geometry.scad, line 6
+DEPRECATED: polyhedron(triangles=[]) will be removed in future releases. Use polyhedron(faces=[]) instead. in file geometry.scad, line 6
+WARNING: Point index 9 is out of bounds (from faces[0][2]) in file geometry.scad, line 6
+WARNING: Ignoring unknown module 'unknown_mod' in file geometry.scad, line 9
+WARNING: $fn negative - setting to 0 in file geometry.scad, line 9
+WARNING: $fs too small - clamping to 0.010000 in file geometry.scad, line 9
+WARNING: $fa too small - clamping to 0.010000 in file geometry.scad, line 9
+WARNING: Unable to convert square(size=[1, 2, 3], ...) parameter to a number or a vec2 of numbers in file geometry.scad, line 9
+WARNING: Unable to convert square(size="a", ...) parameter to a number or a vec2 of numbers in file geometry.scad, line 9
+ECHO: sphere = 5
+ECHO: "a	b\n
+é"
+ECHO: "tab	|nl
+|"
+ECHO: 0.3, 100000, 1e+6, 0.000123457, 12345.7, -1.5e-9, 100000, 1, 1e+15, 1.23457e+11

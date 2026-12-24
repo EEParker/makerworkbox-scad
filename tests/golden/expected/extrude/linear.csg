@@ -1,0 +1,46 @@
+linear_extrude(height = 5, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [4, 4], center = false);
+}
+multmatrix([[1, 0, 0, 10], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 10, twist = 90, $fn = 0, $fa = 12, $fs = 2) {
+		square(size = [4, 4], center = true);
+	}
+}
+multmatrix([[1, 0, 0, 20], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 10, scale = 0.5, $fn = 0, $fa = 12, $fs = 2) {
+		square(size = [4, 4], center = true);
+	}
+}
+multmatrix([[1, 0, 0, 30], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 10, scale = [0, 1], $fn = 0, $fa = 12, $fs = 2) {
+		square(size = [4, 4], center = true);
+	}
+}
+multmatrix([[1, 0, 0, 40], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 10, scale = 0, $fn = 0, $fa = 12, $fs = 2) {
+		square(size = [4, 4], center = true);
+	}
+}
+multmatrix([[1, 0, 0, 50], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 10, center = true, twist = 360, slices = 20, $fn = 0, $fa = 12, $fs = 2) {
+		multmatrix([[1, 0, 0, 2], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+			circle($fn = 12, $fa = 12, $fs = 2, r = 1);
+		}
+	}
+}
+multmatrix([[1, 0, 0, 60], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 10, twist = 180, $fn = 30, $fa = 12, $fs = 2) {
+		square(size = [3, 3], center = false);
+	}
+}
+multmatrix([[1, 0, 0, 70], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 5.19615, v = [ 0.19245, 0.19245, 0.96225], $fn = 0, $fa = 12, $fs = 2) {
+		square(size = [2, 2], center = false);
+	}
+}
+multmatrix([[1, 0, 0, 80], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 5, twist = 45, segments = 16, scale = 2, $fn = 0, $fa = 12, $fs = 2) {
+		square(size = [2, 2], center = true);
+	}
+}
+

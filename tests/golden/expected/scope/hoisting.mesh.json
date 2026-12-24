@@ -1,0 +1,10 @@
+{
+ "kind": "empty",
+ "log": [
+  "WARNING: \"a\" was assigned on line 2 but was overwritten in file hoisting.scad, line 4",
+  "WARNING: \"z\" was assigned on line 7 but was overwritten in file hoisting.scad, line 7",
+  "WARNING: Ignoring unknown variable \"d\" in file hoisting.scad, line 6",
+  "WARNING: Parameter \"x\" is overwritten with a literal in file hoisting.scad, line 10",
+  "Current top level object is empty."
+ ]
+}

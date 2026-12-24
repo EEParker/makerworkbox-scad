@@ -1,0 +1,41 @@
+offset(r = 1, $fn = 0, $fa = 12, $fs = 2) {
+	group() {
+		polygon(points = [[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], paths = undef, convexity = 1);
+	}
+}
+multmatrix([[1, 0, 0, 20], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	offset(r = -1, $fn = 0, $fa = 12, $fs = 2) {
+		group() {
+			polygon(points = [[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], paths = undef, convexity = 1);
+		}
+	}
+}
+multmatrix([[1, 0, 0, 40], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	offset(delta = 1, chamfer = false, $fn = 0, $fa = 12, $fs = 2) {
+		group() {
+			polygon(points = [[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], paths = undef, convexity = 1);
+		}
+	}
+}
+multmatrix([[1, 0, 0, 60], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	offset(delta = 1, chamfer = true, $fn = 0, $fa = 12, $fs = 2) {
+		group() {
+			polygon(points = [[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], paths = undef, convexity = 1);
+		}
+	}
+}
+multmatrix([[1, 0, 0, 80], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	offset(r = 1, $fn = 16, $fa = 12, $fs = 2) {
+		group() {
+			polygon(points = [[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], paths = undef, convexity = 1);
+		}
+	}
+}
+multmatrix([[1, 0, 0, 100], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	offset(delta = -1, chamfer = true, $fn = 0, $fa = 12, $fs = 2) {
+		group() {
+			polygon(points = [[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], paths = undef, convexity = 1);
+		}
+	}
+}
+

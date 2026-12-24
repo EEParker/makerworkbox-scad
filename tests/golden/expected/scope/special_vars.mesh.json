@@ -1,0 +1,43 @@
+{
+ "kind": "3d",
+ "volume": 27,
+ "area": 54,
+ "bbox": {
+  "min": [
+   0,
+   0,
+   0
+  ],
+  "max": [
+   3,
+   3,
+   3
+  ]
+ },
+ "vertices": 8,
+ "triangles": 12,
+ "components": 1,
+ "openEdges": 0,
+ "degenerate": 0,
+ "parts": [
+  {
+   "volume": 27,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    3,
+    3,
+    3
+   ]
+  }
+ ],
+ "log": [
+  "WARNING: Ignoring unknown variable \"$undefined_special\" in file special_vars.scad, line 8",
+  "   Status:     NoError"
+ ]
+}

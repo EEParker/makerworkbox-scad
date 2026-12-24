@@ -1,0 +1,7 @@
+{
+ "kind": "empty",
+ "log": [
+  "ERROR: Recursion detected calling function 'f' in file recursion_infinite_tail.scad, line 1",
+  "Current top level object is empty."
+ ]
+}

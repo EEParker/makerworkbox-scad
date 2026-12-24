@@ -1,0 +1,39 @@
+linear_extrude(height = 20, twist = 90, slices = 12, $fn = 0, $fa = 1, $fs = 1) {
+	group() {
+		difference() {
+			square(size = [20, 20], center = true);
+			circle($fn = 8, $fa = 1, $fs = 1, r = 5);
+		}
+	}
+}
+multmatrix([[1, 0, 0, 40], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 20, twist = -90, slices = 3, $fn = 30, $fa = 12, $fs = 2) {
+		group() {
+			difference() {
+				square(size = [20, 20], center = true);
+				circle($fn = 8, $fa = 12, $fs = 2, r = 5);
+			}
+		}
+	}
+}
+multmatrix([[1, 0, 0, 80], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 20, twist = 90, slices = 12, scale = [2, 0.5], $fn = 0, $fa = 1, $fs = 1) {
+		square(size = [10, 7], center = false);
+	}
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 60], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 20, twist = 30, slices = 2, segments = 0) {
+		difference() {
+			multmatrix([[1, 0, 0, -1], [0, 1, 0, -1], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+				square(size = [10, 10], center = false);
+			}
+			square(size = [8, 8], center = false);
+		}
+	}
+}
+multmatrix([[1, 0, 0, 40], [0, 1, 0, 60], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 10, slices = 2, scale = [1, 0], $fn = 0, $fa = 12, $fs = 2) {
+		polygon(points = [[20, 0], [0, 10], [0, -10]], paths = undef, convexity = 1);
+	}
+}
+

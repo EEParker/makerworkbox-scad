@@ -1,0 +1,80 @@
+cube(size = [1, 1, 1], center = false);
+cube(size = [1, 1, 1], center = false);
+cube(size = [1, -1, 1], center = false);
+cube(size = [-1, -1, -1], center = false);
+sphere($fn = 0, $fa = 12, $fs = 2, r = -1);
+sphere($fn = 0, $fa = 12, $fs = 2, r = 1);
+cylinder($fn = 0, $fa = 12, $fs = 2, h = 1, r1 = 1.5, r2 = 1.5, center = false);
+cylinder($fn = 0, $fa = 12, $fs = 2, h = -1, r1 = 1, r2 = 1, center = false);
+circle($fn = 0, $fa = 12, $fs = 2, r = 2);
+square(size = [1, 1], center = false);
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[0, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([-1, -1, -1, -1]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([2, 0, 0, 1]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([-1, -1, -1, -1]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+polygon(points = [[0, 0], [1, 0]], paths = undef, convexity = 1);
+polygon(points = [], paths = undef, convexity = 1);
+polyhedron(points = [[0, 0, 0]], faces = [], convexity = 1);
+linear_extrude(height = 0, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+linear_extrude(height = 5, $fn = 0, $fa = 12, $fs = 2) {
+	cube(size = [1, 1, 1], center = false);
+}
+offset(r = 1, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+resize(newsize = [0,0,0], auto = [0,0,0], convexity = 0) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+sphere($fn = 0, $fa = 12, $fs = 2, r = 1);
+circle($fn = 0, $fa = 12, $fs = 0.01, r = 1);
+circle($fn = 0, $fa = 0.01, $fs = 2, r = 1);
+import(file = "nosuch.stl", origin = [0, 0], scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+surface(file = "nosuch.dat", center = false, invert = false);
+rotate_extrude(angle = 360, start = 180, convexity = 2, $fn = 0, $fa = 12, $fs = 2) {
+	multmatrix([[1, 0, 0, -1], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+		square(size = [2, 2], center = false);
+	}
+}
+cube(size = [1, 1, 1], center = false);
+union() {
+	cube(size = [1, 1, 1], center = false);
+}
+text(text = "", size = 10, spacing = 1, font = "", direction = "ltr", language = "en", halign = "default", valign = "default", $fn = 0, $fa = 12, $fs = 2);
+hull();
+group() {
+	cube(size = [5, 5, 5], center = false);
+}
+render(convexity = 1);
+intersection() {
+	cube(size = [1, 1, 1], center = false);
+	cube(size = [2, 2, 2], center = false);
+}
+

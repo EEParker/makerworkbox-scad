@@ -1,0 +1,11 @@
+add=function(a,b=10) a+b; echo(add(1), add(1,2), add(b=1,a=5));
+mk=function(n) function(x) x+n; echo(mk(3)(4));
+echo(add, [add], str(add));
+echo((function(x) x*x)(5));
+apply=function(f,v) [for(x=v) f(x)]; echo(apply(function(x) x^2,[1,2,3]));
+function named(x)=x; echo(is_function(named)); 
+a=1; f=function() a; echo(let(a=2) f());
+echo(add==add, add==(function(a,b=10) a+b), !add);
+sin=function(x) "shadow"; echo(sin(0));
+echo((undef)(1));
+ops=[function(x) -x, function(x) x+1]; echo(ops[0](3), ops[1](3));

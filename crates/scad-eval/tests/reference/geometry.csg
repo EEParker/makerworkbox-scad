@@ -1,0 +1,167 @@
+linear_extrude(height = 100, $fn = 0, $fa = 12, $fs = 2);
+linear_extrude(height = 3, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+linear_extrude(height = 3, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+linear_extrude(height = 3, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+linear_extrude(height = 0, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+linear_extrude(height = 3, scale = 0, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+linear_extrude(height = 3, segments = 5, scale = 2, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+linear_extrude(height = 3, v = [ 0.707107, 0, 0.707107], $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+linear_extrude(height = 100, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+linear_extrude(height = 3, twist = 90, $fn = 20, $fa = 12, $fs = 2, convexity = 5) {
+	square(size = [1, 1], center = false);
+}
+linear_extrude(height = 2, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+linear_extrude(height = 5, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+rotate_extrude(angle = 360, start = 180, convexity = 2, $fn = 0, $fa = 12, $fs = 2) {
+	circle($fn = 0, $fa = 12, $fs = 2, r = 1);
+}
+rotate_extrude(angle = 90, start = 0, convexity = 2, $fn = 0, $fa = 12, $fs = 2) {
+	circle($fn = 0, $fa = 12, $fs = 2, r = 1);
+}
+rotate_extrude(angle = -90, start = 0, convexity = 4, $fn = 9, $fa = 12, $fs = 2) {
+	circle($fn = 9, $fa = 12, $fs = 2, r = 1);
+}
+rotate_extrude(angle = 360, start = 0, convexity = 2, $fn = 0, $fa = 12, $fs = 2) {
+	circle($fn = 0, $fa = 12, $fs = 2, r = 1);
+}
+rotate_extrude(angle = 90, start = 45, convexity = 2, $fn = 0, $fa = 12, $fs = 2) {
+	circle($fn = 0, $fa = 12, $fs = 2, r = 1);
+}
+rotate_extrude(angle = 360, start = 180, convexity = 2, $fn = 0, $fa = 12, $fs = 2) {
+	circle($fn = 0, $fa = 12, $fs = 2, r = 1);
+}
+rotate_extrude(angle = 0, start = 0, convexity = 2, $fn = 0, $fa = 12, $fs = 2) {
+	circle($fn = 0, $fa = 12, $fs = 2, r = 1);
+}
+offset(r = 1, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+offset(r = 1, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+offset(delta = -1, chamfer = false, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+offset(r = 1, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+offset(r = 1, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+offset(r = 1, $fn = 0, $fa = 12, $fs = 2) {
+	square(size = [1, 1], center = false);
+}
+text(text = "a", size = 10, spacing = 1, font = "", direction = "ltr", language = "en", script = "Latn", halign = "default", valign = "default", $fn = 0, $fa = 12, $fs = 2);
+text(text = "a", size = 10, spacing = 1, font = "Arial", direction = "ltr", language = "en", script = "Latn", halign = "default", valign = "default", $fn = 0, $fa = 12, $fs = 2);
+text(text = "", size = 10, spacing = 1, font = "", direction = "ltr", language = "en", halign = "default", valign = "default", $fn = 0, $fa = 12, $fs = 2);
+text(text = "", size = 10, spacing = 1, font = "", direction = "ltr", language = "en", halign = "default", valign = "default", $fn = 0, $fa = 12, $fs = 2);
+text(text = "a", size = 10, spacing = 1.5, font = "Liberation Sans:style=Bold", direction = "ttb", language = "de", script = "Arab", halign = "default", valign = "center", $fn = 5, $fa = 12, $fs = 2);
+text(text = "", size = 10, spacing = 1, font = "", direction = "ltr", language = "en", halign = "default", valign = "default", $fn = 0, $fa = 12, $fs = 2);
+projection(cut = false, convexity = 0) {
+	cube(size = [1, 1, 1], center = false);
+}
+projection(cut = false, convexity = 0) {
+	cube(size = [1, 1, 1], center = false);
+}
+projection(cut = false, convexity = 0) {
+	cube(size = [1, 1, 1], center = false);
+}
+render(convexity = 1) {
+	cube(size = [1, 1, 1], center = false);
+}
+render(convexity = 5) {
+	cube(size = [1, 1, 1], center = false);
+}
+resize(newsize = [1,0,3], auto = [1,1,1], convexity = 0) {
+	cube(size = [1, 1, 1], center = false);
+}
+resize(newsize = [1,0,3], auto = [1,0,1], convexity = 3) {
+	cube(size = [1, 1, 1], center = false);
+}
+resize(newsize = [0,0,0], auto = [0,0,0], convexity = 0) {
+	cube(size = [1, 1, 1], center = false);
+}
+resize(newsize = [0,0,0], auto = [0,0,0], convexity = 0) {
+	cube(size = [1, 1, 1], center = false);
+}
+hull();
+hull();
+minkowski(convexity = 0);
+minkowski(convexity = 3) {
+	cube(size = [1, 1, 1], center = false);
+	sphere($fn = 0, $fa = 12, $fs = 2, r = 1);
+}
+fill() {
+	square(size = [1, 1], center = false);
+}
+polyhedron(points = [], faces = [], convexity = 1);
+polyhedron(points = [[0, 0, 0], [1, 0, 0], [0, 1, 0]], faces = [[0, 1, 2]], convexity = 1);
+polyhedron(points = [[0, 0, 0], [1, 0, 0], [0, 1, 0]], faces = [[0, 1, 2]], convexity = 1);
+polyhedron(points = [[0, 0, 0], [1, 0, 0], [0, 1, 0]], faces = [], convexity = 1);
+polyhedron(points = [[0, 0, 0]], faces = [], convexity = 1);
+import(file = "no.stl", origin = [0, 0], scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+import(file = "n.svg", id = "x", layer = "L", origin = [0, 0], dpi = 90, scale = 1, center = true, convexity = 3, $fn = 0, $fa = 12, $fs = 2);
+import(file = "n.dxf", layer = "A", origin = [1, 2], scale = 3, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+import(file = "", origin = [0, 0], scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+surface(file = "no.dat", center = true, invert = true);
+surface(file = "no.png", center = false, invert = false);
+import(file = "no.xyz", origin = [0, 0], scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+import(file = "lib.scad", origin = [0, 0], scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+intersection() {
+	cube(size = [2, 2, 2], center = false);
+	cube(size = [3, 3, 3], center = false);
+	cube(size = [3, 3, 3], center = false);
+	cube(size = [4, 4, 4], center = false);
+}
+intersection();
+group();
+group() {
+	sphere($fn = 5, $fa = 12, $fs = 2, r = 1);
+	sphere($fn = 5, $fa = 12, $fs = 2, r = 2);
+}
+group();
+%group() {
+	cube(size = [1, 1, 1], center = false);
+}
+#multmatrix([[1, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+%	cube(size = [2, 2, 2], center = false);
+}
+group() {
+	cube(size = [2, 2, 2], center = false);
+}
+group() {
+	square(size = [1, 1], center = false);
+	group() {
+		circle($fn = 0, $fa = 12, $fs = 2, r = 1);
+	}
+}
+square(size = [1, 1], center = false);
+circle($fn = 3.5, $fa = 12, $fs = 2, r = 2);
+circle($fn = 0, $fa = 12, $fs = 2, r = 2);
+sphere($fn = 0, $fa = 0.01, $fs = 0.01, r = 2);
+cylinder($fn = 0, $fa = 12, $fs = 2, h = 0, r1 = 1, r2 = 1, center = false);
+circle($fn = 0, $fa = 12, $fs = 2, r = 0);
+square(size = [0, 1], center = false);
+square(size = [1, 1], center = false);
+square(size = [1, 1], center = false);
+

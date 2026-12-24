@@ -1,0 +1,7 @@
+{
+ "kind": "empty",
+ "log": [
+  "WARNING: Integer \"9007199254740993\" cannot be represented precisely in file numbers.scad, line 9",
+  "Current top level object is empty."
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "kind": "empty",
+ "log": [
+  "WARNING: Ignoring unknown module 'inner' in file redefine.scad, line 4",
+  "Current top level object is empty."
+ ]
+}

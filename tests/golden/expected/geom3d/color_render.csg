@@ -1,0 +1,29 @@
+color([1, 0, 0, 1]) {
+	cube(size = [2, 2, 2], center = false);
+}
+color([0, 1, 0, 0.5]) {
+	multmatrix([[1, 0, 0, 5], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+		cube(size = [2, 2, 2], center = false);
+	}
+}
+render(convexity = 4) {
+	multmatrix([[1, 0, 0, 10], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+		difference() {
+			cube(size = [2, 2, 2], center = false);
+			cube(size = [1, 1, 1], center = false);
+		}
+	}
+}
+color([0, 0, 1, 0.501961]) {
+	multmatrix([[1, 0, 0, 15], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+		cube(size = [1, 1, 1], center = false);
+	}
+}
+color([0, 0, 1, 0.3]) {
+	multmatrix([[1, 0, 0, 20], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+		color([1, 0, 0, 1]) {
+			cube(size = [1, 1, 1], center = false);
+		}
+	}
+}
+

@@ -1,0 +1,20 @@
+--- a/build/wasm.rs
++++ b/build/wasm.rs
+@@ -134,7 +134,7 @@
+     }
+ 
+     for bin_dir in &candidates {
+-        let clangpp = bin_dir.join("clang++");
++        let clangpp = bin_dir.join(format!("clang++{}", env::consts::EXE_SUFFIX));
+         if !clangpp.exists() {
+             continue;
+         }
+@@ -623,7 +623,7 @@
+ fn sibling_tool(clangpp: &Path, name: &str) -> PathBuf {
+     clangpp
+         .parent()
+-        .map(|d| d.join(name))
++        .map(|d| d.join(format!("{name}{}", env::consts::EXE_SUFFIX)))
+         .filter(|p| p.exists())
+         .unwrap_or_else(|| PathBuf::from(name))
+ }

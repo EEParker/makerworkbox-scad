@@ -1,0 +1,21 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "desktop"]
+# The desktop app needs the built user interface, so it is built on request.
+default-members = ["crates/*"]
+exclude = ["wasm", "target"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-2.0-or-later"
+publish = false
+
+
+[profile.release]
+lto = "thin"
+strip = true
+
+# The evaluator is recursive; unoptimised frames are too large for deep SCAD recursion.
+[profile.dev]
+opt-level = 1

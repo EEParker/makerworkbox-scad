@@ -1,0 +1,39 @@
+{
+  "$schema": "../app/node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "makerworkbox-scad",
+  "identifier": "com.machinecreators.makerworkbox-scad",
+  "build": {
+    "beforeDevCommand": { "script": "npm run dev -- --mode desktop", "cwd": "../app" },
+    "beforeBuildCommand": { "script": "npm run build:desktop", "cwd": "../app" },
+    "devUrl": "http://localhost:5178",
+    "frontendDist": "../app/dist-desktop"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "makerworkbox-scad",
+        "width": 1400,
+        "height": 880,
+        "minWidth": 480,
+        "minHeight": 360,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "connect-src": "'self' ipc: http://ipc.localhost https://data.jsdelivr.com https://cdn.jsdelivr.net",
+        "img-src": "'self' data: blob:",
+        "style-src": "'self' 'unsafe-inline'"
+      },
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "category": "GraphicsAndDesign",
+    "shortDescription": "Program solid models with the OpenSCAD language",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"]
+  }
+}

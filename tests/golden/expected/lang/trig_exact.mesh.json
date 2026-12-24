@@ -1,0 +1,17 @@
+{
+ "kind": "empty",
+ "log": [
+  "WARNING: Incorrect arguments to norm() in file trig_exact.scad, line 8",
+  "WARNING: Invalid vector size of parameter for cross() in file trig_exact.scad, line 8",
+  "WARNING: min() number of parameters does not match: expected at least 1 vector element, found 0 in file trig_exact.scad, line 9",
+  "WARNING: min() parameter could not be converted: argument 0: expected number, found string (\"a\") in file trig_exact.scad, line 9",
+  "WARNING: max() parameter could not be converted: argument 1: expected number, found string (\"a\") in file trig_exact.scad, line 9",
+  "WARNING: min() number of parameters does not match: expected at least 1, found 0 in file trig_exact.scad, line 9",
+  "WARNING: sin() parameter could not be converted: argument 0: expected number, found string (\"a\") in file trig_exact.scad, line 10",
+  "WARNING: sqrt() parameter could not be converted: argument 0: expected number, found vector ([4]) in file trig_exact.scad, line 10",
+  "WARNING: abs() number of parameters does not match: expected 1, found 0 in file trig_exact.scad, line 10",
+  "WARNING: sin() number of parameters does not match: expected 1, found 2 in file trig_exact.scad, line 10",
+  "WARNING: floor() parameter could not be converted: argument 0: expected number, found undefined (undef) in file trig_exact.scad, line 10",
+  "Current top level object is empty."
+ ]
+}

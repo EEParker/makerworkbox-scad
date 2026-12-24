@@ -1,0 +1,18 @@
+function L(r)=[for(i=r) i];
+echo(L([0:3]), L([0:0.1:0.5]), L([0:0.1:1]), len(L([0:0.1:1])), L([5:-1:1]));
+echo("reversed", L([5:1]));
+echo("reversed step", L([1:-1:5]));
+echo("zero step", L([1:0:1]), L([1:0:5]));
+echo([0:2], [0:0.5:2], [5:1], str([1:2:9]), len([0:5]));
+r=[1:2:9]; echo(r[0],r[1],r[2],r[3], r.begin, r.step, r.end);
+echo(is_list([0:1]), [0:2]==[0:2], [0:2]!=[0:3], [0:2]<[0:3], [0:0.5:2]==[0:0.5:2.2]);
+echo("float drift", L([0:0.1:0.3]), [for(i=[1:0.2:2]) i==2]);
+echo("inf", L([0:1/0]));
+echo("nan", L([0:0/0]), L([undef:3]), L(["a":3]));
+for(i=[3:1]) echo("module for reversed", i);
+for(i=5) echo("scalar iter", i);
+for(i="ab") echo("string iter", i);
+for(i=undef) echo("undef iter", i);
+for(i=[1:2],j=[10,20]) echo(i,j);
+for(i=[0:0.25:1]) echo(i);
+echo(each_test=[each [1:3], each "ab", each [5,6], each 7]);

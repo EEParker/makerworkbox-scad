@@ -1,0 +1,8 @@
+{
+ "kind": "empty",
+ "log": [
+  "WARNING: Experimental builtin function 'is_object' is not enabled in file import_json.scad, line 1",
+  "WARNING: Ignoring unknown function 'is_object' in file import_json.scad, line 1",
+  "Current top level object is empty."
+ ]
+}

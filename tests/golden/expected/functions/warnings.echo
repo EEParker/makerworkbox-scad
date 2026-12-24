@@ -1,0 +1,35 @@
+WARNING: Unable to convert cube(size="a", ...) parameter to a number or a vec3 of numbers in file warnings.scad, line 1
+WARNING: Unable to convert cube(size=[1, 2], ...) parameter to a number or a vec3 of numbers in file warnings.scad, line 1
+WARNING: $fn negative - setting to 0 in file warnings.scad, line 1
+WARNING: $fn negative - setting to 0 in file warnings.scad, line 1
+WARNING: $fn negative - setting to 0 in file warnings.scad, line 1
+WARNING: Ignoring radius variable "r" as diameter "d" is defined too. in file warnings.scad, line 1
+WARNING: $fn negative - setting to 0 in file warnings.scad, line 1
+WARNING: $fn negative - setting to 0 in file warnings.scad, line 2
+WARNING: Ignoring radius variable "r" as diameter "d" is defined too. in file warnings.scad, line 2
+WARNING: Unable to convert square(size=[1], ...) parameter to a number or a vec2 of numbers in file warnings.scad, line 2
+WARNING: Unable to convert translate("a") parameter to a vec3 or vec2 of numbers in file warnings.scad, line 2
+WARNING: Unable to convert translate([1]) parameter to a vec3 or vec2 of numbers in file warnings.scad, line 2
+WARNING: Problem converting rotate(a="a") parameter in file warnings.scad, line 2
+WARNING: Unable to convert scale("q") parameter to a number, a vec3 or vec2 of numbers or a number in file warnings.scad, line 2
+WARNING: Unable to parse color "nocolor" in file warnings.scad, line 3
+WARNING: color() expects numbers between 0.0 and 1.0. Value of 2.0 is out of range in file warnings.scad, line 3
+WARNING: Unable to parse color "#ff00zz" in file warnings.scad, line 3
+WARNING: Unable to convert points = "a" to a vector of coordinates in file warnings.scad, line 4
+WARNING: Point index 1 is out of bounds (from faces[0][1]) in file warnings.scad, line 4
+WARNING: Point index 2 is out of bounds (from faces[0][2]) in file warnings.scad, line 4
+WARNING: $fn negative - setting to 0 in file warnings.scad, line 4
+WARNING: $fn negative - setting to 0 in file warnings.scad, line 4
+WARNING: Ignoring "delta" argument as "r" is defined too. in file warnings.scad, line 5
+WARNING: $fn negative - setting to 0 in file warnings.scad, line 5
+WARNING: $fn negative - setting to 0 in file warnings.scad, line 5
+WARNING: $fs too small - clamping to 0.010000 in file warnings.scad, line 5
+WARNING: $fn negative - setting to 0 in file warnings.scad, line 5
+WARNING: $fa too small - clamping to 0.010000 in file warnings.scad, line 5
+WARNING: $fn negative - setting to 0 in file warnings.scad, line 6
+WARNING: $fn negative - setting to 0 in file warnings.scad, line 6
+WARNING: module cube() does not support child modules in file warnings.scad, line 7
+WARNING: Too many unnamed arguments supplied in file warnings.scad, line 7
+WARNING: Ignoring unknown variable "undefvar" in file warnings.scad, line 7
+ECHO: undef
+WARNING: text(..., text=5) Invalid type: expected string, found number in file warnings.scad, line 7

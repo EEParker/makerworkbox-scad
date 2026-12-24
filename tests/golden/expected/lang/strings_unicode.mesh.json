@@ -1,0 +1,9 @@
+{
+ "kind": "empty",
+ "log": [
+  "WARNING: undefined operation (string + string) in file strings_unicode.scad, line 14",
+  "WARNING: undefined operation (string * number) in file strings_unicode.scad, line 14",
+  "WARNING: undefined operation (-string) in file strings_unicode.scad, line 14",
+  "Current top level object is empty."
+ ]
+}

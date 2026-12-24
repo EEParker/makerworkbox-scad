@@ -1,0 +1,13 @@
+target/
+node_modules/
+dist/
+dist-desktop/
+desktop/gen/
+*.log
+!crates/scad-eval/tests/reference/*.log
+.env
+.env.*
+
+# Notes that are not published
+docs/plans/
+docs/research/

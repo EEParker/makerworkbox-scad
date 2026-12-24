@@ -1,0 +1,18 @@
+difference() {
+	union() {
+		square(size = [10, 10], center = false);
+		multmatrix([[1, 0, 0, 5], [0, 1, 0, 5], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+			circle($fn = 32, $fa = 12, $fs = 2, r = 5);
+		}
+	}
+	multmatrix([[1, 0, 0, 3], [0, 1, 0, 3], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+		square(size = [2, 2], center = false);
+	}
+}
+multmatrix([[1, 0, 0, 20], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	intersection() {
+		square(size = [10, 10], center = true);
+		circle($fn = 16, $fa = 12, $fs = 2, r = 6);
+	}
+}
+

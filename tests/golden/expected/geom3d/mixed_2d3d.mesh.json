@@ -1,0 +1,43 @@
+{
+ "kind": "3d",
+ "volume": 1,
+ "area": 6,
+ "bbox": {
+  "min": [
+   0,
+   0,
+   0
+  ],
+  "max": [
+   1,
+   1,
+   1
+  ]
+ },
+ "vertices": 8,
+ "triangles": 12,
+ "components": 1,
+ "openEdges": 0,
+ "degenerate": 0,
+ "parts": [
+  {
+   "volume": 1,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "log": [
+  "WARNING: Mixing 2D and 3D objects is not supported in file mixed_2d3d.scad, line 1",
+  "WARNING: Ignoring 2D child object for 3D operation in file mixed_2d3d.scad, line 1"
+ ]
+}

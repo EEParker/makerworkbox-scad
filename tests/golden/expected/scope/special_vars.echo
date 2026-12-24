@@ -1,0 +1,17 @@
+ECHO: "s=", 1, 0, true, 0, 12, 2, [55, 0, 25], [0, 0, 0], 140, 22.5
+ECHO: "s=", 5, 0, true, 0, 12, 2, [55, 0, 25], [0, 0, 0], 140, 22.5
+ECHO: "s=", 9, 0, true, 0, 12, 2, [55, 0, 25], [0, 0, 0], 140, 22.5
+ECHO: "s=", 7, 0, true, 0, 12, 2, [55, 0, 25], [0, 0, 0], 140, 22.5
+ECHO: "s=", 33, 0, true, 0, 12, 2, [55, 0, 25], [0, 0, 0], 140, 22.5
+ECHO: "s=", 1, 0, true, 0, 12, 2, [55, 0, 25], [0, 0, 0], 140, 22.5
+ECHO: 1, 4, 6
+ECHO: "child sees $o", 1
+WARNING: Ignoring unknown variable "$undefined_special" in file special_vars.scad, line 8
+ECHO: undef
+ECHO: "s=", 12, 0, true, 0, 12, 2, [55, 0, 25], [0, 0, 0], 140, 22.5
+ECHO: "n", 4
+ECHO: "x"
+ECHO: "n", 0
+ECHO: "n", 0
+ECHO: 2, "pm", "pw"
+ECHO: 2, "pm", "pw"

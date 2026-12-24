@@ -1,0 +1,13 @@
+{
+  "name": "makerworkbox-scad-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./dist/engine.js",
+    "./openscad": "./dist/openscad.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

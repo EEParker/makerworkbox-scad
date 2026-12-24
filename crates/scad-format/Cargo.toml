@@ -1,0 +1,10 @@
+[package]
+name = "scad-format"
+description = "Formats OpenSCAD source"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+scad-syntax = { path = "../scad-syntax" }

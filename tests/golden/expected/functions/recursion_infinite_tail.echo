@@ -1,0 +1,3 @@
+ERROR: Recursion detected calling function 'f' in file recursion_infinite_tail.scad, line 1
+TRACE: called by 'f' in file recursion_infinite_tail.scad, line 1
+TRACE: called by 'echo' in file recursion_infinite_tail.scad, line 2

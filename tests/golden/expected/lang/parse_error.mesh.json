@@ -1,0 +1,7 @@
+{
+ "kind": "none",
+ "log": [
+  "ERROR: Parser error: syntax error in file parse_error.scad, line 4",
+  "Can't parse file 'parse_error.scad'!"
+ ]
+}

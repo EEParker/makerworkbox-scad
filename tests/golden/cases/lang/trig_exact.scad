@@ -1,0 +1,10 @@
+echo(sin(0)==0, sin(30)==0.5, sin(90)==1, sin(180)==0, sin(360)==0, sin(150)==0.5, sin(210)==-0.5);
+echo(cos(0)==1, cos(60)==0.5, cos(90)==0, cos(180)==-1, cos(270)==0, cos(45)==sin(45), cos(120)==-0.5);
+echo(tan(0)==0, tan(45)==1, tan(90), tan(-90), tan(180)==0, tan(135)==-1, tan(30)==1/sqrt(3), tan(60)==sqrt(3));
+echo(asin(0.5)==30, acos(0.5)==60, atan(1)==45, atan2(1,1)==45, atan2(0,-1), asin(2), acos(1)==0, acos(0)==90, atan(1/0));
+echo(sin(1e10), sin(1/0), cos(0/0), sin(36000000030)==0.5);
+echo(round(0.5), round(-0.5), round(1.5), round(2.5), round(-2.5), ceil(-0.5), floor(-0.5), sign(-3), sign(0), abs(-4));
+echo(sqrt(-1), ln(0), ln(-1), log(100), log(2,8), pow(2,0.5), pow(-8,1/3), pow(0,0), exp(1));
+echo(norm([3,4]), norm([]), norm([1,"a"]), cross([1,0,0],[0,1,0]), cross([1,2],[3,4]), cross([1,2],[1,2,3]));
+echo(min([]), min(3,1,2), max([3,1,2]), min("a"), max(1,"a"), min());
+echo(sin("a"), sqrt([4]), abs(), sin(1,2), floor(undef));

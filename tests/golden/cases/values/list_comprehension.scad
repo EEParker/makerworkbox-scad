@@ -1,0 +1,11 @@
+echo([for(i=[0:3],j=[i:2]) [i,j]]);
+echo([for(i=0,s=0;i<5;i=i+1,s=s+i) [i,s]]);
+echo([for(i=[1:3]) let(q=i*i) if(q>1) q]);
+echo([for(i=[1:3]) each [i,i*10]]);
+echo([for(i=[1:3]) (i%2==0 ? "even":"odd")]);
+echo([if(true) 1, if(false) 2, 3, each [4,5]]);
+echo([for(i=[1:2]) for(j=[1:2]) i*j]);
+echo([let(a=1,b=a+1) each [a,b]]);
+echo([for(x=[[1,2],[3,4]]) x[0]+x[1]]);
+echo(let(a=1,b=a+1,a=9) [a,b]);
+echo([for (a=[1,2,3], b=a*10) b]);

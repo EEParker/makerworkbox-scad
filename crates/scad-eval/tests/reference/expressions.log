@@ -1,0 +1,66 @@
+ECHO: 1, 2
+WARNING: argument "a" overrides positional argument in file expressions.scad, line 1
+ECHO: 1, undef
+WARNING: argument "b" overrides positional argument in file expressions.scad, line 1
+ECHO: 1, 3
+ECHO: 1, 5
+WARNING: Too many unnamed arguments supplied in file expressions.scad, line 1
+ECHO: 1, 1
+WARNING: argument "a" overrides positional argument in file expressions.scad, line 2
+WARNING: Too many unnamed arguments supplied in file expressions.scad, line 2
+ECHO: [1, 2], [1, undef], [1, 2]
+WARNING: begin is greater than the end, but step is positive in file expressions.scad, line 3
+WARNING: begin is greater than the end, but step is positive in file expressions.scad, line 3
+WARNING: Bad range parameter in for statement: too many elements (4294967295) in file expressions.scad, line 3
+ECHO: [], [3, 2, 1], [], [0, 0.1, 0.2, 0.3, 0.4, 0.5], []
+ECHO: 5
+ECHO: "a"
+ECHO: "b"
+ECHO: ["a", "b"], [5], [], [true]
+ECHO: undef, 2, 2, 2, undef, undef, undef, undef, undef
+ECHO: true, true, false, false, true, false, false
+WARNING: undefined operation (number < string) in file expressions.scad, line 8
+WARNING: undefined operation (undefined < number) in file expressions.scad, line 8
+ECHO: undef, false, true, true, true, undef, true, true
+WARNING: undefined operation (string + string) in file expressions.scad, line 9
+WARNING: vector*vector requires matching lengths (2 != 3) in file expressions.scad, line 9
+WARNING: undefined operation (number * string) in file expressions.scad, line 9
+WARNING: undefined operation (-string) in file expressions.scad, line 9
+WARNING: undefined operation (-bool) in file expressions.scad, line 9
+WARNING: undefined operation (string * number) in file expressions.scad, line 9
+ECHO: [2, 4], [2, undef], undef, undef, [0.5, 1], [2, 1], [2, [4, 6]], undef, [2, undef], [-1, -2], undef, undef, "a", nan, inf, undef
+WARNING: matrix*vector requires matrix column count to match vector length (2 != 3) in file expressions.scad, line 10
+ECHO: [[7, 10], [15, 22]], [7, 10], undef
+ECHO: true, false, 1, 7, 16, -6, 3, 1, 255
+ECHO: [], [[]], "", [""], [1 : 1 : 1], ["a", ["b"]], "["a"]", "a1", "", "[1 : 1 : 3]"
+WARNING: Ignoring duplicate variable assignment "a" = 2 in file expressions.scad, line 13
+ECHO: 2, 1
+ECHO: 6, 3
+ECHO: function(x) (x * 2)
+ECHO: true
+WARNING: Ignoring unknown variable "g" in file expressions.scad, line 14
+WARNING: Ignoring unknown variable "g" in file expressions.scad, line 14
+ECHO: false, undef
+WARNING: max() number of parameters does not match: expected at least 1 vector element, found 0 in file expressions.scad, line 15
+WARNING: max() number of parameters does not match: expected at least 1, found 0 in file expressions.scad, line 15
+WARNING: min() parameter could not be converted: argument 1: expected number, found string ("a") in file expressions.scad, line 15
+WARNING: max() parameter could not be converted: argument 0: expected number, found vector ([1, 2]) in file expressions.scad, line 15
+WARNING: min() parameter could not be converted: vector element 0: expected number, found vector ([1]) in file expressions.scad, line 15
+WARNING: abs() parameter could not be converted: argument 0: expected number, found string ("a") in file expressions.scad, line 15
+WARNING: sin() parameter could not be converted: argument 0: expected number, found string ("x") in file expressions.scad, line 15
+WARNING: atan() parameter could not be converted: argument 0: expected number, found vector ([1]) in file expressions.scad, line 15
+WARNING: sin() number of parameters does not match: expected 1, found 0 in file expressions.scad, line 15
+WARNING: sin() number of parameters does not match: expected 1, found 2 in file expressions.scad, line 15
+ECHO: undef, undef, undef, undef, undef, undef, nan, -inf, undef, 0.5, 0.5, 1, nan, 60, undef, -2, 2, 1, -1, 2.71828, 2, 1.41421, undef, undef
+WARNING: len() parameter could not be converted: argument 0: expected string, found number (5) in file expressions.scad, line 16
+WARNING: len() number of parameters does not match: expected 1, found 0 in file expressions.scad, line 16
+WARNING: Incorrect arguments to norm() in file expressions.scad, line 16
+WARNING: norm() parameter could not be converted: argument 0: expected vector, found number (1) in file expressions.scad, line 16
+WARNING: Invalid vector size of parameter for cross() in file expressions.scad, line 16
+WARNING: ord() parameter could not be converted: argument 0: expected string, found number (1) in file expressions.scad, line 16
+ECHO: undef, undef, 2, 1, 0, undef, undef, -2, undef, [], [1], [[1], 2], "AB", "ABC", "", "", "", undef, 97, undef
+WARNING: lookup() parameter could not be converted: argument 0: expected number, found string ("a") in file expressions.scad, line 17
+ECHO: 10, 20, undef, [0, 1, 2], [[0, 3], [1, 4], [2, 5]], [0, 1], [[0, 2], [1]], [2], [2, 3], [0, 1], [], [0], [], [[]], []
+ECHO: [0.997185, 0.932557, 0.128124], [0.997185, 0.932557, 0.128124], [5, 5], [0.0707249, 0.839949]
+WARNING: Parent module index (0) greater than the number of modules on the stack in file expressions.scad, line 19
+ECHO: 2.02606e+7, undef, true, true, true, true, false, false, false

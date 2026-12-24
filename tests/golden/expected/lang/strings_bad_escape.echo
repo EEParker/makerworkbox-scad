@@ -1,0 +1,4 @@
+WARNING: Undefined escape sequence in file strings_bad_escape.scad, line 1
+WARNING: Undefined escape sequence in file strings_bad_escape.scad, line 1
+WARNING: Undefined escape sequence in file strings_bad_escape.scad, line 1
+ECHO: "bad q escape", "x99", "u12"

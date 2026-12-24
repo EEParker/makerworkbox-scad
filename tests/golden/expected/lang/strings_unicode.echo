@@ -1,0 +1,17 @@
+ECHO: "aé漢😀z", 5, "a", "é", "漢", "😀", "z", undef, undef
+ECHO: ["a", "é", "漢", "😀", "z"]
+ECHO: [97, 233, 28450, 128512, 122]
+ECHO: "A", "Hi", "ABCDEF", "😀", "", "", 0
+ECHO: 233, undef, 97
+ECHO: "tab	here", "nl
+x", "q"q", "back\slash", "A", "é", "😀"
+ECHO: "q"q", ["q"q
+"]
+ECHO: "line1line2"
+ECHO: true, true, true, true, true, true
+ECHO: [[1, 2]], [2], [4]
+ECHO: "b", "b", undef, undef
+WARNING: undefined operation (string + string) in file strings_unicode.scad, line 14
+WARNING: undefined operation (string * number) in file strings_unicode.scad, line 14
+WARNING: undefined operation (-string) in file strings_unicode.scad, line 14
+ECHO: undef, undef, undef, true, false, ""

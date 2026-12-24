@@ -1,0 +1,2 @@
+cube(size = [7.5, 7.5, 7.5], center = false);
+

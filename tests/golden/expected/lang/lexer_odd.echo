@@ -1,0 +1,11 @@
+DEPRECATED: Variable names starting with digits ("2x") will be removed in future releases. in file lexer_odd.scad, line 1
+DEPRECATED: Variable names starting with digits ("2x") will be removed in future releases. in file lexer_odd.scad, line 2
+ECHO: 5
+ECHO: 3
+ECHO: "after comment"
+ECHO: 1, 2
+ECHO: [1, 2, 3]
+ECHO: "in braces"
+ECHO: a = 1, b = "x", 3
+ECHO: 3
+ECHO: "m", 1

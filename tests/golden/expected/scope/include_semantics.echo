@@ -1,0 +1,4 @@
+ECHO: "lib top-level echo"
+ECHO: 11, 50, 51, "nested", 11, [50, 51]
+ECHO: "libm", 11, 50, 51, 77, 5
+ECHO: "nm", "nested"

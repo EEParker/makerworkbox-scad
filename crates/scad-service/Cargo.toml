@@ -1,0 +1,19 @@
+[package]
+name = "scad-service"
+description = "Requests that the desktop app, the browser build and the MCP server send to the engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["fonts"]
+fonts = ["scad-engine/fonts"]
+
+[dependencies]
+scad-check = { path = "../scad-check" }
+scad-engine = { path = "../scad-engine", default-features = false }
+scad-format = { path = "../scad-format" }
+scad-language = { path = "../scad-language" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }

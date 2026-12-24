@@ -1,0 +1,13 @@
+ECHO: 11, 3, 6
+ECHO: 7
+ECHO: function(a, b = 10) (a + b), [function(a, b = 10) (a + b)], "function(a, b = 10) (a + b)"
+ECHO: 25
+ECHO: [1, 4, 9]
+WARNING: Ignoring unknown variable "named" in file literals_closures.scad, line 6
+ECHO: false
+ECHO: 1
+ECHO: true, false, false
+ECHO: "shadow"
+WARNING: Can't call function on undefined in file literals_closures.scad, line 10
+ECHO: undef
+ECHO: -3, 4

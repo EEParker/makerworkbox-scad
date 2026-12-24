@@ -1,0 +1,7 @@
+{
+ "kind": "empty",
+ "log": [
+  "WARNING: Ignoring duplicate variable assignment \"a\" = 9 in file list_comprehension.scad, line 10",
+  "Current top level object is empty."
+ ]
+}

@@ -1,0 +1,172 @@
+group();
+group();
+group();
+group();
+group();
+group() {
+	group() {
+		cube(size = [1, 1, 1], center = false);
+	}
+	group() {
+		cube(size = [1, 1, 1], center = false);
+		cube(size = [2, 2, 2], center = false);
+	}
+	group() {
+		cube(size = [2, 2, 2], center = false);
+		cube(size = [1, 1, 1], center = false);
+	}
+}
+group() {
+	group();
+}
+group() {
+	group() {
+		group();
+	}
+}
+group();
+group() {
+	cube(size = [4, 4, 4], center = false);
+}
+union();
+union();
+difference() {
+	cube(size = [1, 1, 1], center = false);
+}
+intersection() {
+	cube(size = [1, 1, 1], center = false);
+	sphere($fn = 12, $fa = 12, $fs = 2, r = 1);
+}
+group();
+group() {
+	cube(size = [8, 8, 8], center = false);
+}
+group() {
+	cube(size = [5, 5, 5], center = false);
+}
+group();
+group() {
+	cube(size = [6, 6, 6], center = false);
+}
+group() {
+	cube(size = [5, 5, 5], center = false);
+}
+sphere($fn = 12, $fa = 12, $fs = 2, r = 2);
+sphere($fn = 12, $fa = 12, $fs = 2, r = 2);
+sphere($fn = 12, $fa = 12, $fs = 2, r = -1);
+sphere($fn = 12, $fa = 12, $fs = 2, r = 1);
+sphere($fn = 6, $fa = 12, $fs = 2, r = 1);
+cylinder($fn = 12, $fa = 12, $fs = 2, h = 1, r1 = 1, r2 = 1, center = false);
+cylinder($fn = 12, $fa = 12, $fs = 2, h = 5, r1 = 2, r2 = 1, center = false);
+cylinder($fn = 12, $fa = 12, $fs = 2, h = 5, r1 = 2, r2 = 1, center = false);
+cylinder($fn = 12, $fa = 12, $fs = 2, h = 5, r1 = 1, r2 = 1, center = false);
+cylinder($fn = 12, $fa = 12, $fs = 2, h = 5, r1 = 1, r2 = 1.5, center = true);
+cylinder($fn = 12, $fa = 12, $fs = 2, h = 1, r1 = 1, r2 = 3, center = false);
+cube(size = [1, 1, 1], center = false);
+cube(size = [-1, -1, -1], center = false);
+cube(size = [1, 1, 1], center = false);
+cube(size = [1, 1, 1], center = false);
+cube(size = [3, 3, 3], center = true);
+circle($fn = 12, $fa = 12, $fs = 2, r = 1);
+circle($fn = 12, $fa = 12, $fs = 2, r = -1);
+square(size = [1, 2], center = true);
+polygon(points = [[0, 0], [1, 0], [1, 1]], paths = [[0, 1, 2]], convexity = 3);
+polygon(points = [], paths = undef, convexity = 1);
+polygon(points = [[0, 0]], paths = undef, convexity = 1);
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 1], [0, 1, 0, 2], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[0.998021, -0.0517197, 0.0357597, 0], [0.0523041, 0.998509, -0.0156023, 0], [-0.0348995, 0.0174418, 0.999239, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[2, 0, 0, 0], [0, 3, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[0, -1, -0, 0], [-1, 0, -0, 0], [-0, -0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[-1, -0, -0, 0], [-0, 1, -0, 0], [-0, -0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 5], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+multmatrix([[0.5, 1, 1.5, 2], [0, 0.5, 0, 0], [0, 0, 0.5, 0], [0, 0, 0, 1]]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([1, 0, 0, 1]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([1, 0, 0, 0.501961]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([-1, -1, -1, -1]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([1, 2, 3, 1]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([1, 0, 1, 1]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([0, 0, 1, 1]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([-1, -1, -1, -1]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([-1, -1, -1, 0.5]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([1, 0, 0, 2]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([1, 0, 0, 0.5]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([0, 0, 0, 0]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([-1, -1, -1, -1]) {
+	cube(size = [1, 1, 1], center = false);
+}
+color([1, 0, 0, 1]) {
+	cube(size = [1, 1, 1], center = false);
+}
+

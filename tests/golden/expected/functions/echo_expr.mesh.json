@@ -1,0 +1,42 @@
+{
+ "kind": "3d",
+ "volume": 8,
+ "area": 24,
+ "bbox": {
+  "min": [
+   0,
+   0,
+   0
+  ],
+  "max": [
+   2,
+   2,
+   2
+  ]
+ },
+ "vertices": 8,
+ "triangles": 12,
+ "components": 1,
+ "openEdges": 0,
+ "degenerate": 0,
+ "parts": [
+  {
+   "volume": 8,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    0,
+    0,
+    0
+   ],
+   "max": [
+    2,
+    2,
+    2
+   ]
+  }
+ ],
+ "log": [
+  "   Status:     NoError"
+ ]
+}

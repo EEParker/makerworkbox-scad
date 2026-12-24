@@ -1,0 +1,26 @@
+multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 1, $fn = 0, $fa = 12, $fs = 2) {
+		import(file = "inc/aspect0.svg", origin = [0, 0], dpi = 72, scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+	}
+}
+multmatrix([[1, 0, 0, 30], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 1, $fn = 0, $fa = 12, $fs = 2) {
+		import(file = "inc/aspect1.svg", origin = [0, 0], dpi = 72, scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+	}
+}
+multmatrix([[1, 0, 0, 60], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 1, $fn = 0, $fa = 12, $fs = 2) {
+		import(file = "inc/aspect2.svg", origin = [0, 0], dpi = 72, scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+	}
+}
+multmatrix([[1, 0, 0, 90], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 1, $fn = 0, $fa = 12, $fs = 2) {
+		import(file = "inc/aspect3.svg", origin = [0, 0], dpi = 72, scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+	}
+}
+multmatrix([[1, 0, 0, 120], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	linear_extrude(height = 1, $fn = 0, $fa = 12, $fs = 2) {
+		import(file = "inc/aspect4.svg", origin = [0, 0], dpi = 72, scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+	}
+}
+

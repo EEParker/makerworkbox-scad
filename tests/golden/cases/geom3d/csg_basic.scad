@@ -1,0 +1,1 @@
+difference(){ cube(20,center=true); sphere(12,$fn=48); cylinder(h=50,r=4,center=true,$fn=24);} translate([40,0,0]) intersection(){cube(15,center=true); sphere(10,$fn=48);} translate([80,0,0]) union(){cube(10);translate([5,5,5])cube(10);}

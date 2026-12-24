@@ -1,0 +1,647 @@
+# 3D shapes
+
+module cube(size = 1, center = false)
+A box. One corner is on the origin unless it is centred.
+size: Edge length, or [x, y, z].
+center: Centre the box on the origin.
+example: cube([30, 20, 10], center = true);
+
+module sphere(r = 1, d)
+A sphere around the origin.
+r: Radius.
+d: Diameter, used instead of the radius.
+example: sphere(d = 20, $fn = 64);
+
+module cylinder(h = 1, r1 = 1, r2 = 1, center = false, r, d, d1, d2)
+A cylinder or cone along the Z axis.
+h: Height.
+r1: Radius at the bottom.
+r2: Radius at the top.
+center: Centre the height on the origin.
+r: Radius of both ends.
+d: Diameter of both ends.
+d1: Diameter at the bottom.
+d2: Diameter at the top.
+example: cylinder(h = 20, d1 = 20, d2 = 10);
+
+module polyhedron(points, faces, convexity = 1)
+A solid from points and the faces that connect them.
+points: List of [x, y, z] points.
+faces: List of point indices per face, clockwise when seen from outside.
+example: polyhedron(points = [[0, 0, 0], [10, 0, 0], [0, 10, 0], [0, 0, 10]], faces = [[0, 1, 2], [0, 3, 1], [1, 3, 2], [0, 2, 3]]);
+
+module surface(file, center = false, invert = false, convexity = 1)
+A height map from a text file or a PNG image.
+file: Path of the .dat or .png file.
+center: Centre the surface on the origin.
+invert: Swap light and dark in images.
+example: surface(file = "heights.png", center = true);
+
+# 2D shapes
+
+module square(size = 1, center = false)
+A rectangle.
+size: Edge length, or [x, y].
+center: Centre the rectangle on the origin.
+example: square([20, 10], center = true);
+
+module circle(r = 1, d)
+A circle, or a regular polygon with a small $fn.
+r: Radius.
+d: Diameter, used instead of the radius.
+example: circle(d = 20, $fn = 6);
+
+module polygon(points, paths, convexity = 1)
+A 2D shape from a list of points.
+points: List of [x, y] points.
+paths: Point indices per outline. Later outlines cut holes.
+example: polygon([[0, 0], [20, 0], [10, 15]]);
+
+module text(text, size = 10, font, halign = "left", valign = "baseline", spacing = 1, direction = "ltr", language = "en", script)
+Text as a 2D shape.
+text: The text to write.
+size: Approximate height of capital letters.
+font: Font name with an optional style, such as "Liberation Sans:style=Bold".
+halign: "left", "center" or "right".
+valign: "top", "center", "baseline" or "bottom".
+spacing: Factor for the distance between letters.
+direction: "ltr", "rtl", "ttb" or "btt".
+language: Language code of the text.
+script: Script of the text, such as "latin".
+example: linear_extrude(2) text("Hello", size = 12, halign = "center");
+
+module import(file, center = false, convexity = 1, id, layer, origin = [0, 0], scale = 1, dpi = 96)
+Loads geometry from an STL, OBJ, OFF, 3MF, AMF, DXF or SVG file.
+file: Path of the file.
+center: Centre the geometry on the origin.
+id: Only the SVG element with this id.
+layer: Only this layer of a DXF or SVG file.
+origin: Point of a DXF file to place on the origin.
+scale: Scale of a DXF file.
+dpi: Resolution for SVG sizes given in pixels.
+example: import("bracket.stl");
+
+module sketch()
+A 2D shape from points, lines, arcs and circles, with sizes and rules that say where they are.
+example: sketch() { point("a", [0, 0], fixed = true); circle("disc", "a", r = 9); radius("disc", 10); }
+
+# Inside sketch()
+
+module point(name, at, fixed = false)
+A point. The coordinates are a drawing, which the constraints correct.
+name: Name in quotes, without a dot.
+at: Coordinates [x, y].
+fixed: Keep the point at these coordinates.
+example: point("a", [0, 0], fixed = true);
+
+module line(name, from, to, construction = false)
+A straight line. "name.start" and "name.end" are its ends.
+name: Name in quotes, without a dot.
+from: Name of a point, or coordinates [x, y].
+to: Name of a point, or coordinates [x, y].
+construction: Leave the line out of the outline.
+example: line("base", "a", "b");
+
+module arc(name, center, from, to, construction = false)
+A counter-clockwise arc. "name.center", "name.start" and "name.end" are its points.
+name: Name in quotes, without a dot.
+center: Name of a point, or coordinates [x, y].
+from: Name of a point, or coordinates [x, y].
+to: Name of a point, or coordinates [x, y].
+construction: Leave the arc out of the outline.
+example: arc("nose", [50, 10], "b", "c");
+
+module circle(name, center, r, construction = false)
+A circle, which is an outline or a hole. "name.center" is its centre.
+name: Name in quotes, without a dot.
+center: Name of a point, or coordinates [x, y].
+r: Drawn radius. Set the exact one with radius() or diameter().
+construction: Leave the circle out of the outline.
+example: circle("hole", [20, 10], r = 4);
+
+module fix(name, at)
+Keeps a point, or both ends of a line, in place.
+name: Point or line.
+at: Coordinates [x, y] for a point. Without them it stays where it is drawn.
+example: fix("a", [0, 0]);
+
+module coincident(a, b)
+Joins two points.
+a: Point.
+b: Point.
+example: coincident("base.end", "side.start");
+
+module on(point, curve)
+Puts a point on a line, arc or circle, or on its continuation.
+point: Point.
+curve: Line, arc or circle.
+example: on("a", "base");
+
+module horizontal(a, b)
+Makes a line horizontal, or puts two points at the same height.
+a: Line or point.
+b: Second point, if the first is a point.
+example: horizontal("base");
+
+module vertical(a, b)
+Makes a line vertical, or puts two points above each other.
+a: Line or point.
+b: Second point, if the first is a point.
+example: vertical("side");
+
+module parallel(a, b)
+Makes two lines parallel.
+a: Line.
+b: Line.
+example: parallel("base", "top");
+
+module perpendicular(a, b)
+Puts two lines at a right angle.
+a: Line.
+b: Line.
+example: perpendicular("base", "side");
+
+module tangent(a, b)
+Lets a line and an arc or circle, or two arcs or circles, touch smoothly.
+a: Line, arc or circle.
+b: Arc or circle, or a line if the first is none.
+example: tangent("top", "nose");
+
+module equal(a, b)
+Gives two lines the same length, or two arcs or circles the same radius.
+a: Line, arc or circle.
+b: Line, arc or circle.
+example: equal("base", "top");
+
+module midpoint(point, line)
+Puts a point in the middle of a line.
+point: Point.
+line: Line.
+example: midpoint("m", "base");
+
+module symmetric(a, b, about)
+Makes two points mirror images of each other.
+a: Point.
+b: Point.
+about: Line or point between them.
+example: symmetric("b", "c", "axis");
+
+module distance(a, b, value)
+Distance between two points, from a point to a line, or between parallel lines.
+a: Point or line.
+b: Point or line.
+value: Size above 0. The drawing decides the side.
+example: distance("hole.center", "base", 10);
+
+module angle(a, b, degrees)
+Angle between two lines at their common point. Without one, between their directions from start to end.
+a: Line.
+b: Line.
+degrees: Size above 0 and below 180. The drawing decides the side.
+example: angle("base", "side", 60);
+
+module radius(name, value)
+Radius of an arc or circle.
+name: Arc or circle.
+value: Size above 0.
+example: radius("nose", 10);
+
+module diameter(name, value)
+Diameter of an arc or circle.
+name: Arc or circle.
+value: Size above 0.
+example: diameter("hole", 8);
+
+# Combine
+
+module union()
+Joins its children into one object.
+example: union() { cube(10); sphere(8); }
+
+module difference()
+Cuts the second and later children out of the first.
+example: difference() { cube(20, center = true); cylinder(h = 30, d = 10, center = true); }
+
+module intersection()
+Keeps only what all children share.
+example: intersection() { cube(16, center = true); sphere(10); }
+
+module hull()
+The smallest convex shape around its children.
+example: hull() { circle(5); translate([20, 0]) circle(3); }
+
+module minkowski(convexity = 1)
+Sweeps one child around the outline of the other, for example to round edges.
+example: minkowski() { cube([20, 10, 4]); sphere(1, $fn = 16); }
+
+module fillet_edges(r, edges)
+Rounds edges of a solid. Without edges, all of them.
+r: Radius. If it does not fit, a message names the largest that does.
+edges: Which edges, as a text: "|Z" along Z, "#Z" across it, ">Z" highest, "<Z" lowest, "%line", "%circle", "convex", "concave", joined by and, or, not and brackets. Or points: the edge nearest to each.
+example: fillet_edges(2, "|Z or >Z") cube([20, 10, 8]);
+
+module chamfer_edges(d, edges)
+Cuts edges of a solid off at a slant. Without edges, all of them.
+d: Distance from the edge on both faces. If it does not fit, a message names the largest that does.
+edges: Which edges, as for fillet_edges(): a text such as "|Z", ">Z" or "%circle and not concave", or points.
+example: chamfer_edges(1, "<Z") cylinder(h = 10, r = 5);
+
+module render(convexity = 1)
+Computes its children as solid geometry, even in a preview.
+example: render() difference() { cube(10); sphere(5); }
+
+module fill()
+Removes the holes from 2D children.
+example: fill() difference() { circle(10); circle(5); }
+
+# Move and change
+
+module translate(v)
+Moves its children.
+v: Distance as [x, y, z].
+example: translate([10, 0, 5]) cube(5);
+
+module rotate(a, v)
+Turns its children.
+a: Angles around X, Y and Z in degrees, or one angle around Z or around v.
+v: Axis to turn around when a is a single angle.
+example: rotate([90, 0, 45]) cylinder(h = 20, r = 3);
+
+module scale(v)
+Stretches its children.
+v: Factor, or [x, y, z] factors.
+example: scale([1, 1, 0.5]) sphere(10);
+
+module resize(newsize, auto = false, convexity = 1)
+Stretches its children to an exact size.
+newsize: Size as [x, y, z]; 0 keeps the size on that axis.
+auto: Scale axes given as 0 to match.
+example: resize([30, 0, 0], auto = true) sphere(10);
+
+module mirror(v)
+Mirrors its children at a plane through the origin.
+v: Direction perpendicular to the mirror plane.
+example: mirror([1, 0, 0]) translate([5, 0, 0]) cube(5);
+
+module multmatrix(m)
+Applies a transformation matrix.
+m: Three or four rows of four numbers.
+example: multmatrix([[1, 0.3, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]) cube(10);
+
+module color(c, alpha = 1)
+Colours its children.
+c: Colour name, "#rrggbb", or [red, green, blue] from 0 to 1.
+alpha: Opacity from 0 to 1.
+example: color("steelblue") cube(10);
+
+module offset(r, delta, chamfer = false)
+Grows or shrinks a 2D shape.
+r: Distance with rounded corners; negative shrinks.
+delta: Distance with sharp corners.
+chamfer: Cut off the sharp corners.
+example: offset(r = 2) square(10);
+
+# 2D and 3D
+
+module linear_extrude(height = 100, v, center = false, convexity = 1, twist = 0, slices, scale = 1, segments)
+Gives a 2D shape a height.
+height: Height of the result.
+v: Direction to extrude along.
+center: Centre the height on the origin.
+twist: Turn in degrees over the height.
+slices: Number of layers for twisted shapes.
+scale: Size of the top compared to the bottom, or [x, y].
+segments: Points per outline for twisted shapes.
+example: linear_extrude(height = 20, twist = 90) square(10, center = true);
+
+module rotate_extrude(angle = 360, start, convexity = 2)
+Turns a 2D shape around the Z axis.
+angle: Angle to sweep in degrees.
+start: Angle to start at.
+example: rotate_extrude(angle = 270) translate([10, 0]) circle(3);
+
+module projection(cut = false, convexity = 1)
+Flattens a 3D object to 2D.
+cut: Take the slice at Z = 0 instead of the shadow.
+example: projection(cut = true) sphere(10);
+
+# Flow
+
+module for(i = [start:step:end])
+Repeats its children for every value and joins the results.
+example: for (x = [0:10:50]) translate([x, 0, 0]) cube(5);
+
+module intersection_for(i = [start:step:end])
+Repeats its children and keeps what all copies share.
+example: intersection_for(a = [0:60:120]) rotate([0, 0, a]) cube([30, 10, 5], center = true);
+
+module if(condition)
+Adds its children only when the condition is true.
+example: if (true) { cube(10); } else { sphere(5); }
+
+module let(name = value)
+Sets variables for its children.
+example: let(r = 5) sphere(r);
+
+module children(index)
+The objects passed to the module being defined.
+index: Number, list or range of the children to use. All of them when left out.
+example: module twice() { children(); translate([20, 0, 0]) children(); } twice() cube(5);
+
+module group()
+Joins its children, like union().
+example: group() { cube(5); sphere(4); }
+
+module echo(...)
+Prints values to the console.
+example: echo("width", 2 * 21);
+
+module assert(condition, message)
+Stops with an error when the condition is false.
+condition: Must be true to continue.
+message: Text to show.
+example: assert(10 > 0, "size must be positive");
+
+# Math
+
+function abs(x)
+Value without its sign.
+example: echo(abs(-3));
+
+function sign(x)
+-1, 0 or 1, depending on the sign.
+example: echo(sign(-3));
+
+function sin(degrees)
+Sine of an angle in degrees.
+example: echo(sin(30));
+
+function cos(degrees)
+Cosine of an angle in degrees.
+example: echo(cos(60));
+
+function tan(degrees)
+Tangent of an angle in degrees.
+example: echo(tan(45));
+
+function asin(x)
+Angle in degrees whose sine is x.
+example: echo(asin(0.5));
+
+function acos(x)
+Angle in degrees whose cosine is x.
+example: echo(acos(0.5));
+
+function atan(x)
+Angle in degrees whose tangent is x.
+example: echo(atan(1));
+
+function atan2(y, x)
+Angle in degrees of the point [x, y].
+example: echo(atan2(10, 10));
+
+function floor(x)
+Rounds down.
+example: echo(floor(2.7));
+
+function ceil(x)
+Rounds up.
+example: echo(ceil(2.1));
+
+function round(x)
+Rounds to the nearest whole number.
+example: echo(round(2.5));
+
+function sqrt(x)
+Square root.
+example: echo(sqrt(16));
+
+function pow(base, exponent)
+Power. The ^ operator does the same.
+example: echo(pow(2, 8));
+
+function exp(x)
+e to the power of x.
+example: echo(exp(1));
+
+function ln(x)
+Natural logarithm.
+example: echo(ln(10));
+
+function log(x)
+Logarithm to base 10, or log(base, x).
+example: echo(log(1000));
+
+function min(values...)
+Smallest of its arguments, or of one list.
+example: echo(min(4, 2, 8));
+
+function max(values...)
+Largest of its arguments, or of one list.
+example: echo(max([4, 2, 8]));
+
+function norm(v)
+Length of a vector.
+example: echo(norm([3, 4]));
+
+function cross(a, b)
+Cross product of two vectors.
+example: echo(cross([1, 0, 0], [0, 1, 0]));
+
+function rands(min, max, count, seed)
+List of random numbers.
+min: Smallest value.
+max: Largest value.
+count: How many numbers.
+seed: Gives the same numbers every time.
+example: echo(rands(0, 10, 3, 42));
+
+# Lists and text
+
+function len(value)
+Number of elements of a list or characters of a text.
+example: echo(len([1, 2, 3]));
+
+function concat(lists...)
+Joins lists.
+example: echo(concat([1, 2], [3]));
+
+function lookup(key, table)
+Interpolates in a table of [key, value] pairs.
+example: echo(lookup(5, [[0, 0], [10, 100]]));
+
+function search(match, list, count = 1, column = 0)
+Indices of the elements that match.
+match: Value, text or list of values to find.
+list: List or text to search.
+count: Results per value; 0 for all.
+column: Column to compare when the elements are lists.
+example: echo(search("b", "abc"));
+
+function str(values...)
+Joins values into one text.
+example: echo(str("size ", 10, " mm"));
+
+function chr(code)
+Character with a Unicode number, or text from a list of numbers.
+example: echo(chr([72, 105]));
+
+function ord(text)
+Unicode number of the first character.
+example: echo(ord("A"));
+
+function object(entries...)
+Collects named values in one object.
+example: echo(object(width = 10, height = 5));
+
+function has_key(object, key)
+Whether an object has an entry.
+example: echo(has_key(object(a = 1), "a"));
+
+# Types
+
+function is_undef(value)
+Whether a value is missing. Does not warn about unknown variables.
+example: echo(is_undef(missing));
+
+function is_bool(value)
+Whether a value is true or false.
+example: echo(is_bool(true));
+
+function is_num(value)
+Whether a value is a number.
+example: echo(is_num(5));
+
+function is_string(value)
+Whether a value is text.
+example: echo(is_string("a"));
+
+function is_list(value)
+Whether a value is a list.
+example: echo(is_list([1]));
+
+function is_function(value)
+Whether a value is a function.
+example: echo(is_function(function(x) x));
+
+function is_object(value)
+Whether a value is an object.
+example: echo(is_object(object()));
+
+# Files and system
+
+function import(file)
+Reads a JSON file.
+example: data = import("data.json");
+
+function textmetrics(text, size = 10, font, halign, valign, spacing = 1, direction, language, script)
+Measures text: position, size, ascent, descent, offset and advance.
+example: echo(textmetrics("Hello", size = 10).size);
+
+function fontmetrics(size = 10, font)
+Measures a font: nominal, max, interline and font.
+example: echo(fontmetrics(size = 10).interline);
+
+function dxf_dim(file, layer, name, origin, scale)
+Value of a named dimension in a DXF file.
+example: width = dxf_dim(file = "part.dxf", name = "width");
+
+function dxf_cross(file, layer, origin, scale)
+Point where two lines of a DXF layer cross.
+example: point = dxf_cross(file = "part.dxf", layer = "marks");
+
+function parent_module(index = 1)
+Name of the module that called this one.
+example: module part() { echo(parent_module(0)); } part();
+
+function version()
+OpenSCAD version as [year, month, day].
+example: echo(version());
+
+function version_num()
+OpenSCAD version as one number.
+example: echo(version_num());
+
+# Special variables
+
+variable $fn
+Number of segments of a full circle. 0 uses $fa and $fs.
+example: sphere(10, $fn = 48);
+
+variable $fa
+Smallest angle of a segment in degrees.
+example: circle(20, $fa = 2, $fs = 0.5);
+
+variable $fs
+Smallest length of a segment.
+example: circle(20, $fa = 2, $fs = 0.5);
+
+variable $t
+Animation time from 0 to 1.
+example: rotate([0, 0, 360 * $t]) cube(10);
+
+variable $preview
+True in a preview, false in a full render.
+example: sphere(10, $fn = $preview ? 24 : 96);
+
+variable $children
+Number of children passed to the current module.
+example: module row() { for (i = [0:$children - 1]) translate([15 * i, 0, 0]) children(i); } row() { cube(5); sphere(4); }
+
+variable $vpr
+View rotation as [x, y, z].
+example: echo($vpr);
+
+variable $vpt
+Point that the view looks at.
+example: echo($vpt);
+
+variable $vpd
+View distance.
+example: echo($vpd);
+
+variable $vpf
+View angle in degrees.
+example: echo($vpf);
+
+variable PI
+3.14159…
+example: echo(2 * PI * 5);
+
+# Language
+
+keyword module
+Defines a module, which makes objects.
+example: module peg(h) { cylinder(h = h, r = 3); } peg(10);
+
+keyword function
+Defines a function, which returns a value.
+example: function half(x) = x / 2; echo(half(5));
+
+keyword include
+Inserts another file, including its objects.
+example: include <settings.scad>
+
+keyword use
+Makes the modules and functions of another file available, without its objects.
+example: use <gears.scad>
+
+keyword each
+Adds the elements of a list instead of the list itself.
+example: echo([1, each [2, 3], 4]);
+
+keyword else
+The alternative of an if.
+example: if (false) cube(5); else sphere(5);
+
+keyword true
+Boolean value.
+example: cube(5, center = true);
+
+keyword false
+Boolean value.
+example: cube(5, center = false);
+
+keyword undef
+No value.
+example: echo(undef);

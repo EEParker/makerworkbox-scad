@@ -1,0 +1,12 @@
+echo(undef+1, undef*2, -undef, !undef, undef&&true, undef||true, undef?1:2);
+echo(undef[0], undef.x, undef[undef], len(undef), len(5), len("ab"), len([1,undef]));
+echo([1,2]+undef, [1,undef]+[1,2], [1,undef]*2, "a"+1, [1,2]+3);
+echo(nosuch, nosuch+1);
+echo(nofn(1));
+echo(str(undef), concat(undef,[1]), concat([1],undef), concat(), concat(1,[2,[3]],"x"));
+echo(sqrt(undef), max(undef,1), sin(undef), round("x"));
+echo([1,2,3][undef], [1,2,3]["1"], [1,2,3][true], (5)[0], (5).x);
+a = undef; echo(is_undef(a), is_undef(b), is_num(0/0), is_num(1/0), is_bool(1), is_string(""), is_list([]), is_function(sin), is_function(function(x) x));
+echo(5(3), "str"(2), a());
+x = 1 + "a"; echo(x);
+echo([for(i=[1,2,3]) if(i==2) i], [for(i=[1:3]) if(i%2==1) i else -i]);

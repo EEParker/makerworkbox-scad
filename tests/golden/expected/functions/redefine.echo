@@ -1,0 +1,6 @@
+ECHO: 2
+ECHO: "r2"
+ECHO: "inner"
+ECHO: 5
+WARNING: Ignoring unknown module 'inner' in file redefine.scad, line 4
+ECHO: "user cube overrides builtin", 3

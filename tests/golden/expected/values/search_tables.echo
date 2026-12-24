@@ -1,0 +1,12 @@
+ECHO: [0]
+ECHO: [[0], [1, 2]]
+WARNING: Invalid entry in search vector at index 0, required number of values in the entry: 1. Invalid entry: "abc" in file search_tables.scad, line 3
+ECHO: []
+ECHO: [[1]]
+ECHO: [[]]
+ECHO: [1]
+ECHO: [[0]]
+ECHO: [0]
+ECHO: [1], [[1, 2], []], [1]
+ECHO: [[0, 1], [3]]
+ECHO: [0]

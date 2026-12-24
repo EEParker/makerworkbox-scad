@@ -1,0 +1,1 @@
+hull(){cube(5);translate([10,10,10])sphere(3,$fn=16);} translate([30,0,0]) minkowski(){cube([10,5,2]);cylinder(r=1,h=1,$fn=16);} translate([60,0,0]) minkowski(){difference(){cube(10);translate([2,2,-1])cube([6,6,20]);}sphere(1,$fn=8);}

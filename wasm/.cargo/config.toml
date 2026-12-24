@@ -1,0 +1,13 @@
+[build]
+target = "wasm32-unknown-unknown"
+target-dir = "../target/wasm"
+
+[target.wasm32-unknown-unknown]
+rustflags = [
+    # Static constructors of the C++ code must run once. Without this export the linker would run
+    # them before every call into the module.
+    "-C", "link-arg=--export=__wasm_call_ctors",
+    "-C", "link-arg=-zstack-size=16777216",
+    # Only zip encryption would need random numbers. The default imports them through wasm-bindgen.
+    "--cfg", "getrandom_backend=\"unsupported\"",
+]

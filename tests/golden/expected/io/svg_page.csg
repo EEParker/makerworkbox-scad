@@ -1,0 +1,5 @@
+import(file = "page_units.svg", origin = [0, 0], dpi = 72, scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+multmatrix([[1, 0, 0, 100], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) {
+	import(file = "page_percent.svg", origin = [0, 0], dpi = 72, scale = 1, center = false, convexity = 1, $fn = 0, $fa = 12, $fs = 2);
+}
+

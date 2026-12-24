@@ -1,0 +1,32 @@
+ECHO: [0, 1, 2, 3], [0, 0.1, 0.2, 0.3, 0.4, 0.5], [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1], 11, [5, 4, 3, 2, 1]
+WARNING: begin is greater than the end, but step is positive in file ranges.scad, line 3
+ECHO: "reversed", []
+WARNING: begin is smaller than the end, but step is negative in file ranges.scad, line 4
+ECHO: "reversed step", []
+WARNING: Bad range parameter in for statement: too many elements (4294967295) in file ranges.scad, line 1
+ECHO: "zero step", [], []
+WARNING: begin is greater than the end, but step is positive in file ranges.scad, line 6
+WARNING: len() parameter could not be converted: argument 0: expected string, found range ([0 : 1 : 5]) in file ranges.scad, line 6
+ECHO: [0 : 1 : 2], [0 : 0.5 : 2], [5 : 1 : 1], "[1 : 2 : 9]", undef
+ECHO: 1, 2, 9, undef, 1, 2, 9
+ECHO: false, true, true, true, true
+ECHO: "float drift", [0, 0.1, 0.2, 0.3], [false, false, false, false, false, true]
+WARNING: Bad range parameter in for statement: too many elements (4294967295) in file ranges.scad, line 1
+ECHO: "inf", []
+WARNING: Unable to convert [undef:...:3] to a range in file ranges.scad, line 11
+WARNING: Unable to convert ["a":...:3] to a range in file ranges.scad, line 11
+ECHO: "nan", [], [], []
+WARNING: begin is greater than the end, but step is positive in file ranges.scad, line 12
+ECHO: "scalar iter", 5
+ECHO: "string iter", "a"
+ECHO: "string iter", "b"
+ECHO: 1, 10
+ECHO: 1, 20
+ECHO: 2, 10
+ECHO: 2, 20
+ECHO: 0
+ECHO: 0.25
+ECHO: 0.5
+ECHO: 0.75
+ECHO: 1
+ECHO: each_test = [1, 2, 3, "a", "b", 5, 6, 7]

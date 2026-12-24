@@ -1,0 +1,1 @@
+o=object(a=1,b="x"); echo(o,o.a,o["b"],is_object(o)); o2=object(o,a=5,c=[1]); echo(o2); echo(object([["k",1],["z",2]])); echo(object(o,[["a"]])); echo(has_key(o,"a")); echo(o==object(a=1,b="x")); m=object(v=3,get=function(this) this.v); echo(m.get());

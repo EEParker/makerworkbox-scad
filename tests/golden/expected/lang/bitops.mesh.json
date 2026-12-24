@@ -1,0 +1,10 @@
+{
+ "kind": "empty",
+ "log": [
+  "WARNING: shift too large in file bitops.scad, line 1",
+  "WARNING: negative shift in file bitops.scad, line 1",
+  "WARNING: undefined operation (string & number) in file bitops.scad, line 2",
+  "WARNING: undefined operation (vector | number) in file bitops.scad, line 2",
+  "Current top level object is empty."
+ ]
+}

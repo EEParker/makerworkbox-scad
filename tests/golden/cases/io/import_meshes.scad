@@ -1,0 +1,1 @@
+import("tet.stl"); translate([5,0,0]) import("tet.off"); translate([10,0,0]) import("tet.obj",convexity=3); translate([20,0,0]) surface("height.dat"); translate([30,0,0]) surface(file="height.dat",center=true,invert=true);

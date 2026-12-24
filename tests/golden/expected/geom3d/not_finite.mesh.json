@@ -1,0 +1,45 @@
+{
+ "kind": "3d",
+ "volume": 2.37764172,
+ "area": 10.6331365,
+ "bbox": {
+  "min": [
+   4.19098282,
+   -0.95105654,
+   0
+  ],
+  "max": [
+   6,
+   0.95105654,
+   1
+  ]
+ },
+ "vertices": 10,
+ "triangles": 16,
+ "components": 1,
+ "openEdges": 0,
+ "degenerate": 0,
+ "parts": [
+  {
+   "volume": 2.37764172,
+   "triangles": 16,
+   "vertices": 10,
+   "min": [
+    4.19098282,
+    -0.95105654,
+    0
+   ],
+   "max": [
+    6,
+    0.95105654,
+    1
+   ]
+  }
+ ],
+ "log": [
+  "WARNING: Problem converting rotate(a=[0, 0, inf]) parameter in file not_finite.scad, line 4",
+  "WARNING: Problem converting rotate(a=[nan, 0, 0]) parameter in file not_finite.scad, line 5",
+  "WARNING: Transformation matrix contains Not-a-Number and/or Infinity - removing object. in file not_finite.scad, line 4",
+  "WARNING: Transformation matrix contains Not-a-Number and/or Infinity - removing object. in file not_finite.scad, line 5"
+ ]
+}

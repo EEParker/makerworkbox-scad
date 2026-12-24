@@ -1,0 +1,23 @@
+[package]
+name = "scad-cli"
+description = "OpenSCAD-compatible command line, MCP server and language server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "makerworkbox-scad"
+path = "src/main.rs"
+
+[dependencies]
+scad-check = { path = "../scad-check" }
+scad-engine = { path = "../scad-engine" }
+scad-format = { path = "../scad-format" }
+scad-lsp = { path = "../scad-lsp" }
+scad-mcp = { path = "../scad-mcp" }
+scad-service = { path = "../scad-service" }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"

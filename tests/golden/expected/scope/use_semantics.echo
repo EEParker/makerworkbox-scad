@@ -1,0 +1,8 @@
+WARNING: Can't open library 'inc/missing.scad'. in file use_semantics.scad, line 5
+WARNING: Can't find include file 'inc/missing2.scad'. in file use_semantics.scad, line 6
+WARNING: Ignoring unknown variable "libvar" in file use_semantics.scad, line 3
+ECHO: undef
+ECHO: 10, [1, 2]
+WARNING: Ignoring unknown variable "$libspecial" in file inc/lib.scad, line 3
+ECHO: "libm", 10, 1, 2, undef, 5
+ECHO: "nm", "nested"

@@ -1,0 +1,162 @@
+{
+ "kind": "3d",
+ "volume": 637.999991,
+ "area": 721.124594,
+ "bbox": {
+  "min": [
+   -1.32290888,
+   -1.5,
+   -1.5
+  ],
+  "max": [
+   82,
+   10,
+   10
+  ]
+ },
+ "vertices": 72,
+ "triangles": 108,
+ "components": 9,
+ "openEdges": 0,
+ "degenerate": 0,
+ "parts": [
+  {
+   "volume": 27.0000004,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    -1.32290888,
+    0,
+    -1.02606046
+   ],
+   "max": [
+    3.57695985,
+    4.1113162,
+    3.26577759
+   ]
+  },
+  {
+   "volume": 27.0000004,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    10,
+    -1.5,
+    -1.5
+   ],
+   "max": [
+    14.5,
+    3,
+    3.62132025
+   ]
+  },
+  {
+   "volume": 6,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    18,
+    -1,
+    0
+   ],
+   "max": [
+    20,
+    0,
+    3
+   ]
+  },
+  {
+   "volume": 27,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    30,
+    0,
+    0
+   ],
+   "max": [
+    33,
+    6,
+    1.5
+   ]
+  },
+  {
+   "volume": 500,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    40,
+    0,
+    0
+   ],
+   "max": [
+    45,
+    10,
+    10
+   ]
+  },
+  {
+   "volume": 27,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    50,
+    0,
+    0
+   ],
+   "max": [
+    54.5,
+    3,
+    3
+   ]
+  },
+  {
+   "volume": 8,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    60,
+    0,
+    0
+   ],
+   "max": [
+    62,
+    2,
+    2
+   ]
+  },
+  {
+   "volume": 7.99999061,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    69,
+    0,
+    0
+   ],
+   "max": [
+    71.732048,
+    2.7320509,
+    2
+   ]
+  },
+  {
+   "volume": 8,
+   "triangles": 12,
+   "vertices": 8,
+   "min": [
+    80,
+    0,
+    0
+   ],
+   "max": [
+    82,
+    2,
+    2
+   ]
+  }
+ ],
+ "log": [
+  "   Status:     NoError"
+ ]
+}
