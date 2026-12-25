@@ -1995,7 +1995,7 @@ dependencies = [
 
 [[package]]
 name = "makerworkbox-scad-desktop"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "notify",
  "percent-encoding",
@@ -3127,7 +3127,7 @@ dependencies = [
 
 [[package]]
 name = "scad-check"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "rayon",
  "scad-engine",
@@ -3137,7 +3137,7 @@ dependencies = [
 
 [[package]]
 name = "scad-cli"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "scad-check",
  "scad-engine",
@@ -3151,7 +3151,7 @@ dependencies = [
 
 [[package]]
 name = "scad-engine"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "fontdb",
  "scad-eval",
@@ -3162,7 +3162,7 @@ dependencies = [
 
 [[package]]
 name = "scad-eval"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "libm",
  "rustc-hash",
@@ -3173,14 +3173,14 @@ dependencies = [
 
 [[package]]
 name = "scad-format"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "scad-syntax",
 ]
 
 [[package]]
 name = "scad-geom"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "clipper2-rust",
  "harfrust",
@@ -3201,7 +3201,7 @@ dependencies = [
 
 [[package]]
 name = "scad-language"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "rustc-hash",
  "scad-eval",
@@ -3211,7 +3211,7 @@ dependencies = [
 
 [[package]]
 name = "scad-lsp"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "lsp-server",
  "lsp-types",
@@ -3226,7 +3226,7 @@ dependencies = [
 
 [[package]]
 name = "scad-mcp"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "base64 0.22.1",
  "rmcp",
@@ -3244,7 +3244,7 @@ dependencies = [
 
 [[package]]
 name = "scad-project"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "scad-engine",
  "tempfile",
@@ -3252,7 +3252,7 @@ dependencies = [
 
 [[package]]
 name = "scad-service"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "scad-check",
  "scad-engine",
@@ -3264,7 +3264,7 @@ dependencies = [
 
 [[package]]
 name = "scad-syntax"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "unicode-ident",
 ]
@@ -4619,7 +4619,7 @@ dependencies = [
 
 [[package]]
 name = "verify-update"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "base64 0.22.1",
  "minisign-verify",
