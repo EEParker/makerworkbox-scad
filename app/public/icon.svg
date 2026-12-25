@@ -1,7 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#2f3f9f"/>
-  <path d="M32 11 51 22v20L32 53 13 42V22z" fill="#d6a93c"/>
-  <path d="M32 11 51 22 32 33 13 22z" fill="#efcf7c"/>
-  <path d="M32 33 51 22v20L32 53z" fill="#a97f22"/>
-  <ellipse cx="32" cy="22" rx="8.5" ry="4.9" fill="#2f3f9f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="1024" height="1024">
+  <defs>
+    <linearGradient id="body" x2="0.35" y2="1">
+      <stop stop-color="#203954"/>
+      <stop offset="1" stop-color="#091827"/>
+    </linearGradient>
+    <linearGradient id="left" x2="0.28" y2="1">
+      <stop stop-color="#73fff0"/>
+      <stop offset="1" stop-color="#15bdc8"/>
+    </linearGradient>
+    <linearGradient id="right" x2="0.1" y2="1">
+      <stop stop-color="#34dbe8"/>
+      <stop offset="1" stop-color="#1784d5"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="122" height="122" rx="28" fill="url(#body)" stroke="#36516a" stroke-width="2"/>
+  <!-- A machined M with a loose solid above its socket. -->
+  <path fill="url(#left)" d="M17 37 64 64V89L37 73V108L17 96Z"/>
+  <path fill="url(#right)" d="M111 37 64 64V89L91 73V108L111 96Z"/>
+  <path fill="#a2fff2" d="M17 37 31 29 64 48 97 29 111 37 64 64Z"/>
+  <path fill="#126d87" d="M37 73 50 81V100L37 108Z"/>
+  <path fill="#095069" d="M91 73 78 81V100L91 108Z"/>
+  <path fill="#ffb02e" d="M44 21 64 32V54L44 43Z"/>
+  <path fill="#ff7622" d="M84 21 64 32V54L84 43Z"/>
+  <path fill="#ffe399" d="M44 21 64 10 84 21 64 32Z"/>
 </svg>
