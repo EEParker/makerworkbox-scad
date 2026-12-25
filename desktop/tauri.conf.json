@@ -22,7 +22,7 @@
     "security": {
       "csp": {
         "default-src": "'self'",
-        "connect-src": "'self' ipc: http://ipc.localhost https://data.jsdelivr.com https://cdn.jsdelivr.net",
+        "connect-src": "'self' ipc: http://ipc.localhost https://data.jsdelivr.com https://cdn.jsdelivr.net https://api.github.com https://raw.githubusercontent.com",
         "img-src": "'self' data: blob:",
         "style-src": "'self' 'unsafe-inline'"
       },

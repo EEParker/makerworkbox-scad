@@ -5,7 +5,7 @@ import type { FileData, ProjectInfo, ReferenceEntry } from '../host/types.ts';
 import { encode, freeName, isSource, unzip, withoutTopFolder, zip } from '../lib/files.ts';
 import { Folder, FolderOpen, History } from 'lucide-react';
 import { examples, loadExample, origin, preview, type Example } from '../lib/examples.ts';
-import { catalog, downloadLibrary } from '../lib/libraries.ts';
+import { catalog, downloadLibrary, githubSource, downloadGithub } from '../lib/libraries.ts';
 import {
   ask,
   attempt,
@@ -177,8 +177,8 @@ function Projects({ samples = false }: { samples?: boolean }) {
                 {!filtered.length && <p>No matching examples.</p>}
               </div>
               <p className="note">
-                {isDesktop ? 'Open a copy in Documents / Maker Workbox SCAD Examples.' : 'Open an editable copy in this browser.'} Each copy includes
-                a preview and the CC0 license. Sources include OpenSCAD and Maker Workbox SCAD.
+                {isDesktop ? 'Open a copy in Documents / Maker Workbox SCAD Examples.' : 'Open an editable copy in this browser.'} Each copy
+                includes a preview and the CC0 license. Sources include OpenSCAD and Maker Workbox SCAD.
               </p>
             </>
           ) : (
@@ -270,6 +270,32 @@ function Libraries() {
         setProgress(undefined);
       }
     });
+  const [repo, setRepo] = useState('');
+  const [revision, setRevision] = useState('');
+  const [error, setError] = useState('');
+  const importRepo = async () => {
+    setError('');
+    try {
+      const { name: initial } = githubSource(repo);
+      const name = (await ask({ text: 'Library folder name', initial, action: 'Add library' }))?.trim();
+      if (!name) return;
+      if (!/^[\w. -]+$/.test(name) || name.endsWith('.'))
+        throw Error('Use letters, digits, spaces, dots, and dashes. Remove any trailing dot.');
+      setProgress({ name: 'GitHub import', text: 'Connecting to GitHub…' });
+      const files = await downloadGithub(repo, revision, (done, total) =>
+        setProgress({ name: 'GitHub import', text: `${done} of ${total} files` }),
+      );
+      if ((await host.libraries()).some((folder) => folder.toLowerCase() === name.toLowerCase()))
+        throw Error('This library already exists. Choose another folder name.');
+      await add(name, files);
+      setRepo('');
+      setRevision('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setProgress(undefined);
+    }
+  };
   const importZip = async (file: File) => {
     const { folder, files } = withoutTopFolder(unzip(await bytesOf(file)));
     const suggestion = (folder ?? file.name.replace(/\.zip$/i, '')).replace(/-(master|main|v?\d[\d.]*)$/, '');
@@ -321,11 +347,38 @@ function Libraries() {
             </li>
           ))}
       </ul>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          void importRepo();
+        }}
+      >
+        <label htmlFor="repo">Public GitHub repository</label>
+        <div className="row">
+          <input
+            id="repo"
+            placeholder="https://github.com/owner/repository"
+            value={repo}
+            onChange={(e) => setRepo(e.target.value)}
+            required
+          />
+          <input
+            aria-label="Branch, tag, or commit"
+            placeholder="Default branch"
+            value={revision}
+            onChange={(e) => setRevision(e.target.value)}
+          />
+          <button disabled={!!progress || !repo.trim()}>Add from GitHub</button>
+        </div>
+        {progress?.name === 'GitHub import' && <output>{progress.text}</output>}
+        {error && <p role="alert">{error}</p>}
+      </form>
       <div className="row">
         <FilePicker label="Add from a ZIP file" accept=".zip" onPick={importZip} />
       </div>
       <p className="note">
-        Use a library with <code>include &lt;BOSL2/std.scad&gt;</code>. Downloads come from GitHub through jsdelivr.net.
+        Use a library with <code>include &lt;BOSL2/std.scad&gt;</code>. Catalog downloads use jsDelivr. Repository imports download directly
+        from GitHub.
       </p>
     </Dialog>
   );
