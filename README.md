@@ -6,7 +6,7 @@ A CAD program for the OpenSCAD language, written in Rust. It is a desktop app, a
 
 Change the wall thickness, divider count, or scoop radius in **Parameters** to preview a different HF-compatible bin. The model comes from the [Maker Workbox HF bins generator](https://makerworkbox.com/#storehouse).
 
-Windows is the only system it has been built and tested on so far. The web app also runs in browsers on other systems. This is an early version.
+This is an early version. The desktop app has been tested on Windows. Linux and macOS builds are experimental.
 
 - Runs OpenSCAD programs and libraries, such as BOSL2.
 - Editor with completion, hover help, folding, and errors where they occur.
@@ -22,13 +22,15 @@ Windows is the only system it has been built and tested on so far. The web app a
 
 ## Start
 
-[Download makerworkbox-scad for Windows x64](https://github.com/EEParker/makerworkbox-scad/releases/latest). Choose the installer or extract the portable ZIP and run `makerworkbox-scad-desktop.exe`. Both use Microsoft Edge WebView2.
+[Download the latest desktop release](https://github.com/EEParker/makerworkbox-scad/releases/latest). Check the release notes for available platforms. Windows uses the x64 setup EXE and Microsoft Edge WebView2. Linux uses an x64 AppImage. On macOS, choose the DMG for Apple silicon (`aarch64`) or Intel (`x86_64`).
+
+Starting with 0.1.1, select **Project > Check for updates**. The app also checks at startup once a day and asks before installing. Install 0.1.1 manually if you use 0.1.0. Updater signatures verify the download inside the app. Windows and macOS can still show publisher warnings during installation.
 
 Open a SCAD file and select a call in the Outline. Drag a ring to rotate, a face box to resize, or a teal corner to keep proportions. The editor previews each change as you drag. Click the eye beside an operation to hide it temporarily.
 
 ![The demo bracket with its rotate call selected, three rotation rings, and visibility controls in the Outline](docs/screenshots/rotation.png)
 
-To try the rotation rings, open `gizmos.scad` from the portable ZIP and select `rotate` in the Outline.
+To try the rotation rings, open [gizmos.scad](docs/gizmos.scad) and select `rotate` in the Outline.
 
 You can also [build the app from source](docs/building.md).
 

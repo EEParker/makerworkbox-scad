@@ -11,6 +11,8 @@ npm run build              # web app, into app\dist
 npm run desktop -- build   # installer, into target\release\bundle\nsis
 ```
 
+For a Windows desktop build only, skip `build-wasm.ps1` and `npm run build`. Use `npm ci` in `app` to install the locked dependencies. See [Desktop releases](releasing.md) for signed updates and the platform matrix.
+
 While working on the web app, use `npm run dev` in `app`.
 
 `tools\install-shortcut.ps1 -Folder PATH` builds the desktop app and the command line tool, copies them to a folder and puts a shortcut on the desktop. The checkout has to be at the latest `main`, without changes.
