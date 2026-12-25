@@ -498,6 +498,22 @@ test('a site can have the app as one of its tools', async () => {
   expect(await app.getByRole('button', { name: 'Open or create a project' }).count()).toBe(1);
 });
 
+test('sample previews leave room for the name and filename at every width', async () => {
+  await page.getByRole('button', { name: 'Examples', exact: true }).click();
+  await page.locator('.tiles img').evaluateAll((images) => Promise.all(images.map((image) => (image as HTMLImageElement).decode())));
+  for (const width of [1440, 760, 480, 390]) {
+    await page.setViewportSize({ width, height: 720 });
+    const clipped = await page
+      .locator('.tiles button')
+      .evaluateAll((buttons) =>
+        buttons
+          .filter((button) => button.scrollHeight > button.clientHeight + 1 || button.scrollWidth > button.clientWidth + 1)
+          .map((button) => button.textContent),
+      );
+    expect(clipped).toEqual([]);
+  }
+});
+
 test('every example runs', async () => {
   const failed: string[] = [];
   for (const example of examples) {

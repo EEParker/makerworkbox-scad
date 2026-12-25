@@ -1425,6 +1425,7 @@ main {
 }
 .tiles {
   display: grid;
+  grid-auto-rows: max-content;
   grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
   gap: 10px;
   align-content: start;
@@ -1443,6 +1444,7 @@ main {
   border: 1px solid var(--line);
 }
 .tiles img {
+  flex: none;
   width: 100%;
   aspect-ratio: 360/224;
   object-fit: cover;

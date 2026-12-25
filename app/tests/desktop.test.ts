@@ -125,6 +125,12 @@ describe.skipIf(process.platform !== 'win32' || !existsSync(program))('desktop a
     await page.getByLabel('Search examples').fill('logo');
     expect(await page.locator('.tiles button').count()).toBe(2);
     await page.getByLabel('Search examples').clear();
+    await page.locator('.tiles img').evaluateAll((images) => Promise.all(images.map((image) => (image as HTMLImageElement).decode())));
+    expect(
+      await page
+        .locator('.tiles button')
+        .evaluateAll((buttons) => buttons.every((button) => button.scrollHeight <= button.clientHeight + 1)),
+    ).toBe(true);
     await page.locator('.dialog').screenshot({ path: '../target/examples12.png' });
     await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click({ timeout: 4000 });
   });
