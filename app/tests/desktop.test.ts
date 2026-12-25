@@ -67,6 +67,7 @@ describe.skipIf(process.platform !== 'win32' || !existsSync(program))('desktop a
   });
 
   test('offers update checks in the project menu', async () => {
+    await page.getByRole('button', { name: 'Check for updates' }).waitFor({ timeout: 3000 });
     await page.locator('.project-button').click();
     await page.getByRole('menuitem', { name: 'Check for updates' }).waitFor({ timeout: 3000 });
     await page.keyboard.press('Escape');
