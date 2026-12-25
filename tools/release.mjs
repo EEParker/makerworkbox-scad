@@ -1,7 +1,7 @@
 // Run from the repository root. Only the signing phase needs private credentials.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -21,7 +21,11 @@ if (
   !config.plugins.updater.requireSignedVersion
 )
   throw Error('Check version and updater configuration');
-if (process.env.GITHUB_ACTIONS && (process.env.GITHUB_REF !== 'refs/tags/' + tag || process.env.GITHUB_REPOSITORY !== repository))
+if (
+  process.env.GITHUB_ACTIONS &&
+  ((process.env.GITHUB_REF !== 'refs/tags/' + tag && !(phase === 'stage' && process.env.GITHUB_REF === 'refs/heads/release/' + version)) ||
+    process.env.GITHUB_REPOSITORY !== repository)
+)
   throw Error('Unexpected release tag or repository');
 
 const targets = {
@@ -46,6 +50,7 @@ if (phase === 'stage') {
   const expected =
     { win32: 'windows', linux: 'linux', darwin: 'darwin' }[process.platform] + '-' + { x64: 'x86_64', arm64: 'aarch64' }[process.arch];
   if (target !== expected || !Object.hasOwn(targets, target)) throw Error('Wrong build host for ' + target);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'folder=' + folder + '\n');
   mkdirSync(folder, { recursive: true });
   const output = (extension) => path(asset(target, extension));
   if (target.startsWith('darwin')) {

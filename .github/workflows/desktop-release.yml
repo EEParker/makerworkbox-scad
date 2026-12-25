@@ -1,6 +1,7 @@
 name: Desktop release draft
 on:
   push:
+    branches: ['release/*']
     tags: ['v*.*.*']
 
 permissions:
@@ -40,7 +41,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf libfuse2 libclang-dev ninja-build
       - run: npm ci --prefix app
-      - run: npm --prefix app test -- tests/updates.test.ts
+      - run: npm --prefix app test -- tests/updates.test.ts tests/samples.test.ts
       - name: Build native desktop bundle
         shell: pwsh
         env:
@@ -50,16 +51,18 @@ jobs:
           if ($IsWindows) { . ./tools/env.ps1 }
           if ($IsMacOS) { $env:APPLE_SIGNING_IDENTITY = '-' }
           npm --prefix app run desktop -- build --bundles $env:BUNDLES -- --locked
-      - run: node tools/release.mjs stage ${{ matrix.platform }}
+      - id: package
+        run: node tools/release.mjs stage ${{ matrix.platform }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-${{ matrix.platform }}
-          path: target/desktop-${{ github.ref_name }}/
+          path: ${{ steps.package.outputs.folder }}/
           if-no-files-found: error
           compression-level: 0
           retention-days: 1
 
   draft:
+    if: github.ref_type == 'tag' && vars.DESKTOP_CI_SIGNING == 'true'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
