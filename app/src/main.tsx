@@ -51,7 +51,10 @@ async function start() {
   createRoot(document.getElementById('root')!).render(<App />);
   await openFirst().catch((error: Error) => notify(error.message, 'error'));
   if (import.meta.env.MODE === 'desktop' && import.meta.env.PROD) {
-    void import('./host/updates.ts').then(({ checkUpdates }) => checkUpdates(true));
+    void import('./host/updates.ts').then(({ checkUpdates }) => {
+      void checkUpdates(true);
+      window.setInterval(() => void checkUpdates(true), 86_400_000);
+    });
   }
   if (import.meta.env.MODE !== 'desktop' && isGuest) (await import('./embed.ts')).startEmbedding();
   if (import.meta.env.PROD && 'serviceWorker' in navigator && useApp.getState().host.platform === 'web') {

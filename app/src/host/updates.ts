@@ -2,7 +2,7 @@ import { check } from '@tauri-apps/plugin-updater';
 import { version } from '../../package.json';
 import { ask, notify, useApp } from '../store.ts';
 
-const lastCheck = 'scad.lastUpdateCheck';
+const lastCheck = `scad.lastUpdateCheck.${version}`;
 let busy = false;
 let installed = false;
 
@@ -28,13 +28,16 @@ export async function checkUpdates(background = false) {
     if (!background) notify('Checking for updates…');
     const update = await check({ timeout: 15000 });
     try {
-      localStorage.setItem(lastCheck, String(Date.now()));
+      useApp.setState({ availableUpdate: update?.version });
+      // Recheck pending updates after a restart so the install button stays discoverable.
+      if (update) localStorage.removeItem(lastCheck);
+      else localStorage.setItem(lastCheck, String(Date.now()));
       if (!update) {
         if (!background) notify(`Version ${version} is up to date.`);
         return;
       }
       if (background) {
-        notify(`Version ${update.version} is available. Choose File > Check for updates to install it.`);
+        notify(`Version ${update.version} is available. Select Update on the toolbar to install it.`);
         return;
       }
       if (!ready()) return;

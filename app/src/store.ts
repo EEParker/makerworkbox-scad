@@ -162,6 +162,7 @@ interface State {
   check?: CheckState;
   time: number;
   target?: Target;
+  availableUpdate?: string;
   notices: Notice[];
   dialog?: 'projects' | 'examples' | 'libraries' | 'settings' | 'reference' | 'share' | 'commands' | 'assistant' | 'places';
   /** What the dialog with places shows. */

@@ -7,7 +7,7 @@ const { check, ask, notify, state } = vi.hoisted(() => ({
   state: { open: { file: { dirty: false } } },
 }));
 vi.mock('@tauri-apps/plugin-updater', () => ({ check }));
-vi.mock('../src/store.ts', () => ({ ask, notify, useApp: { getState: () => state } }));
+vi.mock('../src/store.ts', () => ({ ask, notify, useApp: { getState: () => state, setState: vi.fn() } }));
 
 const root = { inert: false };
 const update = { version: '0.1.2', download: vi.fn(), install: vi.fn(), close: vi.fn() };
@@ -16,7 +16,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   state.open.file.dirty = false;
   vi.stubGlobal('document', { getElementById: () => root });
-  vi.stubGlobal('localStorage', { getItem: vi.fn(), setItem: vi.fn() });
+  vi.stubGlobal('localStorage', { getItem: vi.fn(), setItem: vi.fn(), removeItem: vi.fn() });
   check.mockResolvedValue(update);
   update.close.mockResolvedValue(undefined);
   ask.mockResolvedValue('');
@@ -26,11 +26,18 @@ test('automatic checks only notify and respect the daily interval', async () => 
   const { checkUpdates } = await import('../src/host/updates.ts');
   await checkUpdates(true);
   expect(notify).toHaveBeenCalledWith(expect.stringContaining('0.1.2'));
+  const { useApp } = await import('../src/store.ts');
+  expect(useApp.setState).toHaveBeenCalledWith({ availableUpdate: update.version });
+  expect(localStorage.removeItem).toHaveBeenCalled();
   expect(ask).not.toHaveBeenCalled();
   expect(update.close).toHaveBeenCalledOnce();
+  check.mockResolvedValueOnce(null);
+  await checkUpdates(true);
+  expect(useApp.setState).toHaveBeenLastCalledWith({ availableUpdate: undefined });
+  expect(localStorage.setItem).toHaveBeenCalled();
   vi.mocked(localStorage.getItem).mockReturnValue(String(Date.now()));
   await checkUpdates(true);
-  expect(check).toHaveBeenCalledOnce();
+  expect(check).toHaveBeenCalledTimes(2);
 });
 
 test('cancellation and unsaved changes both prevent downloads', async () => {

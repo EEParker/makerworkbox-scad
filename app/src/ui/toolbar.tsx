@@ -1,4 +1,5 @@
 import {
+  ArrowDownToLine,
   BookOpen,
   Box,
   ChevronDown,
@@ -33,6 +34,8 @@ const formatNames: Record<string, string> = {
 
 export function Toolbar() {
   const { project, host, settings, run, pageActions } = useApp();
+  const available = useApp((state) => state.availableUpdate);
+  const check = () => void import('../host/updates.ts').then(({ checkUpdates }) => checkUpdates());
   const running = run.status === 'running';
   const dirty = useApp((state) => Object.values(state.open).some((file) => file.dirty));
   const newProject = () =>
@@ -47,9 +50,7 @@ export function Toolbar() {
       .map((id) => commands.find((command) => command.id === id)!)
       .filter(isAvailable)
       .map((command) => ({ label: command.title, hint: command.shortcut, onSelect: () => execute(command.id) })),
-    ...(import.meta.env.MODE === 'desktop'
-      ? [{ label: 'Check for updates', onSelect: () => void import('../host/updates.ts').then(({ checkUpdates }) => checkUpdates()) }]
-      : []),
+    ...(import.meta.env.MODE === 'desktop' ? [{ label: 'Check for updates', onSelect: check }] : []),
   ];
 
   return (
@@ -137,6 +138,17 @@ export function Toolbar() {
         <CommandButton id="reference" icon={BookOpen} />
       </span>
       <CommandButton id="commands" icon={Command} />
+      {import.meta.env.MODE === 'desktop' && (
+        <button
+          className={available ? 'run' : 'icon-button'}
+          title="Check for updates"
+          aria-label={available ? `Update to ${available}` : 'Check for updates'}
+          onClick={check}
+        >
+          <ArrowDownToLine size={16} />
+          {available && `Update ${available}`}
+        </button>
+      )}
       <CommandButton id="settings" icon={Settings} />
     </header>
   );
