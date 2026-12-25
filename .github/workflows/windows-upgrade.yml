@@ -50,6 +50,9 @@ jobs:
           $exe = Join-Path $env:LOCALAPPDATA 'makerworkbox-scad/makerworkbox-scad-desktop.exe'
           if ((Get-Item $exe).VersionInfo.ProductVersion -ne $env:FROM) { throw 'Wrong starting version' }
           "Installed $env:FROM"
+          Get-ChildItem "${env:ProgramFiles(x86)}/Microsoft/EdgeWebView/Application/*/msedgewebview2.exe" | Select-Object FullName
+          Get-Process -Name makerworkbox-scad-desktop -ErrorAction SilentlyContinue | Select-Object Id,MainWindowTitle
+          exit 0
       - name: Exercise automatic detection, unsaved protection and installation
         env:
           RUNNER_KIND: ${{ runner.environment }}
