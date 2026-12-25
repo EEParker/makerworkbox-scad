@@ -30,6 +30,7 @@ pub struct RunSettings {
     /// `$t`
     pub time: f64,
     pub view: Option<ViewSettings>,
+    pub hidden: Vec<Vec<usize>>,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize)]
@@ -467,7 +468,8 @@ impl Service {
                 field_of_view: view.angle,
             };
         }
-        self.engine.render(&Job { path, files, overrides: &settings.overrides, options, cancelled })
+        self.engine
+            .render_visible(&Job { path, files, overrides: &settings.overrides, options, cancelled }, &settings.hidden)
     }
 
     /// Writes the result in a file format, chosen by its usual extension. STEP files can add
@@ -795,6 +797,22 @@ mod tests {
         let part = &reply.json["selection"]["parts"][1];
         assert_eq!((&part["place"]["name"], &part["moves"][1]["value"]), (&json!("cube"), &json!(4.0)));
         assert_eq!(part["place"]["from"], 28);
+    }
+
+    #[test]
+    fn hidden_operations_preserve_outline_paths() {
+        let source = "intersection(){ cube(10); translate([20,0,0]) cube(5); }";
+        let run = |hidden: Value| ask(source, json!({"op":"render","path":"main.scad","hidden":hidden}));
+        assert!(run(json!([])).data.is_empty());
+        let visible = run(json!([[0, 1]]));
+        assert!(!visible.data.is_empty());
+        let row = &visible.json["outline"]["calls"][0]["children"][1];
+        assert_eq!(row["name"], "translate");
+        assert_eq!(row["nodes"], json!([1]));
+        assert!(run(json!([[0]])).data.is_empty());
+        let marked = ask("!cube(10);", json!({"op":"render","path":"main.scad","hidden":[[]]}));
+        assert!(marked.data.is_empty());
+        assert_eq!(marked.json["outline"]["calls"][0]["name"], "cube");
     }
 
     #[test]

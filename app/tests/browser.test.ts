@@ -814,7 +814,7 @@ test('the outline keeps to the code when it changes', async () => {
 
   // Closing a call with the selection in it selects the call.
   await row('circle').click();
-  await row('linear_extrude').locator('svg').click();
+  await row('linear_extrude').locator(':scope > svg').click();
   await expect.poll(selected).toEqual(['linear_extrude 10']);
   expect(await tree.getAttribute('aria-activedescendant')).toBe(await row('linear_extrude').getAttribute('id'));
 
@@ -1075,4 +1075,21 @@ test('resize shows face and corner boxes and edits the selected call', async () 
   await page.mouse.up();
   await expect.poll(async () => (await size())[0]).toBeGreaterThan(x!);
   expect((await size()).slice(1)).toEqual([y, z]);
+});
+
+test('outline eyes hide individual instances without editing code', async () => {
+  const source = 'for (x=[0,30]) translate([x,0,0]) cube(10);';
+  await write(source);
+  await expect.poll(size).toEqual([40, 10, 10]);
+  const tree = page.getByRole('tree', { name: 'Outline' });
+  const eye = (name: string) => tree.getByRole('button', { name });
+  await eye('Hide translate').first().click();
+  await expect.poll(size).toEqual([10, 10, 10]);
+  expect(await page.locator('.cm-content').innerText()).toBe(source);
+  await eye('Show translate').click();
+  await expect.poll(size).toEqual([40, 10, 10]);
+  await eye('Hide for').click();
+  await eye('Show for').waitFor();
+  await page.getByRole('button', { name: 'Show all', exact: true }).click();
+  await expect.poll(size).toEqual([40, 10, 10]);
 });

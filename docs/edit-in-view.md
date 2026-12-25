@@ -16,6 +16,8 @@ The outline beside the code lists the calls that made the model. Selecting a cal
 | The code | Put the cursor into it. "Show handles for the call at the cursor" in the settings turns this off |
 | The view | Click it with "Move and resize parts" |
 
+Click the eye beside an operation to hide it in the preview. Click again to restore it, or choose **Show all**. Space toggles the selected row. Editing the model or running a full render resets visibility. Model exports include all operations.
+
 The code of the call is highlighted, and the view shows its handles and sizes. A call without any shows those of the calls around it.
 
 - A call in a loop or a module is listed each time it runs. The cursor in the code selects the first one.

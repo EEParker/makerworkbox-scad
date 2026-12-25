@@ -97,12 +97,17 @@ impl Engine {
 
     /// Runs the source without computing geometry.
     pub fn evaluate(&mut self, job: &Job) -> Outcome {
-        with_deep_stack(|| self.run(job, false))
+        with_deep_stack(|| self.run(job, false, &[]))
     }
 
     /// Runs the source and computes its geometry.
     pub fn render(&mut self, job: &Job) -> Outcome {
-        with_deep_stack(|| self.run(job, true))
+        with_deep_stack(|| self.run(job, true, &[]))
+    }
+
+    /// Render a view with selected operations omitted. Paths are relative to the effective root.
+    pub fn render_visible(&mut self, job: &Job, hidden: &[Vec<usize>]) -> Outcome {
+        with_deep_stack(|| self.run(job, true, hidden))
     }
 
     /// Writes the solid of a run as a STEP file with exact surfaces. Messages about what is flat in
@@ -122,19 +127,22 @@ impl Engine {
         Ok(step.text.into_bytes())
     }
 
-    fn run(&mut self, job: &Job, geometry: bool) -> Outcome {
+    fn run(&mut self, job: &Job, geometry: bool, hidden: &[Vec<usize>]) -> Outcome {
         #[allow(unused_mut)]
-        let mut outcome = self.run_once(job, geometry);
+        let mut outcome = self.run_once(job, geometry, hidden);
         #[cfg(not(target_arch = "wasm32"))]
         if self.installed_fonts.add_missing(&mut self.renderer) && !(job.cancelled)() {
-            outcome = self.run_once(job, geometry);
+            outcome = self.run_once(job, geometry, hidden);
         }
         outcome
     }
 
-    fn run_once(&mut self, job: &Job, geometry: bool) -> Outcome {
+    fn run_once(&mut self, job: &Job, geometry: bool, hidden: &[Vec<usize>]) -> Outcome {
         let program = self.session.load(job.path, job.files, job.overrides);
-        let evaluation = evaluate(&program, job.files, self.renderer.fonts(), &job.options, job.cancelled);
+        let mut evaluation = evaluate(&program, job.files, self.renderer.fonts(), &job.options, job.cancelled);
+        if !hidden.is_empty() {
+            hide_operations(&mut evaluation.root, hidden);
+        }
         let mut messages = evaluation.messages;
         let mut rendered = Rendered::default();
         // A failed assertion still shows what was built before it.
@@ -145,6 +153,21 @@ impl Engine {
         }
         let aborted = evaluation.aborted || cancelled || rendered.cancelled;
         Outcome { program, root: evaluation.root, rendered, messages, aborted }
+    }
+}
+
+/// Keep sibling indices and the hidden row's source span. An empty Flow is absent
+/// even inside an intersection or a difference.
+fn hide_operations(root: &mut Node, hidden: &[Vec<usize>]) {
+    fn marked(node: &mut Node) -> Option<&mut Node> {
+        if node.modifiers.root { Some(node) } else { node.children.iter_mut().find_map(marked) }
+    }
+    let root = if std::ptr::eq(scad_geom::effective_root(root), root) { root } else { marked(root).unwrap() };
+    for path in hidden {
+        if let Some(node) = path.iter().try_fold(&mut *root, |node, &i| node.children.get_mut(i)) {
+            node.kind = scad_eval::NodeKind::Flow;
+            node.children.clear();
+        }
     }
 }
 

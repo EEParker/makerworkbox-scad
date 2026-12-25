@@ -118,6 +118,8 @@ export interface RunState {
   /** The file that was run. */
   path?: string;
   report?: RunReport;
+  /** Operations hidden in this preview only. */
+  hidden?: number[][];
   data?: ArrayBuffer;
   milliseconds?: number;
   startedAt?: number;
@@ -692,7 +694,7 @@ function runRequest(path: string, mode: Mode) {
 }
 
 /** Resolves to the new state, or to nothing when it was stopped or another run took over. */
-export async function runModel(mode: Mode): Promise<RunState | undefined> {
+export async function runModel(mode: Mode, visibility?: number[][]): Promise<RunState | undefined> {
   const { host, analysis } = get();
   const path = mainFile();
   if (!path) return;
@@ -702,18 +704,21 @@ export async function runModel(mode: Mode): Promise<RunState | undefined> {
   const startedAt = performance.now();
   const version = changes;
   const previous = get().run;
+  const hidden =
+    mode === 'preview' ? (visibility ?? (previous.version === version && previous.path === path ? previous.hidden : undefined)) : undefined;
   const mine: RunState = { ...previous, status: 'running', mode, startedAt, problem: undefined };
   stale = false;
   set({ run: mine });
   let next: RunState;
   let isStopped = false;
   try {
-    const reply: EngineReply<RunReport> = await host.engine.run({ op: 'render', ...runRequest(path, mode) });
+    const reply: EngineReply<RunReport> = await host.engine.run({ op: 'render', ...runRequest(path, mode), hidden });
     next = {
       status: reply.json.ok ? 'done' : 'failed',
       mode,
       path,
       report: reply.json,
+      hidden,
       data: reply.data,
       milliseconds: performance.now() - startedAt,
       version,
@@ -756,7 +761,7 @@ export async function askModel<T>(request: { op: string } & Record<string, unkno
   if (!path) throw Error('Open a .scad file first.');
   if (run.status === 'running' || check?.status === 'running') throw Error('The model is not ready yet. Try again in a moment.');
   if (!isUpToDate()) throw Error('The model on the screen is older than the code. Run it first.');
-  const answer = host.engine.run<T>({ ...request, ...runRequest(path, run.mode) });
+  const answer = host.engine.run<T>({ ...request, ...runRequest(path, run.mode), hidden: run.hidden });
   asking = answer;
   try {
     return await answer;

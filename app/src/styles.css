@@ -490,6 +490,23 @@ main {
   font-size: 11px;
   color: var(--muted);
 }
+.calls [data-hidden] :is(span, small) {
+  color: var(--muted);
+  opacity: 0.7;
+}
+.calls button {
+  flex: none;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+}
+.calls button:hover svg,
+.calls [data-hidden] button svg {
+  color: var(--accent);
+}
 .calls p {
   padding: 4px 12px;
   color: var(--muted);

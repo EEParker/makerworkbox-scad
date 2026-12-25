@@ -1,7 +1,7 @@
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Eye, EyeOff } from 'lucide-react';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { rowsOf, rowsTo, selectCall, type Row } from '../selection.ts';
-import { goTo, isUpToDate, notify, useApp } from '../store.ts';
+import { goTo, isUpToDate, notify, runModel, useApp } from '../store.ts';
 
 /** Calls with more others in them are closed at first. */
 const MANY = 12;
@@ -11,7 +11,13 @@ const keyOf = ({ nodes }: Row) => nodes.join('.');
 
 /** The operations of the model as a tree. Selecting one shows its code and its handles. */
 export function Outline() {
-  const report = useApp(({ run }) => run.report);
+  const { report, hidden = [], status } = useApp((state) => state.run);
+  const hiddenKeys = new Set(hidden.map((nodes) => nodes.join('.')));
+  const toggle = (row: Row) => {
+    if (!isUpToDate()) return notify('Run the current code before changing visibility.');
+    const next = hiddenKeys.has(keyOf(row)) ? hidden.filter((nodes) => nodes.join('.') !== keyOf(row)) : [...hidden, row.nodes];
+    void runModel('preview', next);
+  };
   const path = useApp(({ run }) => run.path);
   const selected = useApp((state) => state.selected);
   const [isOpen, setOpen] = useState<Record<string, boolean>>({});
@@ -51,12 +57,14 @@ export function Outline() {
 
   if (!rows.length) return null;
   const onKeyDown = (event: KeyboardEvent) => {
+    if (event.target !== event.currentTarget) return;
     const at = current ? visible.indexOf(current) : -1;
     const select = (row: Row | undefined) => row && selectCall(row.nodes, 'outline');
     if (event.key === 'ArrowDown') select(visible[at + 1]);
     else if (event.key === 'ArrowUp') select(visible[Math.max(0, at - 1)]);
     else if (event.key === 'ArrowRight' && current) shows(current) ? select(current.children[0]) : open(current, true);
     else if (event.key === 'ArrowLeft' && current) shows(current) ? open(current, false) : select(way.at(-2));
+    else if (event.key === ' ' && current) toggle(current);
     else if (event.key === 'Enter' && current) goToCode(current);
     else return;
     event.preventDefault();
@@ -65,6 +73,17 @@ export function Outline() {
     <>
       <div className="panel-title">
         <h2>Outline</h2>
+        {hidden.length > 0 && (
+          <button
+            type="button"
+            className="choice"
+            title="Restore all hidden operations. Model exports always include them."
+            disabled={status === 'running'}
+            onClick={() => void runModel('preview', [])}
+          >
+            Show all
+          </button>
+        )}
       </div>
       <div
         className="calls"
@@ -77,12 +96,17 @@ export function Outline() {
       >
         {visible.map((row) => {
           const { call, depth, children } = row;
+          const off = hiddenKeys.has(keyOf(row));
+          const Icon = off ? EyeOff : Eye;
+          const action = (off ? 'Show ' : 'Hide ') + call.name + ' on line ' + call.line;
           return (
             <div
               key={keyOf(row)}
               id={'call-' + keyOf(row)}
               role="treeitem"
               aria-level={depth + 1}
+              aria-label={call.name + ' ' + call.arguments}
+              data-hidden={off || undefined}
               aria-selected={row === current}
               aria-expanded={children.length ? shows(row) : undefined}
               title={`${call.name}(${call.arguments}), line ${call.line}`}
@@ -99,6 +123,19 @@ export function Outline() {
                 }}
               />
               <span>{call.name}</span> <small>{call.arguments}</small>
+              <button
+                type="button"
+                aria-label={action}
+                title={action + ' in the preview'}
+                disabled={status === 'running'}
+                onDoubleClick={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  toggle(row);
+                }}
+              >
+                <Icon size={14} />
+              </button>
             </div>
           );
         })}
