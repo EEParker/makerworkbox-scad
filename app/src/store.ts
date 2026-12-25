@@ -358,9 +358,9 @@ export async function mayLeave() {
   return !unsaved.length || (await confirmed(`Discard the changes to ${unsaved.map(fileName).join(', ')}?`, 'Discard'));
 }
 
-export async function createProject(name: string, files: FileData, wanted?: string) {
+export async function createProject(name: string, files: FileData, wanted?: string, example = false) {
   if (!(await mayLeave())) return;
-  const project = await get().host.create(name, files);
+  const project = await get().host.create(name, files, example);
   if (project) await showProject(project, wanted);
 }
 

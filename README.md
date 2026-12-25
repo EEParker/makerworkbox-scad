@@ -24,7 +24,9 @@ This is an early version. The desktop app has been tested on Windows. Linux and 
 
 [Download the latest desktop release](https://github.com/MakerWorkbox/makerworkbox-scad/releases/latest). Check the release notes for available platforms. Windows uses the x64 setup EXE and Microsoft Edge WebView2. Linux uses an x64 AppImage. On macOS, choose the DMG for Apple silicon (`aarch64`) or Intel (`x86_64`).
 
-Starting with 0.1.1, select **Project > Check for updates**. The app also checks at startup once a day and asks before installing. Install 0.1.1 manually if you use 0.1.0. Updater signatures verify the download inside the app. Windows and macOS can still show publisher warnings during installation.
+Starting with 0.1.1, select **File > Check for updates**. The app also checks at startup once a day and asks before installing. Install 0.1.1 manually if you use 0.1.0. Updater signatures verify the download inside the app. Windows and macOS can still show publisher warnings during installation.
+
+Press **Ctrl+O** to find recent projects by name or path. Open **Examples** to browse sample folders and previews. Each sample opens as a new project with its license and preview. Desktop copies are in **Documents / Maker Workbox SCAD Examples**. Press **Ctrl+,** to search settings. On macOS, use Command instead of Ctrl.
 
 Open a SCAD file and select a call in the Outline. Drag a ring to rotate, a face box to resize, or a teal corner to keep proportions. The editor previews each change as you drag. Click the eye beside an operation to hide it temporarily.
 

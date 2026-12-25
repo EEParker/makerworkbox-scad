@@ -290,8 +290,8 @@ export interface Host {
   projects(): Promise<ProjectInfo[]>;
   open(id: string): Promise<Project>;
   /** Asks where to put it if the platform has folders. `undefined` when the user backs out. */
-  create(name: string, files: FileData): Promise<Project | undefined>;
-  /** Lets the user pick a project folder. Only where the platform has folders. */
+  create(name: string, files: FileData, example?: boolean): Promise<Project | undefined>;
+  pickScad?(): Promise<{ project: Project; file: string } | undefined>;
   pick?(): Promise<Project | undefined>;
   renameProject?(id: string, name: string): Promise<void>;
   forget(id: string): Promise<void>;

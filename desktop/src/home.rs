@@ -117,12 +117,21 @@ impl Home {
 
     /// Makes an empty folder for a new project.
     pub fn create(&self, name: &str) -> Result<ProjectInfo, String> {
+        self.create_in(&self.new_projects, name)
+    }
+
+    pub fn create_example(&self, name: &str) -> Result<ProjectInfo, String> {
+        // Keep samples outside the user project namespace, including a project named Examples.
+        self.create_in(&self.new_projects.with_file_name("Maker Workbox SCAD Examples"), name)
+    }
+
+    fn create_in(&self, parent: &Path, name: &str) -> Result<ProjectInfo, String> {
         let name = folder_name(name);
-        let fail = |e: std::io::Error| format!("Can't create a project in '{}': {e}", self.new_projects.display());
-        std::fs::create_dir_all(&self.new_projects).map_err(fail)?;
+        let fail = |e: std::io::Error| format!("Can't create a project in '{}': {e}", parent.display());
+        std::fs::create_dir_all(parent).map_err(fail)?;
         let names = std::iter::once(name.clone()).chain((2..1000).map(|number| format!("{name} {number}")));
         for name in names {
-            let folder = self.new_projects.join(name);
+            let folder = parent.join(name);
             match std::fs::create_dir(&folder) {
                 Ok(()) => return self.remember(&folder),
                 Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {}
@@ -177,6 +186,18 @@ mod tests {
         let names: Vec<String> = open().projects().into_iter().map(|project| project.name).collect();
         assert_eq!(names, ["a-b- c"]);
         assert!(folder.path().join("projects/a-b- c 2").is_dir());
+    }
+
+    #[test]
+    fn examples_never_write_into_a_project_named_examples() {
+        let root = tempfile::tempdir().unwrap();
+        let home = Home::at(root.path().join("settings"), root.path().join("projects")).unwrap();
+        home.create("Examples").unwrap();
+        let first = home.create_example("Box").unwrap();
+        let next = home.create_example("Box").unwrap();
+        assert_ne!(first.id, next.id);
+        assert!(root.path().join("Maker Workbox SCAD Examples/Box").is_dir());
+        assert!(!root.path().join("projects/Examples/Box").exists());
     }
 
     #[test]

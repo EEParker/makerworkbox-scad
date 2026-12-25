@@ -54,6 +54,7 @@ describe.skipIf(process.platform !== 'win32' || !existsSync(program))('desktop a
       { timeout: 30_000, interval: 250 },
     );
     page = browser.contexts()[0]!.pages()[0]!;
+    page.setDefaultTimeout(8000);
   });
   afterAll(async () => {
     await browser?.close();
@@ -110,11 +111,32 @@ describe.skipIf(process.platform !== 'win32' || !existsSync(program))('desktop a
     await page.keyboard.press('Control+S');
   });
 
+  test('searches settings and browses project folders', async () => {
+    await page.keyboard.press('Control+,');
+    await page.getByLabel('Search settings').fill('gizmo', { timeout: 4000 });
+    expect(await page.locator('.settings label').count()).toBe(1);
+    await page.getByLabel('Search settings').fill('orthographic');
+    await page.getByText('Without perspective').waitFor({ timeout: 3000 });
+    await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click({ timeout: 4000 });
+    await page.keyboard.press('Control+o');
+    await page.getByLabel('Search projects').fill('bracket', { timeout: 4000 });
+    await expect.poll(() => page.locator('.project-results .main').count()).toBe(1);
+    await page.getByRole('button', { name: 'Basics', exact: true }).click();
+    await page.getByLabel('Search examples').fill('logo');
+    expect(await page.locator('.tiles button').count()).toBe(2);
+    await page.getByLabel('Search examples').clear();
+    await page.locator('.dialog').screenshot({ path: '../target/examples12.png' });
+    await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click({ timeout: 4000 });
+  });
+
   test('creates projects in its folder', async () => {
     await page.getByRole('button', { name: 'Examples', exact: true }).click();
     await page.locator('.tiles').getByRole('button', { name: 'Logo with text', exact: true }).click();
     await page.locator('.tab.current', { hasText: 'logo_and_text.scad' }).waitFor();
-    expect(readdirSync(join(home, 'projects', 'Logo with text')).sort()).toEqual(['logo.scad', 'logo_and_text.scad']);
+    const sample = join(home, 'Maker Workbox SCAD Examples', 'Logo with text');
+    expect(readdirSync(sample).sort()).toEqual(['LICENSE.txt', 'logo.scad', 'logo_and_text.scad', 'preview.png']);
+    expect(readFileSync(join(sample, 'LICENSE.txt'), 'utf8')).toContain('Creative Commons');
+    expect(readFileSync(join(sample, 'preview.png'))).toEqual(readFileSync('examples/previews/logo_and_text.png'));
     await expect.poll(() => page.locator('.status [role=status]').innerText()).toContain('Previewed');
   });
 

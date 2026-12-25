@@ -123,6 +123,17 @@ export const commands: Command[] = [
     run: () => set({ dialog: 'projects' }),
     available: isStandalone,
   },
+  {
+    id: 'open-scad',
+    title: 'Open SCAD file…',
+    shortcut: 'Ctrl+Shift+O',
+    available: isDesktop,
+    run: async () => {
+      if (!(await mayLeave())) return;
+      const picked = await get().host.pickScad?.();
+      if (picked) await showProject(picked.project, picked.file);
+    },
+  },
   { id: 'open-folder', title: 'Open a folder', run: pickFolder, available: isDesktop },
   { id: 'export-project', title: 'Save the project as ZIP', run: exportProject },
   { id: 'examples', title: 'Examples', run: () => set({ dialog: 'examples' }), available: isStandalone },

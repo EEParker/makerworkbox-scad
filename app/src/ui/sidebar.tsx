@@ -1,5 +1,5 @@
 import { FileBox, FileCode, FileImage, FilePlus, FileText, FileType, Pin, Upload } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { execute } from '../commands.ts';
 import { fileName, isSource, isText, problemWithName } from '../lib/files.ts';
 import { addFiles, attempt, confirmed, goTo, notify, openFile, pin, removeFile, renameFile, useApp } from '../store.ts';
@@ -98,6 +98,10 @@ function FileRow({ path }: { path: string }) {
 
 export function Sidebar() {
   const { files, current, analysis } = useApp();
+  const [filter, setFilter] = useState('');
+  const projectId = useApp((state) => state.project?.id);
+  useEffect(() => setFilter(''), [projectId]);
+  const visible = files.filter((path) => path.toLowerCase().includes(filter.trim().toLowerCase()));
   const picker = useRef<HTMLInputElement>(null);
   const outline = (current && analysis[current]?.outline) || [];
   const definitions = outline.filter((item) => item.kind !== 'variable');
@@ -119,8 +123,19 @@ export function Sidebar() {
           }}
         />
       </div>
+      {(files.length > 4 || filter) && (
+        <input
+          className="filter-files"
+          type="search"
+          aria-label="Filter files"
+          placeholder="Filter files"
+          value={filter}
+          onChange={(event) => setFilter(event.target.value)}
+        />
+      )}
       <div className="files">
-        {files.map((path) => (
+        {filter && !visible.length && <p className="note">No matching files.</p>}
+        {visible.map((path) => (
           <FileRow key={path} path={path} />
         ))}
       </div>

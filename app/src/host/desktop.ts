@@ -105,10 +105,15 @@ export function desktopHost(): Host {
     projects: () => invoke('projects'),
     open: async (id) => project(await invoke('open_project', { id })),
 
-    async create(name, files) {
-      const created = project(await invoke('create_project', { name }));
+    async create(name, files, example = false) {
+      const created = project(await invoke('create_project', { name, example }));
       for (const [path, data] of Object.entries(files)) await created.write(path, data);
       return created;
+    },
+
+    async pickScad() {
+      const picked = await invoke<{ project: ProjectInfo; file: string } | null>('pick_scad');
+      return picked ? { project: project(picked.project), file: picked.file } : undefined;
     },
 
     async pick() {

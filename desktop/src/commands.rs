@@ -61,6 +61,25 @@ pub fn projects(home: State<Home>) -> Vec<ProjectInfo> {
     home.projects()
 }
 
+/// Open the original file with its sibling libraries and imports.
+#[tauri::command]
+pub async fn pick_scad(app: AppHandle) -> Result<Option<Initial>> {
+    in_background(move || {
+        let Some(file) = app.dialog().file().add_filter("OpenSCAD", &["scad"]).blocking_pick_file() else {
+            return Ok(None);
+        };
+        let path = file.into_path().map_err(|e| e.to_string())?;
+        let folder = path.parent().ok_or("The file has no project folder.")?;
+        let file = path.file_name().and_then(|name| name.to_str()).ok_or("Invalid file name.")?.to_owned();
+        let message = format!("Open {} as the project folder for {file}? Project exports and shared links can include other files in this folder.", folder.display());
+        if !app.dialog().message(message).buttons(tauri_plugin_dialog::MessageDialogButtons::OkCancel).blocking_show() {
+            return Ok(None);
+        }
+        Ok(Some(Initial { project: app.state::<Home>().remember(folder)?, file: Some(file) }))
+    })
+    .await
+}
+
 /// Lets the user choose a folder.
 #[tauri::command]
 pub async fn pick_project(app: AppHandle) -> Result<Option<ProjectInfo>> {
@@ -75,8 +94,8 @@ pub async fn pick_project(app: AppHandle) -> Result<Option<ProjectInfo>> {
 }
 
 #[tauri::command]
-pub fn create_project(home: State<Home>, name: &str) -> Result<ProjectInfo> {
-    home.create(name)
+pub fn create_project(home: State<Home>, name: &str, example: Option<bool>) -> Result<ProjectInfo> {
+    if example.unwrap_or(false) { home.create_example(name) } else { home.create(name) }
 }
 
 /// Moves a project to the top of the list.

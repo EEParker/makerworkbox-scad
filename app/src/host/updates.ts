@@ -34,7 +34,7 @@ export async function checkUpdates(background = false) {
         return;
       }
       if (background) {
-        notify(`Version ${update.version} is available. Choose Project > Check for updates to install it.`);
+        notify(`Version ${update.version} is available. Choose File > Check for updates to install it.`);
         return;
       }
       if (!ready()) return;

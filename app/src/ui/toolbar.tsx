@@ -5,6 +5,7 @@ import {
   Command,
   Download,
   FolderOpen,
+  Save,
   Library,
   Link,
   Play,
@@ -14,7 +15,7 @@ import {
   SquareCheck,
 } from 'lucide-react';
 import { commands, execute, isAvailable, modelFormats, tip } from '../commands.ts';
-import { attempt, changeSettings, createProject, embedded, useApp } from '../store.ts';
+import { ask, attempt, changeSettings, createProject, embedded, useApp } from '../store.ts';
 import { encode } from '../lib/files.ts';
 import { CommandButton, Menu } from './controls.tsx';
 
@@ -34,17 +35,21 @@ export function Toolbar() {
   const { project, host, settings, run, pageActions } = useApp();
   const running = run.status === 'running';
   const dirty = useApp((state) => Object.values(state.open).some((file) => file.dirty));
-  const newProject = () => attempt(() => createProject('Untitled', { 'main.scad': encode('cube([20, 30, 10]);\n') }));
+  const newProject = () =>
+    attempt(async () => {
+      const name = await ask({ text: 'New project', initial: 'Untitled', action: 'Create' });
+      if (name) await createProject(name, { 'main.scad': encode('cube([20, 30, 10]);\n') });
+    });
 
   const projectMenu = () => [
     { label: 'New project', onSelect: newProject },
-    ...(import.meta.env.MODE === 'desktop'
-      ? [{ label: 'Check for updates', onSelect: () => void import('../host/updates.ts').then(({ checkUpdates }) => checkUpdates()) }]
-      : []),
-    ...['projects', 'open-folder', 'export-project', 'share']
+    ...['projects', 'open-scad', 'open-folder', 'new-file', 'save', 'export-project', 'share', 'examples', 'libraries', 'settings']
       .map((id) => commands.find((command) => command.id === id)!)
       .filter(isAvailable)
       .map((command) => ({ label: command.title, hint: command.shortcut, onSelect: () => execute(command.id) })),
+    ...(import.meta.env.MODE === 'desktop'
+      ? [{ label: 'Check for updates', onSelect: () => void import('../host/updates.ts').then(({ checkUpdates }) => checkUpdates()) }]
+      : []),
   ];
 
   return (
@@ -53,10 +58,11 @@ export function Toolbar() {
         <>
           <Menu
             className="project-button"
-            label="Project"
+            label="File"
             button={
               <>
                 <img src="./icon.svg" alt="" width={20} height={20} />
+                <b>File</b>
                 <span>{project?.name}</span>
                 {dirty && !host.autosaves && <span className="unsaved" title="Unsaved changes" />}
                 <ChevronDown size={14} />
@@ -65,8 +71,20 @@ export function Toolbar() {
             entries={projectMenu}
           />
           <span className="extra">
-            <CommandButton id="projects" icon={FolderOpen} />
-            <CommandButton id="examples" icon={Shapes} />
+            {host.platform === 'desktop' && <CommandButton id="save" icon={Save} />}
+            <button
+              className="quiet browse"
+              aria-label="Open or create a project"
+              title={tip('projects')}
+              onClick={() => execute('projects')}
+            >
+              <FolderOpen size={16} />
+              <span>Projects</span>
+            </button>
+            <button className="quiet browse" aria-label="Examples" onClick={() => execute('examples')}>
+              <Shapes size={16} />
+              <span>Examples</span>
+            </button>
             <CommandButton id="libraries" icon={Library} />
           </span>
         </>

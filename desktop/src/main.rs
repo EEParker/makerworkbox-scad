@@ -42,6 +42,7 @@ fn main() -> ExitCode {
             commands::initial_project,
             commands::projects,
             commands::pick_project,
+            commands::pick_scad,
             commands::create_project,
             commands::open_project,
             commands::forget_project,

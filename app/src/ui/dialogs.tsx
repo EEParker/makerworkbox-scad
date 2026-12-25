@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { commands, execute, isAvailable, shareLink } from '../commands.ts';
 import { inserter } from '../editor/editor.tsx';
 import type { FileData, ProjectInfo, ReferenceEntry } from '../host/types.ts';
 import { encode, freeName, isSource, unzip, withoutTopFolder, zip } from '../lib/files.ts';
-import { examples, loadExample, type Example } from '../lib/examples.ts';
+import { Folder, FolderOpen, History } from 'lucide-react';
+import { examples, loadExample, origin, preview, type Example } from '../lib/examples.ts';
 import { catalog, downloadLibrary } from '../lib/libraries.ts';
 import {
   ask,
@@ -31,7 +32,7 @@ function FilePicker({ label, accept, onPick }: { label: string; accept: string; 
   const input = useRef<HTMLInputElement>(null);
   return (
     <>
-      <button className="quiet" onClick={() => input.current!.click()}>
+      <button type="button" className="quiet" onClick={() => input.current!.click()}>
         {label}
       </button>
       <input
@@ -51,7 +52,31 @@ function FilePicker({ label, accept, onPick }: { label: string; accept: string; 
 
 const bytesOf = async (file: File) => new Uint8Array(await file.arrayBuffer());
 
-function Projects() {
+function matches(query: string, ...fields: string[]) {
+  const text = fields.join(' ').toLowerCase();
+  return query
+    .toLowerCase()
+    .trim()
+    .split(/\s+/)
+    .every((word) => text.includes(word));
+}
+
+function Projects({ samples = false }: { samples?: boolean }) {
+  const [query, setQuery] = useState('');
+  const [folder, setFolder] = useState('');
+  const [sort, setSort] = useState('recent');
+  const [opening, setOpening] = useState(false);
+  const groups = [...new Set(examples.map((example) => example.group))];
+  const filtered = examples.filter((e) => (!folder || e.group === folder) && matches(query, e.title, e.group, e.file, origin(e)));
+  const openExample = (example: Example) =>
+    attempt(async () => {
+      setOpening(true);
+      try {
+        await createProject(example.title, await loadExample(example, true), example.file, true);
+      } finally {
+        setOpening(false);
+      }
+    });
   const { host, project } = useApp();
   const [list, setList] = useState<ProjectInfo[]>();
   const [name, setName] = useState('');
@@ -80,85 +105,146 @@ function Projects() {
     if (!Object.keys(files).some(isSource)) throw Error('The archive has no .scad files.');
     await createProject(folder ?? file.name.replace(/\.zip$/i, ''), files);
   };
+  const recent = list?.filter((info) => matches(query, info.name, info.location ?? ''));
+  if (sort === 'name') recent?.sort((a, b) => a.name.localeCompare(b.name));
+  const browse = (examplesOnly: boolean, group = '') => {
+    setQuery('');
+    setFolder(group);
+    useApp.setState({ dialog: examplesOnly ? 'examples' : 'projects' });
+  };
   return (
-    <Dialog title="Projects" onClose={close}>
-      <form
-        className="row"
-        onSubmit={(event) => {
-          event.preventDefault();
-          void create();
-        }}
-      >
-        <input
-          aria-label="Name of the new project"
-          placeholder="Name of a new project"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-        />
-        <button className="primary">Create</button>
-        <FilePicker label="Import .scad or .zip" accept=".scad,.zip" onPick={importFile} />
-        {isDesktop && (
-          <button
-            type="button"
-            className="quiet"
-            onClick={() => {
-              close();
-              execute('open-folder');
-            }}
-          >
-            Open folder
+    <Dialog title={samples ? 'Examples' : 'Projects'} wide onClose={close}>
+      <div className="project-browser">
+        <nav aria-label="Project folders">
+          <button aria-pressed={!samples} onClick={() => browse(false)}>
+            <History size={16} />
+            Recent projects
           </button>
-        )}
-      </form>
-      <ul className="list">
-        {list?.map((info) => (
-          <li key={info.id}>
-            <button className="main" onClick={() => attempt(() => openProject(info.id))}>
-              <strong>{info.name}</strong>
-              <span>{info.location ?? new Date(info.modified).toLocaleString()}</span>
+          <button aria-pressed={samples && !folder} onClick={() => browse(true)}>
+            <FolderOpen size={16} />
+            Examples<small>{examples.length}</small>
+          </button>
+          {groups.map((group) => (
+            <button className="subfolder" key={group} aria-pressed={samples && folder === group} onClick={() => browse(true, group)}>
+              <Folder size={14} />
+              {group}
             </button>
-            {host.renameProject && (
-              <button className="quiet" onClick={() => rename(info)}>
-                Rename
-              </button>
+          ))}
+        </nav>
+        <div className="browser-view">
+          <div className="row">
+            <input
+              type="search"
+              aria-label={samples ? 'Search examples' : 'Search projects'}
+              placeholder={samples ? 'Search examples in ' + (folder || 'all folders') : 'Search projects by name or path'}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key !== 'Enter') return;
+                if (samples && filtered.length === 1 && !opening) void openExample(filtered[0]!);
+                if (!samples && recent?.length === 1) void attempt(() => openProject(recent[0]!.id));
+              }}
+            />
+            {!samples && (
+              <select aria-label="Sort projects" value={sort} onChange={(event) => setSort(event.target.value)}>
+                <option value="recent">Recent first</option>
+                <option value="name">Name A–Z</option>
+              </select>
             )}
-            {info.id !== project?.id && (
-              <button className="quiet" onClick={() => forget(info)}>
-                {isDesktop ? 'Remove' : 'Delete'}
-              </button>
-            )}
-          </li>
-        ))}
-      </ul>
-      {!isDesktop && (
-        <p className="note">Projects are stored in this browser only. Save important ones as ZIP, or make a backup in the settings.</p>
-      )}
-    </Dialog>
-  );
-}
-
-function Examples() {
-  const open = (example: Example) =>
-    attempt(async () => {
-      await createProject(example.title, await loadExample(example), example.file);
-    });
-  return (
-    <Dialog title="Examples" wide onClose={close}>
-      {[...Map.groupBy(examples, (example) => example.group)].map(([group, members]) => (
-        <section key={group}>
-          <h3>{group}</h3>
-          <div className="tiles">
-            {members.map((example) => (
-              <button key={example.file} onClick={() => open(example)}>
-                {example.title}
-              </button>
-            ))}
           </div>
-        </section>
-      ))}
-      <p className="note">
-        Each example opens as a new project. Except for the first, they come with OpenSCAD and are in the public domain (CC0).
-      </p>
+          {samples ? (
+            <>
+              <div className="browser-caption">
+                Examples / {folder || 'All projects'} · {filtered.length}
+              </div>
+              <div className="tiles" key={folder + query}>
+                {filtered.map((example) => (
+                  <button
+                    disabled={opening}
+                    key={example.file}
+                    aria-label={example.title}
+                    title={'Open a copy of ' + example.file}
+                    onClick={() => openExample(example)}
+                  >
+                    <img src={preview(example)} alt="" />
+                    <strong>
+                      <Folder size={14} />
+                      {example.title}
+                    </strong>
+                    <small>{example.file}</small>
+                  </button>
+                ))}
+                {!filtered.length && <p>No matching examples.</p>}
+              </div>
+              <p className="note">
+                {isDesktop ? 'Open a copy in Documents / Maker Workbox SCAD Examples.' : 'Open an editable copy in this browser.'} Each copy includes
+                a preview and the CC0 license. Sources include OpenSCAD and Maker Workbox SCAD.
+              </p>
+            </>
+          ) : (
+            <>
+              <form
+                className="row"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void create();
+                }}
+              >
+                <input
+                  aria-label="Name of the new project"
+                  placeholder="Name of a new project"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                />
+                <button className="primary">Create</button>
+                <FilePicker label="Import .scad or .zip" accept=".scad,.zip" onPick={importFile} />
+                {isDesktop && (
+                  <button
+                    type="button"
+                    className="quiet"
+                    onClick={() => {
+                      close();
+                      execute('open-folder');
+                    }}
+                  >
+                    Open folder
+                  </button>
+                )}
+              </form>
+              <div className="browser-caption">Recent projects</div>
+              <ul className="list project-results">
+                {recent?.length === 0 && <li>{query ? 'No matching projects.' : 'No recent projects.'}</li>}
+                {recent?.map((info) => (
+                  <li key={info.id} className={info.id === project?.id ? 'selected' : undefined}>
+                    <button className="main" onClick={() => attempt(() => openProject(info.id))}>
+                      <strong>
+                        {info.name}
+                        {info.id === project?.id && <small> · Current</small>}
+                      </strong>
+                      <span>{info.location ?? new Date(info.modified).toLocaleString()}</span>
+                    </button>
+                    {host.renameProject && (
+                      <button className="quiet" onClick={() => rename(info)}>
+                        Rename
+                      </button>
+                    )}
+                    {info.id !== project?.id && (
+                      <button className="quiet" onClick={() => forget(info)}>
+                        {isDesktop ? 'Forget' : 'Delete'}
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {!isDesktop && (
+                <p className="note">
+                  Projects are stored in this browser only. Save important ones as ZIP, or make a backup in the settings.
+                </p>
+              )}
+            </>
+          )}
+        </div>
+      </div>
     </Dialog>
   );
 }
@@ -396,58 +482,88 @@ function SettingsDialog() {
       <input type="checkbox" checked={settings[key]} onChange={(event) => changeSettings({ [key]: event.target.checked })} /> {label}
     </label>
   );
+  const [query, setQuery] = useState('');
+  const rows: [string, string, React.ReactNode][] = [
+    [
+      'Appearance',
+      'Theme system light dark',
+      <label>
+        Theme
+        <select value={settings.theme} onChange={(event) => changeSettings({ theme: event.target.value as Settings['theme'] })}>
+          <option value="system">Same as the system</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>,
+    ],
+    [
+      'Appearance',
+      'Colour color of models',
+      <label>
+        Colour of models
+        <input type="color" value={settings.modelColor} onChange={(event) => changeSettings({ modelColor: event.target.value })} />
+      </label>,
+    ],
+    [
+      'Editor',
+      'Text size font',
+      <label>
+        Text size
+        <input
+          type="number"
+          min={9}
+          max={28}
+          value={settings.fontSize}
+          onChange={(event) => event.target.valueAsNumber >= 9 && changeSettings({ fontSize: Math.min(28, event.target.valueAsNumber) })}
+        />
+      </label>,
+    ],
+    ['Editor', 'Wrap long lines', check('wrapLines', 'Wrap long lines')],
+    ['Editor', 'Preview while typing live auto run', check('autoRun', 'Preview while typing')],
+    ['Editor', 'Show handles for the call at the cursor gizmo', check('followCode', 'Show handles for the call at the cursor')],
+    [
+      'View',
+      'Zoom speed mouse wheel',
+      <label>
+        Zoom speed
+        <input
+          type="range"
+          min={0.25}
+          max={3}
+          step={0.25}
+          value={settings.zoomSpeed}
+          onChange={(event) => changeSettings({ zoomSpeed: event.target.valueAsNumber })}
+        />
+      </label>,
+    ],
+    ['View', 'Without perspective orthographic projection', check('orthographic', 'Without perspective')],
+    ['View', 'Edges outlines', check('edges', 'Edges')],
+    ['View', 'Grid', check('grid', 'Grid')],
+    ['View', 'Axes xyz', check('axes', 'Axes')],
+    ['View', 'Wireframe', check('wireframe', 'Wireframe')],
+    ['Panels', 'Files sidebar outline', check('showSidebar', 'Files and outline')],
+    ['Panels', 'Parameters customizer', check('showParameters', 'Parameters')],
+    ['Panels', 'Console messages', check('showConsole', 'Console')],
+  ];
+  if (host.platform === 'web' && embedded === undefined) rows.push(['Data', 'Back up backup restore all projects', <Backup />]);
+  const filtered = rows.filter(([group, key]) => matches(query, group, key));
   return (
     <Dialog title="Settings" onClose={close}>
+      <input
+        type="search"
+        aria-label="Search settings"
+        placeholder="Search settings"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+      />
       <div className="settings">
-        <h3>Appearance</h3>
-        <label>
-          Theme
-          <select value={settings.theme} onChange={(event) => changeSettings({ theme: event.target.value as Settings['theme'] })}>
-            <option value="system">Same as the system</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
-        <label>
-          Colour of models
-          <input type="color" value={settings.modelColor} onChange={(event) => changeSettings({ modelColor: event.target.value })} />
-        </label>
-        <h3>Editor</h3>
-        <label>
-          Text size
-          <input
-            type="number"
-            min={9}
-            max={28}
-            value={settings.fontSize}
-            onChange={(event) => event.target.valueAsNumber >= 9 && changeSettings({ fontSize: Math.min(28, event.target.valueAsNumber) })}
-          />
-        </label>
-        {check('wrapLines', 'Wrap long lines')}
-        {check('autoRun', 'Preview while typing')}
-        {check('followCode', 'Show handles for the call at the cursor')}
-        <h3>View</h3>
-        <label>
-          Zoom speed
-          <input
-            type="range"
-            min={0.25}
-            max={3}
-            step={0.25}
-            value={settings.zoomSpeed}
-            onChange={(event) => changeSettings({ zoomSpeed: event.target.valueAsNumber })}
-          />
-        </label>
-        {check('orthographic', 'Without perspective')}
-        {check('edges', 'Edges')}
-        {check('grid', 'Grid')}
-        {check('axes', 'Axes')}
-        {host.platform === 'web' && embedded === undefined && (
-          <>
-            <h3>Data</h3>
-            <Backup />
-          </>
-        )}
+        {!filtered.length && <p>No settings match your search.</p>}
+        {filtered.map(([group, key, control], i) => (
+          <Fragment key={key}>
+            {filtered[i - 1]?.[0] !== group && <h3>{group}</h3>}
+            {control}
+          </Fragment>
+        ))}
       </div>
       <button className="quiet" onClick={() => changeSettings(defaultSettings)}>
         Reset all settings
@@ -637,7 +753,7 @@ export function Questions() {
 export function Dialogs() {
   const dialog = useApp((state) => state.dialog);
   if (dialog === 'projects') return <Projects />;
-  if (dialog === 'examples') return <Examples />;
+  if (dialog === 'examples') return <Projects samples />;
   if (dialog === 'libraries') return <Libraries />;
   if (dialog === 'reference') return <Reference />;
   if (dialog === 'share') return <Share />;

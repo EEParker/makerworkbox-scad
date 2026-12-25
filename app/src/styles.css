@@ -1366,21 +1366,164 @@ main {
   color: inherit;
   background: var(--accent-soft);
 }
+.project-browser {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  gap: 16px;
+  height: min(550px, calc(100dvh - 110px));
+  min-height: 220px;
+}
+.project-browser nav {
+  border-right: 1px solid var(--line);
+  padding-right: 10px;
+  overflow: auto;
+}
+.project-browser nav button {
+  border-radius: 5px;
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 7px;
+  gap: 7px;
+  height: 34px;
+}
+.project-browser nav small {
+  margin-left: auto;
+}
+.project-browser nav .subfolder {
+  padding-left: 20px;
+  color: var(--muted);
+}
+.project-browser nav button:hover {
+  background: var(--sunken);
+}
+.project-browser nav button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.browser-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 10px;
+}
+.browser-caption {
+  font-size: 14px;
+  font-weight: 600;
+}
+.project-results,
+.tiles {
+  overflow: auto;
+  flex: 1;
+  min-height: 100px;
+  scrollbar-gutter: stable;
+}
+.project-results small,
+.tiles small {
+  color: var(--muted);
+  font-weight: 400;
+}
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 5px;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 10px;
+  align-content: start;
 }
 .tiles button {
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  white-space: normal;
+  padding: 0 0 8px;
+  overflow: hidden;
+  gap: 3px;
+  border-radius: 6px;
   background: var(--raised);
   border: 1px solid var(--line);
 }
-.tiles button:hover {
+.tiles img {
+  width: 100%;
+  aspect-ratio: 360/224;
+  object-fit: cover;
+  background: #292f38;
+}
+.tiles strong,
+.tiles small {
+  margin: 0 9px;
+  overflow-wrap: anywhere;
+}
+.tiles strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+}
+.tiles svg {
+  color: var(--brass);
+  flex: none;
+}
+.tiles button:hover,
+.tiles button:focus-visible {
   border-color: var(--accent);
   color: var(--accent);
+}
+.filter-files {
+  width: calc(100% - 16px);
+  margin: 3px 8px 6px;
+}
+.file .more {
+  opacity: 1;
+  color: var(--muted);
+}
+.project-button b {
+  font-weight: 600;
+  border-right: 1px solid var(--line);
+  padding-right: 7px;
+}
+.project-button > span:not(.unsaved) {
+  max-width: clamp(68px, 16vw, 180px);
+  color: var(--muted);
+}
+.toolbar .menu:has(.project-button) {
+  min-width: 0;
+}
+.toolbar .project-button {
+  min-width: 0;
+}
+.toolbar .menu:has(.project-button) .menu-list {
+  min-width: 245px;
+}
+@media (max-width: 1080px) {
+  .browse span {
+    display: none;
+  }
+}
+@media (max-width: 670px) {
+  .project-browser {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    height: auto;
+    gap: 8px;
+  }
+  .project-browser nav {
+    display: flex;
+    overflow: auto;
+    border-right: none;
+  }
+  .project-browser nav button,
+  .project-browser nav .subfolder {
+    width: auto;
+    padding-inline: 7px;
+    flex: none;
+  }
+  .project-results,
+  .tiles {
+    max-height: 48dvh;
+  }
+  .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  }
 }
 .settings {
   display: grid;
