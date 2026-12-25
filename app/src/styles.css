@@ -905,6 +905,18 @@ main {
   stroke: #fff;
   stroke-width: 1.5;
 }
+.part-handles [data-ring] path {
+  pointer-events: stroke;
+  stroke-width: 2;
+}
+.part-handles [data-ring] .dial {
+  pointer-events: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+.part-handles :is([data-ring], [data-scale]) rect {
+  fill: currentColor;
+}
 .part-handles path.reach {
   stroke: transparent;
   stroke-width: 18;

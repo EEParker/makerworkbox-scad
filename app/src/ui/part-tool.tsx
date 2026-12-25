@@ -5,6 +5,7 @@ import { applyChange } from '../editor/changes.ts';
 import { Cancelled, type AdjustReport, type Call, type Handle, type Made, type Selection, type Vec3 } from '../host/types.ts';
 import { askModel, attempt, goTo, mainFile, runModel, textForEditor, useApp } from '../store.ts';
 import { rowsOf, rowsTo, stayHere } from '../selection.ts';
+import { angleStep, rotationRing, snappedAngle, turn, type Ring } from '../viewport/ring.ts';
 import { axisColors, type Surface, type Viewport } from '../viewport/viewport.ts';
 import { stepFor, tidy } from '../lib/values.ts';
 import { IconButton } from './controls.tsx';
@@ -135,7 +136,7 @@ class PartEditor {
     try {
       const { selection, ...run } = await this.#ask(request);
       if (session !== this.#session) return;
-      const own = selection.parts.filter(({ moves }) => moves.length).at(-1);
+      const own = selection.parts.filter(({ moves, transform }) => moves.length || transform).at(-1);
       const place = selection.parts.at(-1)?.place;
       const problem = place
         ? `This part comes from line ${place.line} of ${place.path}. Open that file to change it.`
@@ -262,14 +263,24 @@ function usePart(editor: PartEditor) {
 
 const moved = (point: Vec3, by: Vec3, share = 1) => point.map((value, axis) => value + by[axis]! * share) as Vec3;
 
-/** Arrows and squares on the selected part. Dragging them changes the numbers in the code. */
+/** Axis arrows, rotation rings and sizing boxes on the selected part. Dragging them changes the numbers in the code. */
 export function PartHandles({ viewport, editor }: { viewport: Viewport; editor: PartEditor }) {
   const { part, values, isReady } = usePart(editor);
   const root = useRef<SVGSVGElement>(null);
   const label = useRef<HTMLSpanElement>(null);
+  const [snap, setSnap] = useState(5);
   const [active, setActive] = useState<string>();
-  const drag = useRef<{ handle: Handle; pointer: number; value: number; from: number; session: number }>(undefined);
+  const drag = useRef<{
+    handle: Handle;
+    pointer: number;
+    value: number;
+    from: number;
+    session: number;
+    rotation?: { ring: Ring; angle: number; step: number };
+  }>(undefined);
 
+  const rotating = part?.transform === 'rotate';
+  const scaling = part?.transform === 'scale';
   const valueOf = ({ name, value }: Handle) => values[name] ?? value;
   // What was dragged since the last answer.
   const shift = (part?.moves ?? []).reduce<Vec3>((sum, move) => moved(sum, move.along, valueOf(move) - move.value), [0, 0, 0]);
@@ -281,6 +292,25 @@ export function PartHandles({ viewport, editor }: { viewport: Viewport; editor: 
       const svg = root.current;
       if (!svg || !part) return;
       const isVisible = (point: Vec3) => viewport.scaleAt(point) > 0;
+      if (rotating) {
+        const rotation = drag.current?.rotation;
+        part.sizes.forEach((handle, i) => {
+          const group = svg.querySelector<SVGGElement>(`[data-ring="${i}"]`)!;
+          const selected = active === handle.name;
+          const ring = (selected && rotation?.ring) || rotationRing(viewport, handle);
+          group.style.display = ring && (!active || selected) ? '' : 'none';
+          if (!ring) return;
+          for (const line of group.querySelectorAll('.line,.reach')) line.setAttribute('d', ring.path);
+          const zero = rotation ? drag.current!.from - drag.current!.value : handle.name === 'Z' ? 0 : 45;
+          const angle = valueOf(handle);
+          group.querySelector('.dial')!.setAttribute('d', selected ? ring.dial(zero, angle) : '');
+          const tip = ring.point(zero + angle);
+          group.querySelector('rect')!.setAttribute('transform', `translate(${tip.x} ${tip.y})`);
+          if (selected) label.current!.style.transform = `translate(${tip.x + 14}px, ${tip.y - 26}px)`;
+        });
+        label.current!.hidden = !active;
+        return;
+      }
       const corners = part.corners.map((corner) => moved(corner, shift));
       const outline = corners.flatMap((from, i) =>
         [1, 2, 4].flatMap((bit) => {
@@ -344,10 +374,17 @@ export function PartHandles({ viewport, editor }: { viewport: Viewport; editor: 
     return () => window.removeEventListener('keydown', stop);
   }, [editor, isReady]);
 
-  if (!part?.moves.length) return null;
+  if (!part || (!part.moves.length && !part.sizes.length)) return null;
 
-  const stepOf = (handle: Handle) => stepFor(viewport.scaleAt(handle.at) / Math.hypot(...handle.along));
-  const limited = (value: number, step: number, isMove: boolean) => tidy(isMove ? value : Math.max(step, value));
+  const stepOf = (handle: Handle) => {
+    if (rotating) return 1;
+    const step = stepFor(viewport.scaleAt(handle.at) / Math.hypot(...handle.along));
+    return scaling ? Math.min(step, Math.abs(handle.value) / 2) : step;
+  };
+  const limited = (value: number, step: number, isMove: boolean, initial: number) => {
+    if (scaling) return tidy(initial < 0 ? Math.min(-step, value) : Math.max(step, value));
+    return tidy(isMove || rotating ? value : Math.max(step, value));
+  };
   const positionOf = (event: PointerEvent) => {
     const { left, top } = root.current!.getBoundingClientRect();
     return [event.clientX - left, event.clientY - top] as const;
@@ -355,29 +392,58 @@ export function PartHandles({ viewport, editor }: { viewport: Viewport; editor: 
   const events = (handle: Handle, isMove: boolean) => ({
     role: 'slider',
     tabIndex: 0,
-    'aria-label': isMove ? `Move along ${handle.name}` : handle.name,
+    'aria-label': isMove
+      ? `Move along ${handle.name}`
+      : rotating
+        ? `Rotate ${handle.name}`
+        : scaling
+          ? `Scale ${handle.name}`
+          : handle.name,
     'aria-valuenow': valueOf(handle),
     'aria-disabled': !isReady,
     onPointerDown: (event: PointerEvent<SVGGElement>) => {
       if (!isReady || event.button !== 0 || drag.current) return;
-      const from = viewport.slide(handle, ...positionOf(event));
+      const ring = rotating ? rotationRing(viewport, handle) : undefined;
+      const from = rotating ? ring?.sample(...positionOf(event))?.angle : viewport.slide(handle, ...positionOf(event));
       if (from === undefined) return;
       event.currentTarget.setPointerCapture(event.pointerId);
       // The handle stays the one from the start, because each answer has it at another place.
-      drag.current = { handle, pointer: event.pointerId, value: valueOf(handle), from, session: editor.session };
+      setSnap(5);
+      drag.current = {
+        handle,
+        pointer: event.pointerId,
+        value: valueOf(handle),
+        from,
+        session: editor.session,
+        rotation: ring && { ring, angle: from, step: 5 },
+      };
       setActive(handle.name);
     },
     onPointerMove: (event: PointerEvent) => {
       const { current } = drag;
       // After a run or another choice, this handle belongs to other code.
       if (!current || current.pointer !== event.pointerId || current.session !== editor.session) return;
+      if (current.rotation) {
+        const rotation = current.rotation;
+        const sample = rotation.ring.sample(...positionOf(event));
+        if (!sample) return;
+        rotation.angle = turn(rotation.angle, sample.angle, rotation.ring.edgeOn);
+        const step = angleStep(sample.radius, event.shiftKey);
+        if (rotation.step !== step) {
+          rotation.step = step;
+          setSnap(step);
+        }
+        const delta = rotation.angle - current.from;
+        editor.set(handle.name, snappedAngle(current.value, delta, step));
+        return;
+      }
       const to = viewport.slide(current.handle, ...positionOf(event));
       if (to === undefined) return;
       // With Shift the steps are finer.
       const step = stepOf(current.handle) / (event.shiftKey ? 10 : 1);
       const value = Math.round((current.value + to - current.from) / step) * step;
       // A press without a move must not round the number.
-      if (Math.abs(to - current.from) >= step / 2) editor.set(handle.name, limited(value, step, isMove));
+      if (Math.abs(to - current.from) >= step / 2) editor.set(handle.name, limited(value, step, isMove, current.value));
       else if (handle.name in values) editor.set(handle.name, current.value);
     },
     onPointerCancel: (event: PointerEvent) => {
@@ -400,7 +466,7 @@ export function PartHandles({ viewport, editor }: { viewport: Viewport; editor: 
       event.preventDefault();
       const step = stepOf(handle) / (event.shiftKey ? 10 : 1);
       setActive(handle.name);
-      editor.set(handle.name, limited(valueOf(handle) + direction * step, step, isMove));
+      editor.set(handle.name, limited(valueOf(handle) + direction * step, step, isMove, valueOf(handle)));
     },
     onKeyUp: (event: KeyboardEvent) => {
       if (!event.key.startsWith('Arrow')) return;
@@ -412,7 +478,7 @@ export function PartHandles({ viewport, editor }: { viewport: Viewport; editor: 
   return (
     <div className="part-handles" data-ready={isReady}>
       <svg ref={root}>
-        <path className="outline" />
+        {!rotating && <path className="outline" />}
         {part.moves.map((handle, axis) => (
           <g key={handle.name} data-move={axis} style={{ color: axisColors[axis] }} {...events(handle, true)}>
             <path className="reach" />
@@ -420,16 +486,37 @@ export function PartHandles({ viewport, editor }: { viewport: Viewport; editor: 
             <path className="tip" />
           </g>
         ))}
-        {part.sizes.map((handle, i) => (
-          <g key={handle.name} data-size={i} {...events(handle, false)}>
-            <circle className="reach" r={12} />
-            <rect x={-5} y={-5} width={10} height={10} rx={2} />
-          </g>
-        ))}
+        {part.sizes.map((handle, i) =>
+          rotating ? (
+            <g
+              key={'ring' + handle.name}
+              data-ring={i}
+              style={{ color: axisColors['XYZ'.indexOf(handle.name)] ?? 'var(--accent)' }}
+              {...events(handle, false)}
+            >
+              <path className="reach" />
+              <path className="line" />
+              <path className="dial" />
+              <rect x={-5} y={-5} width={10} height={10} rx={1} />
+            </g>
+          ) : (
+            <g
+              key={handle.name}
+              data-size={i}
+              data-scale={scaling || undefined}
+              style={{ color: scaling ? (axisColors['XYZ'.indexOf(handle.name)] ?? 'var(--accent)') : undefined }}
+              {...events(handle, false)}
+            >
+              <circle className="reach" r={12} />
+              <rect x={-5} y={-5} width={10} height={10} rx={2} />
+            </g>
+          ),
+        )}
       </svg>
       <div className="dimensions" aria-hidden>
         <span ref={label} hidden>
-          {current && `${current.name} ${valueOf(current)}`}
+          {current &&
+            `${current.name} ${valueOf(current)}${rotating ? '°' : scaling ? '×' : ''}${drag.current?.rotation ? ' · ' + snap + '°' : ''}`}
         </span>
       </div>
     </div>
@@ -437,11 +524,24 @@ export function PartHandles({ viewport, editor }: { viewport: Viewport; editor: 
 }
 
 /** A number of the part. The view follows while it is typed, and the code when it is done. */
-function NumberField({ editor, handle, value, disabled }: { editor: PartEditor; handle: Handle; value: number; disabled: boolean }) {
+function NumberField({
+  editor,
+  handle,
+  value,
+  disabled,
+  unit,
+}: {
+  unit: string;
+  editor: PartEditor;
+  handle: Handle;
+  value: number;
+  disabled: boolean;
+}) {
   const [text, setText] = useState<string>();
   return (
     <label style={{ color: axisColors['XYZ'.indexOf(handle.name)] }}>
       {handle.name}
+      {unit}
       <input
         type="number"
         step="any"
@@ -474,7 +574,14 @@ export function PartBar({ editor, onClose }: { editor: PartEditor; onClose(): vo
   const files = useApp((state) => state.files);
   const place = partOf({ selection, depth })?.place;
   const field = (handle: Handle) => (
-    <NumberField key={handle.name} editor={editor} handle={handle} value={values[handle.name] ?? handle.value} disabled={!isReady} />
+    <NumberField
+      unit={part?.transform === 'rotate' ? '°' : part?.transform === 'scale' ? '×' : ''}
+      key={handle.name}
+      editor={editor}
+      handle={handle}
+      value={values[handle.name] ?? handle.value}
+      disabled={!isReady}
+    />
   );
   const showCode = () =>
     place &&
@@ -484,14 +591,14 @@ export function PartBar({ editor, onClose }: { editor: PartEditor; onClose(): vo
     });
   return (
     <div className="float-bar" role="group" aria-label="Move and resize">
-      {selection?.parts.map(({ place: { path, line, name }, depth: own, moves }) => (
+      {selection?.parts.map(({ place: { path, line, name }, depth: own, moves, transform }) => (
         <button
           key={own}
           type="button"
           className="choice"
-          title={moves.length ? `Line ${line} of ${path}` : `Line ${line} of ${path}. Open that file to change it.`}
+          title={moves.length || transform ? `Line ${line} of ${path}` : `Line ${line} of ${path}. Open that file to change it.`}
           aria-pressed={own === depth}
-          disabled={!moves.length || !isReady}
+          disabled={(!moves.length && !transform) || !isReady}
           onClick={() => editor.choose(own)}
         >
           {name}
@@ -499,7 +606,7 @@ export function PartBar({ editor, onClose }: { editor: PartEditor; onClose(): vo
       ))}
       {place && files.includes(place.path) && isOwn(place) && <IconButton icon={CodeXml} label="Show the code" onClick={showCode} />}
       <IconButton icon={X} label="Close" onClick={onClose} />
-      {part && <div className="fields">{part.moves.map(field)}</div>}
+      {part && !part.transform && <div className="fields">{part.moves.map(field)}</div>}
       {part && part.sizes.length > 0 && <div className="fields">{part.sizes.map(field)}</div>}
       <p role="status" className={problem ? 'problem' : undefined}>
         {problem ??
@@ -509,6 +616,12 @@ export function PartBar({ editor, onClose }: { editor: PartEditor; onClose(): vo
             'Click a part to move or resize it.'
           ) : part.computed.length ? (
             <>Computed in the code: {part.computed.map(([name, code]) => `${name} = ${code}`).join(', ')}</>
+          ) : part.transform && !part.sizes.length ? (
+            'Edit this transform in the code.'
+          ) : part.transform === 'rotate' ? (
+            'Drag inside the ring for 45° steps, on it for 5°, or outside for 1°. Hold Shift for 0.1°.'
+          ) : part.transform === 'scale' ? (
+            'Drag a box to change the scale factor. Hold Shift for finer steps.'
           ) : (
             'Drag the arrows to move, and the squares to resize. Shift makes the steps finer.'
           ))}

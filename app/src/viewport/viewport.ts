@@ -581,7 +581,7 @@ export class Viewport {
   }
 
   /** The place on a face below a place on the canvas. */
-  onPlane({ plane, fromModel }: FacePlane, x: number, y: number) {
+  onPlane({ plane, fromModel }: { plane: Plane; fromModel: FacePlane['fromModel'] }, x: number, y: number) {
     const hit = this.#caster(x, y).ray.intersectPlane(plane, new Vector3());
     return hit ? fromModel(hit) : undefined;
   }

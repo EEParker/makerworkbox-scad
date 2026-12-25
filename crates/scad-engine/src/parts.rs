@@ -28,6 +28,8 @@ pub struct Part {
     pub corners: Vec<Point3>,
     /// Along X, Y and Z. There are none if the call is in another file than the main one.
     pub moves: Vec<Handle>,
+    /// For rotate and scale, sizes contains angles or factors instead of lengths.
+    pub transform: Option<&'static str>,
     pub sizes: Vec<Handle>,
     /// Sizes that are formulas, with their code.
     pub computed: Vec<(&'static str, String)>,
@@ -49,7 +51,7 @@ pub struct Handle {
     pub name: &'static str,
     pub value: f64,
     pub at: Point3,
-    /// How far the handle moves when the number grows by 1.
+    /// Displacement per unit, or the oriented normal of a rotation ring.
     pub along: Point3,
     slot: Slot,
 }
@@ -115,6 +117,12 @@ impl Engine {
         };
         for handle in part.sizes.iter().filter(|handle| number(handle) != handle.value) {
             let (name, value) = (handle.name, number(handle));
+            if let Some(kind) = part.transform {
+                if !value.is_finite() || (kind == "scale" && value == 0.0) {
+                    return Err(format!("Invalid {kind} value for {name}."));
+                }
+                continue;
+            }
             // One end of a cone can be a point.
             let other = [("Bottom ", "Top "), ("Top ", "Bottom ")]
                 .into_iter()
@@ -240,6 +248,7 @@ impl Engine {
             depth: at + 1 - before,
             corners,
             moves: Vec::new(),
+            transform: None,
             sizes: Vec::new(),
             computed: Vec::new(),
             moved: None,
@@ -252,6 +261,17 @@ impl Engine {
             return Some(part);
         }
         let shape = Shape { text: &file.text, instance, end: to, frame, bounds };
+        if let NodeKind::Transform(matrix) = &node.kind {
+            match instance.name.as_str() {
+                "rotate" => part.transform = Some("rotate"),
+                "scale" => part.transform = Some("scale"),
+                _ => {}
+            }
+            if let Some(kind) = part.transform {
+                shape.transform(kind, matrix, &mut part);
+                return Some(part);
+            }
+        }
         if chain[..at].iter().any(|step| matches!(step.node.kind, NodeKind::Resize { .. })) {
             // That gives the object its size, whatever it is here.
             part.computed.push(("Size", "resize()".into()));
@@ -457,6 +477,98 @@ impl Shape<'_> {
         }
     }
 
+    fn transform(&self, kind: &str, matrix: &Matrix, part: &mut Part) {
+        let rotate = kind == "rotate";
+        let arg = if rotate { self.argument(&["a", "v"], "a") } else { self.argument(&["v"], "v") };
+        let Given::Once(arg) = arg else { return };
+        let min_length = if rotate { 1 } else { 2 };
+        let list = match &arg.value.kind {
+            ExprKind::List(items) if (min_length..=3).contains(&items.len()) && items.iter().all(is_single) => {
+                Some(items.as_slice())
+            }
+            ExprKind::List(_) => return,
+            _ => None,
+        };
+        let items = list.unwrap_or(std::slice::from_ref(&arg.value));
+        let far = [0, 1, 2].map(|i| {
+            let (a, b) = (self.bounds.min[i], self.bounds.max[i]);
+            if a.abs() > b.abs() { a } else { b }
+        });
+        for (i, item) in items.iter().enumerate() {
+            let mut name = if list.is_some() {
+                AXES[i]
+            } else if rotate {
+                "Z"
+            } else {
+                "Factor"
+            };
+            let Some(value) = self.plain(item) else {
+                part.computed.push((if list.is_none() && rotate { "Angle" } else { name }, self.code(item)));
+                continue;
+            };
+            let slot = Slot::Number(bytes(item.span));
+            if !rotate {
+                if value == 0.0 {
+                    continue;
+                }
+                let mut at = far;
+                let mut along = far.map(|v| v / value);
+                if list.is_some() {
+                    for j in 0..3 {
+                        if j != i {
+                            at[j] = (self.bounds.min[j] + self.bounds.max[j]) / 2.0;
+                            along[j] = 0.0;
+                        }
+                    }
+                }
+                part.sizes.push(self.handle(name, value, at, along, slot));
+                continue;
+            }
+            // Euler angles act in X, Y, Z order. Only the later rotations turn each axis.
+            let axis = match (list, i) {
+                (Some(_), 0) => [0, 1, 2].map(|j| matrix[j][0]),
+                (Some(_), 1) => {
+                    if let Some(x) = self.plain(&items[0]) {
+                        // Undo X to recover the Y axis even when Z is computed.
+                        let (s, c) = x.to_radians().sin_cos();
+                        [0, 1, 2].map(|j| matrix[j][1] * c - matrix[j][2] * s)
+                    } else if let Some(z) = items.get(2) {
+                        let Some(z) = self.plain(z) else {
+                            part.computed.push(("Axis", self.code(z)));
+                            continue;
+                        };
+                        let (s, c) = z.to_radians().sin_cos();
+                        [-s, c, 0.0]
+                    } else {
+                        [0., 1., 0.]
+                    }
+                }
+                (None, _) => match self.argument(&["a", "v"], "v") {
+                    Given::Never => [0., 0., 1.],
+                    Given::Often => continue,
+                    Given::Once(v) => {
+                        let Some(axis) = literal_axis(&v.value) else {
+                            part.computed.push(("Axis", self.code(&v.value)));
+                            continue;
+                        };
+                        name = "Angle";
+                        axis
+                    }
+                },
+                _ => [0., 0., 1.],
+            };
+            part.sizes.push(self.ring(name, value, axis, slot));
+        }
+    }
+
+    fn ring(&self, name: &'static str, value: f64, axis: Point3, slot: Slot) -> Handle {
+        // Transform the oriented plane normal by the cofactor matrix, including reflections.
+        let col = |i: usize| [0, 1, 2].map(|j| self.frame[j][i]);
+        let normals = [0, 1, 2].map(|i| scad_geom::cross(col((i + 1) % 3), col((i + 2) % 3)));
+        let along = [0, 1, 2].map(|j| [0, 1, 2].iter().map(|&i| axis[i] * normals[i][j]).sum());
+        Handle { name, value, at: transform_point(&self.frame, [0.; 3]), along, slot }
+    }
+
     /// Handles that change the vector of a `translate()`, or that put a new one in front.
     fn moves(&self, is_move: bool, at: Point3) -> Vec<Handle> {
         let start = bytes(self.instance.name_span).start;
@@ -485,6 +597,16 @@ impl Shape<'_> {
         };
         (0..3).map(handle).collect()
     }
+}
+
+fn literal_axis(expr: &Expr) -> Option<Point3> {
+    let ExprKind::List(coords) = &expr.kind else { return None };
+    let axis = match coords.as_slice() {
+        [x, y] => [number(x)?, number(y)?, 0.],
+        [x, y, z] => [number(x)?, number(y)?, number(z)?],
+        _ => return None,
+    };
+    (axis != [0.; 3]).then_some(axis)
 }
 
 /// Whether an item of a list gives exactly one value, unlike `each` and `for`.

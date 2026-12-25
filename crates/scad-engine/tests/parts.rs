@@ -231,3 +231,47 @@ fn what_cannot_change_says_why() {
     assert_eq!(names(&again(&[1, 0, 0])).last(), Some(&"linear_extrude"));
     assert!(again(&[1, 0, 0, 7]).parts.is_empty());
 }
+
+#[test]
+fn transform_calls_edit_their_own_arguments() {
+    let source = "translate([8,0,0]) rotate([0, 0, 30]) scale([2,3,4]) cube(2);";
+    let m = model(&[("main.scad", source)]);
+    let s = m.engine.select_again(&m.outcome, &[0, 0, 0], &|| false);
+    let rotation = part(&s, "rotate");
+    assert!(rotation.moves.is_empty());
+    assert_eq!(values(rotation), [("X", 0.0), ("Y", 0.0), ("Z", 30.0)]);
+    assert_eq!(rotation.sizes[2].at, [8.0, 0.0, 0.0]);
+    let edit = |name, axis: &str, value| {
+        m.engine.adjust(&m.outcome, &s, part(&s, name).depth, &[(axis.into(), value)]).unwrap().0.apply(source)
+    };
+    assert_eq!(edit("rotate", "Z", -45.0), source.replace("30", "-45"));
+    assert_eq!(edit("scale", "Y", 1.5), source.replace("2,3", "2,1.5"));
+    assert_eq!(change("scale(2) cube(2);", ([1., 1., 4.], UP), "scale", "Factor", 3.), "scale(3) cube(2);");
+}
+
+#[test]
+fn rotation_axes_follow_the_parent_and_preserve_formulas() {
+    let source = "x=15; rotate([x,0,90]) cube(2);";
+    let m = model(&[("main.scad", source)]);
+    let s = m.engine.select_again(&m.outcome, &[0], &|| false);
+    let r = part(&s, "rotate");
+    assert_eq!(values(r), [("Y", 0.), ("Z", 90.)]);
+    assert_eq!(r.computed, [("X", "x".into())]);
+    assert!((r.sizes[0].along[0] + 1.).abs() < 1e-9);
+    let source = "rotate([0,0,90]) rotate(a=20,v=[1,0,0]) cube(2);";
+    let m = model(&[("main.scad", source)]);
+    let s = m.engine.select_again(&m.outcome, &[0, 0], &|| false);
+    let r = part(&s, "rotate");
+    assert_eq!(r.sizes[0].along, [0., 1., 0.]);
+    assert_eq!(
+        m.engine.adjust(&m.outcome, &s, r.depth, &[("Angle".into(), -10.)]).unwrap().0.apply(source),
+        source.replace("20", "-10")
+    );
+    let m = model(&[("main.scad", "v=[1,0,0]; rotate(20,v) cube(2);")]);
+    let s = m.engine.select_again(&m.outcome, &[0], &|| false);
+    assert_eq!(part(&s, "rotate").computed, [("Axis", "v".into())]);
+    assert_eq!(
+        change("scale([-2,1,1]) cube(4,true);", ([1., 1., 2.], UP), "scale", "X", -3.),
+        "scale([-3,1,1]) cube(4,true);"
+    );
+}

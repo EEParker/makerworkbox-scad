@@ -33,8 +33,12 @@ The bar lists the calls around the clicked part. Choose an outer one, such as `d
 | Part | What changes |
 | --- | --- |
 | `cube`, `sphere`, `cylinder`, `linear_extrude` | The numbers of the call. Sizes that were left out are added |
-| Any call with a `translate([..])` around it | The numbers of that `translate` |
+| `rotate` | Drag an axis ring to change the angle in degrees. A single angle turns around Z or the specified axis |
+| `scale` | Drag a box to change its axis factor. A single factor scales all axes together |
+| Any other call with a `translate([..])` around it | The numbers of that `translate` |
 | Any other call | A new `translate([..])` goes before it, and before calls such as `rotate` and `color` that belong to it alone |
+
+To rotate, select `rotate` in the code, outline, or bar. Start dragging on a ring. Move toward the pivot for 45° steps, along the ring for 5°, or beyond it for 1°. Hold Shift for 0.1°. For a ring seen edge-on, drag along its diameter.
 
 - Formulas and names stay. The bar shows sizes that the code computes. A move along an axis with a formula gets its own `translate([..])`.
 - A part of a module or a loop changes in all its copies.

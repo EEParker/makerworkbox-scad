@@ -1005,3 +1005,47 @@ test('does not mix up an old model and new code', async () => {
   await expect.poll(() => status.innerText()).toMatch(/^Click/);
   await expect.poll(() => page.locator('.cm-content').innerText()).toBe('// new\nfillet_edges(1, ">Z and >X")\ncube([40, 30, 12]);');
 });
+
+test('rotation rings snap by radius and scale boxes edit factors', async () => {
+  const source = 'rotate([0,0,0]) scale([1,1,1]) cube([40,30,12], center=true);';
+  await write(source);
+  await expect.poll(size).toEqual([40, 30, 12]);
+  await page.getByRole('button', { name: 'Default view' }).click();
+  await menu('Views', 'Top');
+  const row = (name: string) => page.getByRole('treeitem', { name }).first();
+  const text = () => page.locator('.cm-content').innerText();
+  await page.locator('.cm-line').getByText('rotate', { exact: true }).click();
+  const ring = page.getByRole('slider', { name: 'Rotate Z' });
+  const line = ring.locator('.line');
+  await line.waitFor({ state: 'visible', timeout: 5000 });
+  expect(await page.locator('[data-ring]').count()).toBe(3);
+  expect(await page.locator('[data-move]').count()).toBe(0);
+  const bar = page.getByRole('group', { name: 'Move and resize' });
+  expect(await bar.getByLabel('Z°').inputValue()).toBe('0');
+  const box = (await line.boundingBox())!;
+  const x = box.x + box.width / 2,
+    y = box.y + box.height / 2,
+    r = box.width / 2;
+  await page.mouse.move(x + r, y);
+  await page.mouse.down();
+  const angle = (38 * Math.PI) / 180;
+  for (const [radius, value] of [
+    [0.5, 45],
+    [1, 40],
+    [1.35, 38],
+    [0.5, 45],
+  ] as const) {
+    await page.mouse.move(x + radius * r * Math.cos(angle), y - radius * r * Math.sin(angle));
+    await expect.poll(() => ring.getAttribute('aria-valuenow')).toBe(String(value));
+  }
+  await page.mouse.up();
+  await expect.poll(text).toBe(source.replace('0,0,0', '0,0,45'));
+  await row('scale').click();
+  const scale = page.getByRole('slider', { name: 'Scale X' });
+  await scale.locator('rect').waitFor({ state: 'visible', timeout: 5000 });
+  expect(await page.locator('[data-ring],[data-move]').count()).toBe(0);
+  expect(await bar.getByLabel('X×').inputValue()).toBe('1');
+  await dragHandle('Scale X', 35, -35);
+  await page.mouse.up();
+  await expect.poll(text).toMatch(/^rotate\(\[0,0,45\]\) scale\(\[1\.\d+,1,1\]/);
+});

@@ -181,7 +181,7 @@ export interface Handle {
   name: string;
   value: number;
   at: Vec3;
-  /** How far the handle moves when the number grows by 1. */
+  /** Displacement per unit, or the oriented normal of a rotation ring. */
   along: Vec3;
 }
 
@@ -194,6 +194,8 @@ export interface Made {
   corners: Vec3[];
   /** Along X, Y and Z. There are none if the call is in another file than the one that runs. */
   moves: Handle[];
+  /** For transforms, sizes holds angles or scale factors. */
+  transform: 'rotate' | 'scale' | null;
   sizes: Handle[];
   /** Sizes that are formulas, with their code. */
   computed: [name: string, code: string][];
