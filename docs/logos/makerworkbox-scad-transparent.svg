@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 128 128">
+  <title>Maker Workbox SCAD</title>
+  <defs>
+    <linearGradient id="left" x1="0%" y1="0%" x2="28%" y2="100%">
+      <stop offset="0" stop-color="#73fff0"/>
+      <stop offset="1" stop-color="#15bdc8"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0%" y1="0%" x2="10%" y2="100%">
+      <stop offset="0" stop-color="#34dbe8"/>
+      <stop offset="1" stop-color="#1784d5"/>
+    </linearGradient>
+  </defs>
+  <g id="Mark">
+    <g id="Machined-M">
+      <path id="Left-return" fill="#126d87" d="M37 73.412 50 79V100.494L37 108 35 102V76Z"/>
+      <path id="Right-return" fill="#095069" d="M91 73.412 78 79V100.494L91 108 93 102V76Z"/>
+      <path id="Front-left" fill="url(#left)" d="M17 37 64 57 68 63V86.691L64 89 37 73.412V108L17 96.453Z"/>
+      <path id="Front-right" fill="url(#right)" d="M111 37 64 57V89L91 73.412V108L111 96.453Z"/>
+      <path id="Top-surface" fill="#a2fff2" d="M17 37 31 28.917 64 47.97 97 28.917 111 37 64 64.135Z"/>
+    </g>
+    <g id="Cube">
+      <path id="Cube-left" fill="#ffb02e" d="M44 21 64 16 68 24V53.332L64 55.641 44 44.094Z"/>
+      <path id="Cube-right" fill="#ff7622" d="M84 21 64 16V55.641L84 44.094Z"/>
+      <path id="Cube-top" fill="#ffe399" d="M44 21 64 9.453 84 21 64 32.547Z"/>
+    </g>
+  </g>
+</svg>
