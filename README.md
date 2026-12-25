@@ -18,7 +18,11 @@ Windows is the only system it has been built and tested on so far. The web app a
 
 ## Start
 
-There are no downloads yet. [Build it](docs/building.md) on Windows.
+[Download makerworkbox-scad for Windows x64](https://github.com/EEParker/makerworkbox-scad/releases/latest). Choose the installer or extract the portable ZIP and run `makerworkbox-scad-desktop.exe`. Both use Microsoft Edge WebView2.
+
+Open a SCAD file and select a call in the Outline. Drag a ring to rotate, a face box to resize, or a teal corner to keep proportions. The editor previews each change as you drag. Click the eye beside an operation to hide it temporarily.
+
+You can also [build the app from source](docs/building.md).
 
 | Page | |
 | --- | --- |
