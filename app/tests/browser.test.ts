@@ -62,6 +62,42 @@ const menu = async (button: string, entry: string) => {
   await page.getByRole('menuitem', { name: entry }).click();
 };
 
+test('keeps view options in the compass and separates editing from inspection', async () => {
+  await page.getByRole('group', { name: 'Modeling' }).getByRole('button', { name: 'Move and resize parts' }).waitFor();
+  await page.getByRole('group', { name: 'Inspection' }).getByRole('button', { name: 'Measure' }).waitFor();
+  await menu('View options', 'Isometric');
+  await page.getByRole('button', { name: 'View options' }).click();
+  expect(await page.getByRole('menuitem', { name: 'Orthographic' }).innerText()).toContain('✓');
+  await page.getByRole('menuitem', { name: 'Wireframe' }).click();
+  await page.getByRole('button', { name: 'Ground grid' }).click();
+});
+
+test('imports a public GitHub library by revision and resolves nested includes', async () => {
+  const sha = 'b'.repeat(40);
+  await page.route('https://api.github.com/repos/maker/parts/commits/v2', (route) => route.fulfill({ json: { sha } }));
+  await page.route(`https://api.github.com/repos/maker/parts/git/trees/${sha}?recursive=1`, (route) =>
+    route.fulfill({ json: { truncated: false, tree: [{ path: 'src/box.scad', type: 'blob', mode: '100644', size: 48 }] } }),
+  );
+  await page.route(`https://raw.githubusercontent.com/maker/parts/${sha}/src/box.scad`, (route) =>
+    route.fulfill({ body: 'module block(){cube([9,3,7]);}' }),
+  );
+  await menu('File', 'Libraries');
+  await page.getByText('Add from a ZIP file').waitFor();
+  const input = page.getByLabel('Public GitHub repository');
+  await input.fill('https://example.org/user/repo');
+  await page.getByRole('button', { name: 'Add from GitHub' }).click();
+  await page.getByRole('alert').filter({ hasText: 'Enter a public' }).waitFor();
+  await input.fill('https://github.com/maker/parts.git');
+  await page.getByLabel('Branch, tag, or commit').fill('v2');
+  await page.getByRole('button', { name: 'Add from GitHub' }).click();
+  expect(await page.getByRole('textbox', { name: 'Library folder name' }).inputValue()).toBe('parts');
+  await page.getByRole('button', { name: 'Add library' }).click();
+  await page.getByText('parts', { exact: true }).waitFor();
+  await page.keyboard.press('Escape');
+  await write('include <parts/src/box.scad>\nblock();');
+  await expect.poll(size).toEqual([9, 3, 7]);
+});
+
 test('the first visit shows a model with its size and parameters', async () => {
   expect(await size()).toEqual([63.2, 43.2, 43.2]);
   await expect.poll(() => page.locator('.parameter').count()).toBeGreaterThan(5);
@@ -536,7 +572,7 @@ test('measures faces that are selected in the model, also where a section cuts i
   const readout = page.locator('.readout');
   await page.getByRole('button', { name: 'Default view' }).click();
   await page.getByRole('button', { name: 'Measure', exact: true }).click();
-  await menu('Views', 'Top');
+  await menu('View options', 'Top');
   await canvas.click();
   expect(await readout.innerText()).toContain('Flat face of 1200.0 mm²');
   await page.getByRole('button', { name: 'Look from the other side' }).click();
@@ -544,14 +580,14 @@ test('measures faces that are selected in the model, also where a section cuts i
   expect(await readout.innerText()).toContain('Between the two flat faces');
   expect(await size()).toEqual([0, 0, 12, 12]);
   // A front view shows the distance as a line along Z.
-  await menu('Views', 'Front');
+  await menu('View options', 'Front');
   await expect.poll(() => page.locator('.dimensions span').allInnerTexts()).toEqual(['Z 12.00']);
   await canvas.press('Escape');
   expect(await page.locator('.dimensions').count()).toBe(0);
 
   await page.getByRole('button', { name: 'Look inside with a section' }).click();
   await page.locator('.float-bar').getByRole('button', { name: 'Z', exact: true }).click();
-  await menu('Views', 'Bottom');
+  await menu('View options', 'Bottom');
   await canvas.click();
   expect((await size())[2]).toBe(6);
   await page.getByRole('button', { name: 'Close the section' }).click();
@@ -559,12 +595,12 @@ test('measures faces that are selected in the model, also where a section cuts i
   expect((await size())[2]).toBe(6);
 
   // The highest of many edges counts, not one below it at the same place on screen.
-  await page.getByRole('button', { name: 'Show without perspective' }).click();
+  await menu('View options', 'Orthographic');
   await page.getByRole('button', { name: 'Measure', exact: true }).click();
   await write('for (i = [0 : 7]) translate([0, 0, i * 0.1]) cube([100, 100, 0.05]);');
   await expect.poll(size).toEqual([100, 100, 0.75]);
   await page.getByRole('button', { name: 'Default view' }).click();
-  await menu('Views', 'Top');
+  await menu('View options', 'Top');
   await page.getByRole('button', { name: 'Measure', exact: true }).click();
   const { width, height } = (await canvas.boundingBox())!;
   let x = width / 2;
@@ -595,7 +631,7 @@ test('rounds edges that are selected in the model, and undoes it in one step', a
   await write(source);
   await expect.poll(size).toEqual([40, 30, 12]);
   await page.getByRole('button', { name: 'Default view' }).click();
-  await menu('Views', 'Top');
+  await menu('View options', 'Top');
   const text = () => page.locator('.cm-content').innerText();
   const bar = page.getByRole('form', { name: 'Round or slant edges' });
   const status = bar.getByRole('status');
@@ -652,7 +688,7 @@ test('moves and resizes parts with handles, one undo step each', async () => {
   await write(source);
   await expect.poll(size).toEqual([45, 30, 12]);
   await page.getByRole('button', { name: 'Default view' }).click();
-  await menu('Views', 'Top');
+  await menu('View options', 'Top');
   const text = () => page.locator('.cm-content').innerText();
   const bar = page.getByRole('group', { name: 'Move and resize' });
   const status = bar.getByRole('status');
@@ -700,7 +736,7 @@ test('leaves the code alone when a drag is given up, and says what cannot change
   await write(source);
   await expect.poll(size).toEqual([30, 30, 12]);
   await page.getByRole('button', { name: 'Default view' }).click();
-  await menu('Views', 'Top');
+  await menu('View options', 'Top');
   const text = () => page.locator('.cm-content').innerText();
   const bar = page.getByRole('group', { name: 'Move and resize' });
   const status = bar.getByRole('status');
@@ -763,7 +799,7 @@ test('the outline, the code and the view select the same call', async () => {
   await write(source);
   await expect.poll(size).toEqual([40, 30, 12]);
   await page.getByRole('button', { name: 'Default view' }).click();
-  await menu('Views', 'Top');
+  await menu('View options', 'Top');
   const tree = page.getByRole('tree', { name: 'Outline' });
   const row = (name: string) => tree.getByRole('treeitem', { name });
   const selected = async () =>
@@ -882,7 +918,7 @@ test('draws on a face, and adds the sketch or cuts it out', async () => {
   await write(source);
   await expect.poll(size).toEqual([40, 30, 16.98]);
   await page.getByRole('button', { name: 'Default view' }).click();
-  await menu('Views', 'Top');
+  await menu('View options', 'Top');
   const text = () => page.locator('.cm-content').innerText();
   const bar = page.getByRole('form', { name: 'Draw on a face' });
   const status = bar.getByRole('status');
@@ -952,7 +988,7 @@ test('draws an outline on a side by clicking its corners', async () => {
   await write('cube([40, 30, 20]);');
   await expect.poll(size).toEqual([40, 30, 20]);
   await page.getByRole('button', { name: 'Default view' }).click();
-  await menu('Views', 'Right');
+  await menu('View options', 'Right');
   const bar = page.getByRole('form', { name: 'Draw on a face' });
   const status = bar.getByRole('status');
   await page.getByRole('button', { name: 'Draw a sketch on a face' }).click();
@@ -996,7 +1032,7 @@ test('writes into a closed file with other line ends, at the right place', async
   await menu('Actions for plate.scad', 'Always run this file');
   await page.getByRole('button', { name: 'Close plate.scad' }).click();
   await page.getByRole('button', { name: 'Default view' }).click();
-  await menu('Views', 'Top');
+  await menu('View options', 'Top');
   await expect.poll(() => page.locator('.tab').allInnerTexts()).toEqual(['parts-box.scad']);
   await finished();
   await page.getByRole('button', { name: 'Fillet or chamfer edges' }).click();
@@ -1012,7 +1048,7 @@ test('does not mix up an old model and new code', async () => {
   await write('cube([40, 30, 12]);');
   await expect.poll(size).toEqual([40, 30, 12]);
   await page.getByRole('button', { name: 'Default view' }).click();
-  await menu('Views', 'Top');
+  await menu('View options', 'Top');
   await page.getByRole('switch', { name: 'Live' }).click();
   await write('// new\ncube([40, 30, 12]);');
   await page.getByRole('button', { name: 'Fillet or chamfer edges' }).click();
@@ -1034,7 +1070,7 @@ test('rotation rings snap by radius and scale boxes edit factors', async () => {
   await write(source);
   await expect.poll(size).toEqual([40, 30, 12]);
   await page.getByRole('button', { name: 'Default view' }).click();
-  await menu('Views', 'Top');
+  await menu('View options', 'Top');
   const row = (name: string) => page.getByRole('treeitem', { name }).first();
   const text = () => page.locator('.cm-content').innerText();
   await page.locator('.cm-line').getByText('rotate', { exact: true }).click();
@@ -1081,7 +1117,7 @@ test('resize shows face and corner boxes and edits the selected call', async () 
   await write(source);
   await expect.poll(size).toEqual([40, 30, 12]);
   await page.getByRole('button', { name: 'Default view' }).click();
-  await menu('Views', 'Top');
+  await menu('View options', 'Top');
   await page.locator('.cm-line').getByText('resize', { exact: true }).click();
   await expect.poll(() => page.locator('[data-size]').count()).toBe(14);
   expect(await page.locator('[data-move]').count()).toBe(0);
