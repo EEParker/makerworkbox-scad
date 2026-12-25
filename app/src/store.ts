@@ -705,7 +705,8 @@ export async function runModel(mode: Mode, visibility?: number[][]): Promise<Run
   const version = changes;
   const previous = get().run;
   const hidden =
-    mode === 'preview' ? (visibility ?? (previous.version === version && previous.path === path ? previous.hidden : undefined)) : undefined;
+    visibility ??
+    (mode === 'preview' && previous.mode === mode && previous.version === version && previous.path === path ? previous.hidden : undefined);
   const mine: RunState = { ...previous, status: 'running', mode, startedAt, problem: undefined };
   stale = false;
   set({ run: mine });
@@ -826,7 +827,7 @@ export function stopRun() {
 export function setTime(time: number) {
   set({ time });
   outdateCheck();
-  return runModel('preview');
+  return runModel('preview', []);
 }
 
 export function setOverrides(path: string, overrides: Overrides) {

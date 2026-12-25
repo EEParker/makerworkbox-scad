@@ -283,7 +283,19 @@ impl Service {
                 let selection = self.engine.select_again(&before, nodes, cancelled);
                 let (change, nodes) = self.engine.adjust(&before, &selection, *depth, values)?;
                 let moved = nodes.len() - selection.nodes.len();
-                let (mut reply, (after, files)) = self.preview(files, path, &before, change, settings, cancelled)?;
+                // A translation inserted around a part adds a level to each hidden descendant.
+                let mut next = settings.clone();
+                if moved > 0
+                    && let Some(at) =
+                        selection.parts.iter().find(|p| p.depth == *depth).and_then(|p| p.translation_depth())
+                {
+                    for hidden in &mut next.hidden {
+                        if hidden.starts_with(&selection.nodes[..at]) {
+                            hidden.insert(at, 0);
+                        }
+                    }
+                }
+                let (mut reply, (after, files)) = self.preview(files, path, &before, change, &next, cancelled)?;
                 let selection = self.engine.select_again(&after, &nodes, cancelled);
                 reply.json["selection"] = selection_json(&files, &selection)?;
                 reply.json["depth"] = (depth + moved).into();
@@ -797,6 +809,17 @@ mod tests {
         let part = &reply.json["selection"]["parts"][1];
         assert_eq!((&part["place"]["name"], &part["moves"][1]["value"]), (&json!("cube"), &json!(4.0)));
         assert_eq!(part["place"]["from"], 28);
+    }
+
+    #[test]
+    fn moving_a_parent_keeps_hidden_children_out_of_the_preview() {
+        let source = "union(){ cube(10); translate([20,0,0]) cube(5); }";
+        let reply = ask(
+            source,
+            json!({"op":"adjust","path":"main.scad","hidden":[[0,0]],"nodes":[0],"depth":1,"values":[["X",3]]}),
+        );
+        assert_eq!(reply.json["summary"]["min"], json!([23., 0., 0.]));
+        assert_eq!(reply.json["summary"]["max"], json!([28., 5., 5.]));
     }
 
     #[test]

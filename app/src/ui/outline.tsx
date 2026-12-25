@@ -11,12 +11,12 @@ const keyOf = ({ nodes }: Row) => nodes.join('.');
 
 /** The operations of the model as a tree. Selecting one shows its code and its handles. */
 export function Outline() {
-  const { report, hidden = [], status } = useApp((state) => state.run);
+  const { report, hidden = [], status, mode } = useApp((state) => state.run);
   const hiddenKeys = new Set(hidden.map((nodes) => nodes.join('.')));
   const toggle = (row: Row) => {
     if (!isUpToDate()) return notify('Run the current code before changing visibility.');
     const next = hiddenKeys.has(keyOf(row)) ? hidden.filter((nodes) => nodes.join('.') !== keyOf(row)) : [...hidden, row.nodes];
-    void runModel('preview', next);
+    void runModel(mode, next);
   };
   const path = useApp(({ run }) => run.path);
   const selected = useApp((state) => state.selected);
@@ -79,7 +79,7 @@ export function Outline() {
             className="choice"
             title="Restore all hidden operations. Model exports always include them."
             disabled={status === 'running'}
-            onClick={() => void runModel('preview', [])}
+            onClick={() => void runModel(mode, [])}
           >
             Show all
           </button>

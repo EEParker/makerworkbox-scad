@@ -47,6 +47,13 @@ struct Moved {
     depth: usize,
 }
 
+impl Part {
+    /// Depth where a newly inserted translation wraps this part.
+    pub fn translation_depth(&self) -> Option<usize> {
+        self.moved.map(|moved| moved.depth)
+    }
+}
+
 /// A number that can be changed by dragging.
 #[derive(Clone, Debug)]
 pub struct Handle {

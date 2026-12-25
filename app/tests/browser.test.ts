@@ -1099,3 +1099,12 @@ test('outline eyes hide individual instances without editing code', async () => 
   await page.getByRole('button', { name: 'Show all', exact: true }).click();
   await expect.poll(size).toEqual([40, 10, 10]);
 });
+
+test('eyes keep the active render branch', async () => {
+  await write('if ($preview) cube(8); else cube(16); translate([30,0,0]) cube(4);');
+  await expect.poll(size).toEqual([34, 8, 8]);
+  await page.keyboard.press('F6');
+  await expect.poll(size).toEqual([34, 16, 16]);
+  await page.getByRole('button', { name: 'Hide translate on line 1' }).click();
+  await expect.poll(size).toEqual([16, 16, 16]);
+});
