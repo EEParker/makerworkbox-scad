@@ -1,20 +1,16 @@
 import {
-  Axis3d,
   Box,
   CodeXml,
   FlipHorizontal2,
-  Frame,
   Grid3x3,
   House,
   Move3d,
   Pause,
-  PencilLine,
   PencilRuler,
   Play,
   PrinterCheck,
   Redo2,
   Ruler,
-  Scan,
   SlidersHorizontal,
   SquareRoundCorner,
   SquareSplitHorizontal,
@@ -41,6 +37,8 @@ const millimetres = (value: number) =>
 
 /** Little axes that turn with the view. A click looks along an axis, and dragging turns the view. */
 function Compass({ viewport }: { viewport: Viewport }) {
+  const settings = useApp((state) => state.settings);
+  const glyphs = { X: 'M-3.2 -4.1 3.2 4.1 M3.2 -4.1 -3.2 4.1', Y: 'M-3.4 -4.1 0 0 3.4 -4.1 M0 0V4.1', Z: 'M-3.2 -4.1H3.2L-3.2 4.1H3.2' };
   const root = useRef<SVGSVGElement>(null);
   const drag = useRef<{ pointer: number; isDown: boolean; x: number; y: number; moved: number }>(undefined);
   useEffect(() => {
@@ -65,7 +63,8 @@ function Compass({ viewport }: { viewport: Viewport }) {
     if (drag.current?.pointer === pointerId) drag.current.isDown = false;
   };
   return (
-    <div className="compass">
+    <div className="compass" role="group" aria-label="View">
+      <strong>View</strong>
       <svg
         ref={root}
         viewBox="-46 -46 92 92"
@@ -87,6 +86,7 @@ function Compass({ viewport }: { viewport: Viewport }) {
         onPointerLeave={release}
       >
         <circle className="disc" r={45} />
+        <circle r={4} fill="#88909a" />
         {axisNames.flatMap((name, axis) =>
           [1, -1].map((sign) => (
             <g key={name + sign} data-axis={axis} data-sign={sign} style={{ color: axisColors[axis] }}>
@@ -100,15 +100,52 @@ function Compass({ viewport }: { viewport: Viewport }) {
                   strokeWidth={1.5}
                 />
                 {sign > 0 && (
-                  <text textAnchor="middle" dominantBaseline="central" fill="#fff">
-                    {name}
-                  </text>
+                  <path d={glyphs[name]} fill="none" stroke="white" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" />
                 )}
               </g>
             </g>
           )),
         )}
       </svg>
+      <Menu
+        label="View options"
+        className="icon-button"
+        button={<Box size={16} />}
+        entries={() => [
+          { label: 'Perspective', hint: !settings.orthographic ? '✓' : undefined, onSelect: () => changeSettings({ orthographic: false }) },
+          { label: 'Orthographic', hint: settings.orthographic ? '✓' : undefined, onSelect: () => changeSettings({ orthographic: true }) },
+          {
+            label: 'Isometric',
+            onSelect: () => {
+              changeSettings({ orthographic: true });
+              viewport.orbit.rotation.set(54.735610317, 0, 45);
+              viewport.redraw();
+            },
+          },
+          {
+            label: 'Shaded',
+            hint: !settings.wireframe && !settings.edges ? '✓' : undefined,
+            onSelect: () => changeSettings({ wireframe: false, edges: false }),
+          },
+          {
+            label: 'Shaded with outlines',
+            hint: !settings.wireframe && settings.edges ? '✓' : undefined,
+            onSelect: () => changeSettings({ wireframe: false, edges: true }),
+          },
+          {
+            label: 'Wireframe',
+            hint: settings.wireframe ? '✓' : undefined,
+            onSelect: () => changeSettings({ wireframe: true }),
+          },
+          { label: 'Show axes', hint: settings.axes ? '✓' : undefined, onSelect: () => execute('axes') },
+          { label: 'Fit to view', onSelect: () => execute('fit') },
+          ...(Object.keys(views) as ViewName[]).map((name) => ({
+            label: name.charAt(0).toUpperCase() + name.slice(1),
+            onSelect: () => viewport.look(name),
+          })),
+        ]}
+      />
+      <IconButton icon={Grid3x3} label="Ground grid" active={settings.grid} onClick={() => execute('grid')} />
       <IconButton icon={House} label="Default view" onClick={() => viewport.home()} />
       <IconButton icon={Redo2} label="Look from the other side" onClick={() => viewport.turnAround()} />
     </div>
@@ -392,67 +429,49 @@ export function ModelPane() {
       <canvas ref={canvas} tabIndex={0} aria-label="3D view. Drag to turn, drag with the right button to move, scroll to zoom." />
       {problem && <p className="empty">{problem}</p>}
       <div className="view-tools">
-        <CommandButton id="fit" icon={Scan} />
-        <Menu
-          label="Views"
-          className="icon-button"
-          button={<Box size={16} />}
-          entries={() =>
-            (Object.keys(views) as ViewName[]).map((name) => ({
-              label: name.charAt(0).toUpperCase() + name.slice(1),
-              onSelect: () => viewport?.look(name),
-            }))
-          }
-        />
-        <IconButton
-          icon={Frame}
-          label={settings.orthographic ? 'Show perspective' : 'Show without perspective'}
-          active={settings.orthographic}
-          onClick={() => changeSettings({ orthographic: !settings.orthographic })}
-        />
-        <CommandButton id="edges" icon={PencilLine} active={settings.edges} />
-        <CommandButton id="wireframe" icon={WireframeIcon} active={settings.wireframe} />
-        <CommandButton id="grid" icon={Grid3x3} active={settings.grid} />
-        <CommandButton id="axes" icon={Axis3d} active={settings.axes} />
-        <hr />
-        <IconButton icon={Ruler} label="Measure" active={tool === 'measure'} onClick={() => choose('measure')} />
-        <IconButton
-          icon={SquareSplitHorizontal}
-          label="Look inside with a section"
-          active={section !== undefined}
-          onClick={() => setSection(section ? undefined : { axis: 1, position: 0.5, flip: true })}
-        />
-        <IconButton
-          icon={SquareRoundCorner}
-          label="Fillet or chamfer edges"
-          active={tool === 'edges'}
-          disabled={!isSolid && tool !== 'edges'}
-          onClick={() => choose('edges')}
-        />
-        <IconButton
-          icon={Move3d}
-          label="Move and resize parts"
-          active={tool === 'parts'}
-          disabled={!isSolid && tool !== 'parts'}
-          onClick={() => choose('parts')}
-        />
-        <IconButton
-          icon={PencilRuler}
-          label="Draw a sketch on a face"
-          active={tool === 'sketch'}
-          disabled={!isSolid && tool !== 'sketch'}
-          onClick={() => choose('sketch')}
-        />
-        <IconButton
-          icon={CodeXml}
-          label="Find the code of a surface (Ctrl+click)"
-          active={tool === 'code'}
-          disabled={!isSolid && tool !== 'code'}
-          onClick={() => choose('code')}
-        />
-        <hr />
-        <CommandButton id="check" icon={PrinterCheck} active={settings.showCheck} />
-        <IconButton icon={SlidersHorizontal} label="Parameters" active={settings.showParameters} onClick={() => execute('parameters')} />
+        <div role="group" aria-label="Modeling">
+          <strong>Modeling</strong>
+          <IconButton
+            icon={SquareRoundCorner}
+            label="Fillet or chamfer edges"
+            active={tool === 'edges'}
+            disabled={!isSolid && tool !== 'edges'}
+            onClick={() => choose('edges')}
+          />
+          <IconButton
+            icon={Move3d}
+            label="Move and resize parts"
+            active={tool === 'parts'}
+            disabled={!isSolid && tool !== 'parts'}
+            onClick={() => choose('parts')}
+          />
+          <IconButton
+            icon={PencilRuler}
+            label="Draw a sketch on a face"
+            active={tool === 'sketch'}
+            disabled={!isSolid && tool !== 'sketch'}
+            onClick={() => choose('sketch')}
+          />
+          <IconButton icon={SlidersHorizontal} label="Parameters" active={settings.showParameters} onClick={() => execute('parameters')} />
+        </div>
+        <div role="group" aria-label="Inspection">
+          <strong>Inspection</strong>
+          <IconButton icon={Ruler} label="Measure" active={tool === 'measure'} onClick={() => choose('measure')} />
+          <IconButton
+            icon={SquareSplitHorizontal}
+            label="Look inside with a section"
+            active={section !== undefined}
+            onClick={() => setSection(section ? undefined : { axis: 1, position: 0.5, flip: true })}
+          />
+          <IconButton
+            icon={CodeXml}
+            label="Find the code of a surface (Ctrl+click)"
+            active={tool === 'code'}
+            disabled={!isSolid && tool !== 'code'}
+            onClick={() => choose('code')}
+          />
+          <CommandButton id="check" icon={PrinterCheck} active={settings.showCheck} />
+        </div>
       </div>
       {viewport && measured?.between && <Dimensions viewport={viewport} between={measured.between} />}
       {tool === 'parts' && viewport && editor && <PartHandles viewport={viewport} editor={editor} />}
@@ -471,9 +490,3 @@ export function ModelPane() {
     </section>
   );
 }
-
-const WireframeIcon = ({ size = 16 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinejoin="round">
-    <path d="M12 3 3 19h18zM12 3v16M3 19l9-6 9 6" />
-  </svg>
-);
