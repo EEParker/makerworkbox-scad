@@ -1,0 +1,71 @@
+name: Test published Windows upgrade
+on:
+  workflow_dispatch:
+    inputs:
+      previous:
+        description: Published version to upgrade from
+        required: true
+        default: '0.1.2'
+      installer_sha256:
+        description: Expected SHA-256 from the locally verified previous installer
+        required: true
+        default: '2bc053b6af444e0eddc15ea58dc17d5bd9543fc5ce77b0a5c1590e6eb5a7e2de'
+
+permissions:
+  contents: read
+
+jobs:
+  upgrade:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    env:
+      FROM: ${{ inputs.previous }}
+      EXPECTED_HASH: ${{ inputs.installer_sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --prefix app --ignore-scripts
+      - name: Install previous version on clean runner
+        shell: pwsh
+        run: |
+          if ($env:FROM -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid release version' }
+          $to = (Get-Content app/package.json -Raw | ConvertFrom-Json).version
+          $base = "https://github.com/$env:GITHUB_REPOSITORY/releases"
+          $feed = Invoke-RestMethod "$base/latest/download/latest.json" -TimeoutSec 30
+          if ($feed.version -ne $to -or [version]$to -le [version]$env:FROM) { throw 'Expected a newer published version' }
+          "TO=$to" >> $env:GITHUB_ENV
+          $name = "makerworkbox-scad-$env:FROM-windows-x86_64-setup.exe"
+          $url = "$base/download/v$env:FROM"
+          $installer = Join-Path $env:RUNNER_TEMP $name
+          Invoke-WebRequest "$url/$name" -OutFile $installer -TimeoutSec 90
+          $hash = (Get-FileHash $installer).Hash
+          if ($hash -ne $env:EXPECTED_HASH) { throw 'Installer checksum mismatch' }
+          $setup = Start-Process $installer -ArgumentList '/S' -PassThru -WindowStyle Hidden
+          if (!$setup.WaitForExit(90000) -or $setup.ExitCode -ne 0) { throw 'Installation failed' }
+          $exe = Join-Path $env:LOCALAPPDATA 'makerworkbox-scad/makerworkbox-scad-desktop.exe'
+          if ((Get-Item $exe).VersionInfo.ProductVersion -ne $env:FROM) { throw 'Wrong starting version' }
+          "Installed $env:FROM"
+      - name: Exercise automatic detection, unsaved protection and installation
+        env:
+          RUNNER_KIND: ${{ runner.environment }}
+        run: node app/test-upgrade.mjs
+      - name: Verify automatic restart, installed version and project
+        shell: pwsh
+        run: |
+          $exe = Join-Path $env:LOCALAPPDATA 'makerworkbox-scad/makerworkbox-scad-desktop.exe'
+          for ($i=0; $i -lt 90; $i++) {
+            $app = Get-Process -Name makerworkbox-scad-desktop -ErrorAction SilentlyContinue | Where-Object Path -eq $exe
+            if ($app -and (Get-Item $exe).VersionInfo.ProductVersion -eq $env:TO) { break }
+            Start-Sleep -Seconds 1
+          }
+          if (!$app -or (Get-Item $exe).VersionInfo.ProductVersion -ne $env:TO) { throw 'Updated program did not restart' }
+          Start-Sleep -Seconds 4
+          if ($app.HasExited) { throw 'Restarted program exited' }
+          $model = Get-Content "$env:RUNNER_TEMP/upgrade-test/test.scad" -Raw
+          if ($model -notmatch 'cube\(\[17,11,5\]\);' -or $model -notmatch 'saved before upgrade') { throw 'Project changed' }
+          "Verified restart into $env:TO and saved project"
