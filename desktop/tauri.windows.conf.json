@@ -1,0 +1,6 @@
+{
+  "bundle": {
+    "resources": { "icons/icon.ico": "scad-shortcut.ico" },
+    "windows": { "nsis": { "installerHooks": "desktop-link.nsh" } }
+  }
+}

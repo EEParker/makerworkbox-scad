@@ -44,10 +44,21 @@ Get-ChildItem $Folder -Filter 'makerworkbox-scad*.old' | Remove-Item -ErrorActio
 Copy-Item "$root\app\public\licenses.txt" $Folder
 
 $version = 'main {0}, {1}' -f $commit.Substring(0, 7), (git -C $root show -s --format=%cs HEAD)
-$link = Join-Path ([Environment]::GetFolderPath('Desktop')) 'makerworkbox-scad.lnk'
-$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
-$shortcut.TargetPath = Join-Path $Folder 'makerworkbox-scad-desktop.exe'
+$desktop = [Environment]::GetFolderPath('Desktop')
+$link = Join-Path $desktop 'Maker Workbox SCAD.lnk'
+$legacy = Join-Path $desktop 'makerworkbox-scad.lnk'
+$program = Join-Path $Folder 'makerworkbox-scad-desktop.exe'
+$icon = Join-Path $Folder 'scad-shortcut.ico'
+Copy-Item "$root\desktop\icons\icon.ico" $icon -Force
+$shell = New-Object -ComObject WScript.Shell
+if ((Test-Path -LiteralPath $legacy) -and !(Test-Path -LiteralPath $link) -and $shell.CreateShortcut($legacy).TargetPath -eq $program) {
+    Rename-Item -LiteralPath $legacy -NewName 'Maker Workbox SCAD.lnk'
+}
+$shortcut = $shell.CreateShortcut($link)
+if ((Test-Path -LiteralPath $link) -and $shortcut.TargetPath -ne $program) { throw "Another program uses $link." }
+$shortcut.TargetPath = $program
+$shortcut.IconLocation = "$icon,0"
 $shortcut.WorkingDirectory = $Folder
-$shortcut.Description = "makerworkbox-scad ($version)"
+$shortcut.Description = "Maker Workbox SCAD ($version)"
 $shortcut.Save()
 "Installed $version"
