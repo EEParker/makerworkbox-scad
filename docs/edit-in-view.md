@@ -25,7 +25,7 @@ The code of the call is highlighted, and the view shows its handles and sizes. A
 ## Move and resize parts
 
 1. Choose "Move and resize parts" and click a part.
-2. Drag an arrow to move it, or a square to resize it. Shift makes the steps finer, and Escape gives up. The numbers can be typed in the bar, too.
+2. Drag a face box to resize one dimension or a teal corner to keep proportions. For a shape with both controls, choose **Move** for arrows or **Resize** for boxes. Shift makes the steps finer, and Escape gives up. The numbers can be typed in the bar, too.
 3. Release the mouse. The new numbers are in the code.
 
 The bar lists the calls around the clicked part. Choose an outer one, such as `difference`, to move everything in it.
@@ -34,6 +34,7 @@ The bar lists the calls around the clicked part. Choose an outer one, such as `d
 | --- | --- |
 | `cube`, `sphere`, `cylinder`, `linear_extrude` | The numbers of the call. Sizes that were left out are added |
 | `rotate` | Drag an axis ring to change the angle in degrees. A single angle turns around Z or the specified axis |
+| `resize` | Change the target dimensions. Dragging a corner preserves automatic dimensions |
 | `scale` | Drag a box to change its axis factor. A single factor scales all axes together |
 | Any other call with a `translate([..])` around it | The numbers of that `translate` |
 | Any other call | A new `translate([..])` goes before it, and before calls such as `rotate` and `color` that belong to it alone |

@@ -645,6 +645,7 @@ test('moves and resizes parts with handles, one undo step each', async () => {
   await canvas.click();
   await expect.poll(() => status.innerText()).toBe('Computed in the code: Width = w');
 
+  await bar.getByRole('button', { name: 'Move', exact: true }).click();
   await dragHandle('Move along X', 60, 0);
   // The view shows the change before it is in the code.
   await expect.poll(() => status.innerText()).toMatch(/^translate\(\[\d+, 0, 0\]\)$/);
@@ -661,6 +662,7 @@ test('moves and resizes parts with handles, one undo step each', async () => {
   await bar.getByLabel('Y').press('Enter');
   const moved = `w = 40;\ntranslate([${x}, -7.5, 0]) cube([w, 30, 12]);\nrotate([0, 0, 90]) cube([4, 5, 6]);`;
   await expect.poll(text).toBe(moved);
+  await bar.getByRole('button', { name: 'Resize', exact: true }).click();
   await dragHandle('Depth', 0, -50);
   await page.mouse.up();
   await expect.poll(text).toMatch(/cube\(\[w, (3[1-9]|[4-9]\d)(\.5)?, 12\]\)/);
@@ -723,11 +725,12 @@ test('leaves the code alone when a drag is given up, and says what cannot change
   // The browser can take a drag away.
   await dragHandle('Width', 60, 0);
   await expect.poll(() => status.innerText()).toMatch(/^cube/);
-  await page.getByRole('slider', { name: 'Width' }).dispatchEvent('pointercancel', { pointerId: 1 });
+  await page.getByRole('slider', { name: 'Width', exact: true }).dispatchEvent('pointercancel', { pointerId: 1 });
   await page.mouse.up();
   await expect.poll(() => bar.getByLabel('Width').inputValue()).toBe('30');
   expect(await text()).toBe(source);
 
+  await bar.getByRole('button', { name: 'Move', exact: true }).click();
   // The keys do what the mouse does. The arrow for Z points at the eye here.
   expect(await page.getByRole('slider', { name: 'Move along Z' }).isVisible()).toBe(false);
   await page.getByRole('slider', { name: 'Move along Y' }).press('ArrowRight');
@@ -1045,7 +1048,31 @@ test('rotation rings snap by radius and scale boxes edit factors', async () => {
   await scale.locator('rect').waitFor({ state: 'visible', timeout: 5000 });
   expect(await page.locator('[data-ring],[data-move]').count()).toBe(0);
   expect(await bar.getByLabel('X×').inputValue()).toBe('1');
+  expect(await page.locator('[data-size]').count()).toBe(14);
   await dragHandle('Scale X', 35, -35);
   await page.mouse.up();
   await expect.poll(text).toMatch(/^rotate\(\[0,0,45\]\) scale\(\[1\.\d+,1,1\]/);
+});
+
+test('resize shows face and corner boxes and edits the selected call', async () => {
+  const source = 'resize([40,30,12]) cube(2,center=true);';
+  await write(source);
+  await expect.poll(size).toEqual([40, 30, 12]);
+  await page.getByRole('button', { name: 'Default view' }).click();
+  await menu('Views', 'Top');
+  await page.locator('.cm-line').getByText('resize', { exact: true }).click();
+  await expect.poll(() => page.locator('[data-size]').count()).toBe(14);
+  expect(await page.locator('[data-move]').count()).toBe(0);
+  const text = () => page.locator('.cm-content').innerText();
+  await dragHandle('Proportional corner 8', 32, -24);
+  await page.mouse.up();
+  await expect.poll(async () => (await size())[0]).toBeGreaterThan(40);
+  const [x, y, z] = await size();
+  expect(y).toBeCloseTo(x! * 0.75, 1);
+  expect(z).toBeCloseTo(x! * 0.3, 1);
+  expect(await text()).toMatch(/^resize\(\[.*\]\) cube\(2,center=true\);$/);
+  await dragHandle('Width opposite X', -40, 0);
+  await page.mouse.up();
+  await expect.poll(async () => (await size())[0]).toBeGreaterThan(x!);
+  expect((await size()).slice(1)).toEqual([y, z]);
 });

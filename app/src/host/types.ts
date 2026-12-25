@@ -195,8 +195,9 @@ export interface Made {
   /** Along X, Y and Z. There are none if the call is in another file than the one that runs. */
   moves: Handle[];
   /** For transforms, sizes holds angles or scale factors. */
-  transform: 'rotate' | 'scale' | null;
+  transform: 'rotate' | 'scale' | 'resize' | null;
   sizes: Handle[];
+  automatic: string[];
   /** Sizes that are formulas, with their code. */
   computed: [name: string, code: string][];
 }

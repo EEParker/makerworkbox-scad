@@ -31,6 +31,8 @@ pub struct Part {
     /// For rotate and scale, sizes contains angles or factors instead of lengths.
     pub transform: Option<&'static str>,
     pub sizes: Vec<Handle>,
+    /// Dimensions that follow the leading resize dimension during a proportional drag.
+    pub automatic: Vec<&'static str>,
     /// Sizes that are formulas, with their code.
     pub computed: Vec<(&'static str, String)>,
     /// The statement that moves, which can be around this one.
@@ -117,7 +119,7 @@ impl Engine {
         };
         for handle in part.sizes.iter().filter(|handle| number(handle) != handle.value) {
             let (name, value) = (handle.name, number(handle));
-            if let Some(kind) = part.transform {
+            if let Some(kind @ ("rotate" | "scale")) = part.transform {
                 if !value.is_finite() || (kind == "scale" && value == 0.0) {
                     return Err(format!("Invalid {kind} value for {name}."));
                 }
@@ -250,6 +252,7 @@ impl Engine {
             moves: Vec::new(),
             transform: None,
             sizes: Vec::new(),
+            automatic: Vec::new(),
             computed: Vec::new(),
             moved: None,
             ends: match node.kind {
@@ -261,6 +264,11 @@ impl Engine {
             return Some(part);
         }
         let shape = Shape { text: &file.text, instance, end: to, frame, bounds };
+        if let NodeKind::Resize { size, auto, .. } = &node.kind {
+            part.transform = Some("resize");
+            shape.resize(&mut part, auto.map(|enabled| enabled && size.iter().any(|v| *v > 0.)));
+            return Some(part);
+        }
         if let NodeKind::Transform(matrix) = &node.kind {
             match instance.name.as_str() {
                 "rotate" => part.transform = Some("rotate"),
@@ -477,6 +485,44 @@ impl Shape<'_> {
         }
     }
 
+    fn far(&self) -> Point3 {
+        [0, 1, 2].map(|i| {
+            let (a, b) = (self.bounds.min[i], self.bounds.max[i]);
+            if a.abs() > b.abs() { a } else { b }
+        })
+    }
+
+    fn resize(&self, part: &mut Part, auto: [bool; 3]) {
+        let Given::Once(arg) = self.argument(&["newsize", "auto", "convexity"], "newsize") else { return };
+        let ExprKind::List(items) = &arg.value.kind else {
+            part.computed.push(("Size", self.code(&arg.value)));
+            return;
+        };
+        if !items.iter().all(is_single) {
+            return;
+        }
+        for (axis, item) in items.iter().take(3).enumerate() {
+            let name = ["Width", "Depth", "Height"][axis];
+            let Some(requested) = self.plain(item) else {
+                part.computed.push((name, self.code(item)));
+                continue;
+            };
+            // A zero leaves this dimension implicit. Show its rendered length until edited.
+            let value = if requested > 0.0 { requested } else { self.bounds.size()[axis] };
+            if value <= 0.0 {
+                continue;
+            }
+            let mut at = [0, 1, 2].map(|i| (self.bounds.max[i] + self.bounds.min[i]) / 2.0);
+            if requested <= 0. && auto[axis] {
+                part.automatic.push(name);
+            }
+            at[axis] = self.far()[axis];
+            let mut along = [0.; 3];
+            along[axis] = at[axis] / value;
+            part.sizes.push(self.handle(name, value, at, along, Slot::Number(bytes(item.span))));
+        }
+    }
+
     fn transform(&self, kind: &str, matrix: &Matrix, part: &mut Part) {
         let rotate = kind == "rotate";
         let arg = if rotate { self.argument(&["a", "v"], "a") } else { self.argument(&["v"], "v") };
@@ -490,10 +536,7 @@ impl Shape<'_> {
             _ => None,
         };
         let items = list.unwrap_or(std::slice::from_ref(&arg.value));
-        let far = [0, 1, 2].map(|i| {
-            let (a, b) = (self.bounds.min[i], self.bounds.max[i]);
-            if a.abs() > b.abs() { a } else { b }
-        });
+        let far = self.far();
         for (i, item) in items.iter().enumerate() {
             let mut name = if list.is_some() {
                 AXES[i]

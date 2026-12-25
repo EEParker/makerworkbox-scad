@@ -570,6 +570,7 @@ fn selection_json(files: &dyn FileSource, selection: &Selection) -> Result<Value
             "corners": part.corners,
             "moves": handles(&part.moves),
             "transform": part.transform,
+            "automatic": part.automatic,
             "sizes": handles(&part.sizes),
             "computed": part.computed,
         }));

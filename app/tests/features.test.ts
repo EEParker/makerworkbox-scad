@@ -149,3 +149,24 @@ test('a section cuts a tube in two rings', () => {
   for (let i = 0; i < lines.length; i += 6) length += Math.hypot(lines[i + 3]! - lines[i]!, lines[i + 4]! - lines[i + 1]!);
   expect(length).toBeCloseTo(2 * 32 * Math.sin(Math.PI / 32) * (5 + 3), 3);
 });
+
+test('proportional grips respect the source pivot and automatic resize axes', async () => {
+  const { sizeGrips, gripValues } = await import('../src/viewport/size-grips.ts');
+  const engine = new Engine(module);
+  const select = (source: string) => {
+    engine.files.set('/box.scad', new TextEncoder().encode(source));
+    const { json } = engine.request({ op: 'select', path: '/box.scad', nodes: [0] }) as { json: import('../src/host/types.ts').Selection };
+    return sizeGrips(json.parts[0]!);
+  };
+  const corner = select('cube(20);').at(-1)!;
+  expect(corner.along).toEqual([1, 1, 1]);
+  expect(gripValues(corner, 25)).toEqual([
+    ['Width', 25],
+    ['Depth', 25],
+    ['Height', 25],
+  ]);
+  expect(gripValues(select('resize([40,0,0],auto=true) cube(20);').at(-1)!, 50)).toEqual([['Width', 50]]);
+  const offset = select('resize([20,20,20]) translate([-30,0,0]) cube(20);');
+  expect(offset[1]!.along[0]).toBeGreaterThan(0);
+  expect(select('scale(2) cube(20);').at(-1)!.along).toEqual([20, 20, 20]);
+});

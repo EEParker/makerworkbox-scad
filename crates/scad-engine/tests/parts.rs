@@ -275,3 +275,26 @@ fn rotation_axes_follow_the_parent_and_preserve_formulas() {
         "scale([-3,1,1]) cube(4,true);"
     );
 }
+
+#[test]
+fn resize_edits_dimensions_without_adding_a_translation() {
+    let source = "w=40; resize(newsize=[w,30,0],auto=true) cube([20,10,6],true);";
+    let m = model(&[("main.scad", source)]);
+    let s = m.engine.select_again(&m.outcome, &[0], &|| false);
+    let r = part(&s, "resize");
+    assert!(r.moves.is_empty());
+    assert_eq!(r.automatic, ["Height"]);
+    let offset = model(&[("main.scad", "resize([20,20,20]) translate([-30,0,0]) cube(20);")]);
+    let selected = offset.engine.select_again(&offset.outcome, &[0], &|| false);
+    let width = &part(&selected, "resize").sizes[0];
+    assert_eq!(width.at[0], -30.);
+    assert_eq!(width.along[0], -1.5);
+    assert_eq!(values(r), [("Depth", 30.), ("Height", 12.)]);
+    assert_eq!(r.computed, [("Width", "w".into())]);
+    assert_eq!(
+        m.engine.adjust(&m.outcome, &s, r.depth, &[("Depth".into(), 25.)]).unwrap().0.apply(source),
+        source.replace("30", "25")
+    );
+    assert!(m.engine.adjust(&m.outcome, &s, r.depth, &[("Depth".into(), -1.)]).is_err());
+    assert_eq!(change(source, ([1., 1., 6.], UP), "resize", "Height", 8.), source.replace("30,0", "30,8"));
+}
