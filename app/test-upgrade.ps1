@@ -24,18 +24,23 @@ try {
   function Get-UiElements {
     $window.FindAll([TreeScope]::Descendants,[Condition]::TrueCondition)
   }
-  function Wait-Control([string]$name) {
+  function Wait-Control([string]$name, [switch]$Action) {
     $deadline=(Get-Date).AddSeconds(25)
     do {
-      $control=Get-UiElements | Where-Object { $_.Current.Name -like "$name*" } | Select-Object -First 1
+      $control=Get-UiElements | Where-Object {
+        if ($Action) {
+          $_.Current.Name -eq $name -and $_.Current.ControlType.ProgrammaticName -in @('ControlType.Button','ControlType.MenuItem')
+        } else {
+          ([string]$_.Current.Name).StartsWith($name)
+        }
+      } | Select-Object -First 1
       if ($control) {Write-Host "Found $name"; return $control}
       Start-Sleep -Milliseconds 120
     } while ((Get-Date) -lt $deadline)
     throw "Missing $name"
   }
   function Invoke-Control([string]$name) {
-    Wait-Control $name | Out-Null
-    $control=Get-UiElements | Where-Object { $_.Current.Name -eq $name -and $_.Current.ControlType.ProgrammaticName -in @('ControlType.Button','ControlType.MenuItem') } | Select-Object -First 1
+    $control=Wait-Control $name -Action
     $control.SetFocus()
     Start-Sleep -Milliseconds 150
     [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
