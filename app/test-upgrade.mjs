@@ -23,12 +23,11 @@ const { port } = server.address();
 server.close();
 
 const app = spawn(program, [file], {
-  stdio: ['ignore', 'inherit', 'inherit'],
+  cwd: join(LOCALAPPDATA, 'makerworkbox-scad'),
   env: {
     ...process.env,
     MAKERWORKBOX_SCAD_HOME: join(RUNNER_TEMP, 'scad-settings'),
-    WEBVIEW2_USER_DATA_FOLDER: join(RUNNER_TEMP, 'scad-webview'),
-    WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--disable-gpu --no-first-run --remote-debugging-port=' + port,
+    WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=' + port,
   },
 });
 const exited = once(app, 'exit');
@@ -38,9 +37,10 @@ async function connect() {
   let reason;
   for (let attempt = 0; attempt < 100; attempt++) {
     if (app.exitCode !== null) throw Error('Unexpected app exit: ' + app.exitCode);
-    if (!browser) browser = await chromium.connectOverCDP('http://127.0.0.1:' + port, { timeout: 1500 }).catch(error => {
-      reason = error.message.split('\n')[0];
-    });
+    if (!browser)
+      browser = await chromium.connectOverCDP('http://127.0.0.1:' + port, { timeout: 1500 }).catch((error) => {
+        reason = error.message.split('\n')[0];
+      });
     page = browser?.contexts()[0]?.pages()[0];
     if (page) return;
     await delay(400);
@@ -91,13 +91,26 @@ try {
   console.log('Original process exited with saved contents intact');
 } catch (error) {
   const { execFileSync } = await import('node:child_process');
-  execFileSync('powershell.exe', ['-NoProfile', '-Command', `
-    Get-Process -Id ${app.pid} -ErrorAction SilentlyContinue | Select-Object Id,SessionId,MainWindowTitle,Responding
-    Get-Process msedgewebview2 -ErrorAction SilentlyContinue | Select-Object Id,SessionId,MainWindowTitle,Responding
-    Get-ChildItem "$env:RUNNER_TEMP/scad-webview" -ErrorAction SilentlyContinue | Select-Object Name
+  execFileSync(
+    'powershell.exe',
+    [
+      '-NoProfile',
+      '-Command',
+      `
+    Write-Host 'App window and WebView2 processes'
+    Get-Process -Name makerworkbox-scad-desktop,msedgewebview2 -ErrorAction SilentlyContinue | Format-List Id,SessionId,MainWindowTitle,Responding,CPU | Out-String | Write-Host
+    Add-Type -AssemblyName UIAutomationClient
+    $root = [System.Windows.Automation.AutomationElement]::RootElement
+    $filter = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ProcessIdProperty, [int]${app.pid})
+    $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $filter) | Select-Object -First 8 | ForEach-Object { Write-Host $_.Current.Name }
+    Get-ChildItem "$env:LOCALAPPDATA/com.machinecreators.makerworkbox-scad" -ErrorAction SilentlyContinue | ForEach-Object { Write-Host $_.Name }
     exit 0
-  `], {stdio:'inherit', timeout:10000});
-  console.error(    await page
+  `,
+    ],
+    { stdio: 'inherit', timeout: 10000 },
+  );
+  console.error(
+    await page
       ?.locator('.notice, dialog h2')
       .allTextContents()
       .catch(() => []),
