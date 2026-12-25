@@ -11,7 +11,7 @@ const {
 const read = (file) => readFileSync(file, 'utf8').trim();
 const { version } = JSON.parse(read('app/package.json'));
 const tag = 'v' + version;
-const repository = 'EEParker/makerworkbox-scad';
+const repository = 'MakerWorkbox/makerworkbox-scad';
 const config = JSON.parse(read('desktop/tauri.conf.json'));
 const releases = 'https://github.com/' + repository + '/releases';
 if (

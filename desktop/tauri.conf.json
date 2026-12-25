@@ -31,7 +31,7 @@
   },
   "plugins": {
     "updater": {
-      "endpoints": ["https://github.com/EEParker/makerworkbox-scad/releases/latest/download/latest.json"],
+      "endpoints": ["https://github.com/MakerWorkbox/makerworkbox-scad/releases/latest/download/latest.json"],
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ4RjQ2Mjk0NDYwQzM2OEQKUldTTk5neEdsR0wwMktnelZUWkEzL3NPTEE3MDNQaWZUNXpCWmdPSWluRldXcm1QVWtENkpWMDIK",
       "requireSignedVersion": true,
       "windows": { "installMode": "passive" }

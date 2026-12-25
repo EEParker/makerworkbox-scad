@@ -1,6 +1,6 @@
 # Desktop releases
 
-The [desktop workflow](../.github/workflows/desktop-release.yml) creates a GitHub draft for a stable tag such as `v0.1.1`. Only publishing a release marked **Latest** changes the [update feed](https://github.com/EEParker/makerworkbox-scad/releases/latest/download/latest.json).
+The [desktop workflow](../.github/workflows/desktop-release.yml) creates a GitHub draft for a stable tag such as `v0.1.1`. Only publishing a release marked **Latest** changes the [update feed](https://github.com/MakerWorkbox/makerworkbox-scad/releases/latest/download/latest.json).
 
 | Platform | First install | Update |
 | --- | --- | --- |

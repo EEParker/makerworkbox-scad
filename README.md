@@ -22,7 +22,7 @@ This is an early version. The desktop app has been tested on Windows. Linux and 
 
 ## Start
 
-[Download the latest desktop release](https://github.com/EEParker/makerworkbox-scad/releases/latest). Check the release notes for available platforms. Windows uses the x64 setup EXE and Microsoft Edge WebView2. Linux uses an x64 AppImage. On macOS, choose the DMG for Apple silicon (`aarch64`) or Intel (`x86_64`).
+[Download the latest desktop release](https://github.com/MakerWorkbox/makerworkbox-scad/releases/latest). Check the release notes for available platforms. Windows uses the x64 setup EXE and Microsoft Edge WebView2. Linux uses an x64 AppImage. On macOS, choose the DMG for Apple silicon (`aarch64`) or Intel (`x86_64`).
 
 Starting with 0.1.1, select **Project > Check for updates**. The app also checks at startup once a day and asks before installing. Install 0.1.1 manually if you use 0.1.0. Updater signatures verify the download inside the app. Windows and macOS can still show publisher warnings during installation.
 

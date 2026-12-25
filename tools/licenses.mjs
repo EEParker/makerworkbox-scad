@@ -112,7 +112,7 @@ or (at your option) any later version. It comes without any warranty.
 Built programs contain software under the Apache License 2.0, which fits version 3 but not version 2.
 They are therefore distributed under version 3, whose text follows.
 
-Source code: https://github.com/EEParker/makerworkbox-scad
+Source code: https://github.com/MakerWorkbox/makerworkbox-scad
 
 ${line}
 GNU General Public License, version 3

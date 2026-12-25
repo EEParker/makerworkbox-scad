@@ -23,7 +23,7 @@ import {
 } from '../store.ts';
 import { Dialog } from './controls.tsx';
 
-const repository = 'github.com/EEParker/makerworkbox-scad';
+const repository = 'github.com/MakerWorkbox/makerworkbox-scad';
 
 const close = () => useApp.setState({ dialog: undefined });
 
