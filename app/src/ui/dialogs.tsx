@@ -570,7 +570,7 @@ function SettingsDialog() {
       </button>
       <p className="note">
         <a href={`${import.meta.env.BASE_URL}licenses.txt`} target="_blank" rel="noreferrer">
-          Licence of this app, and of the software and fonts in it
+          AGPLv3 or later and third-party notices
         </a>
         . Source code:{' '}
         {host.platform === 'web' ? (

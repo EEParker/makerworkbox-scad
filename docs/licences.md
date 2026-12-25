@@ -1,8 +1,10 @@
 # Licences
 
-makerworkbox-scad is GPL-2.0-or-later, as OpenSCAD. The text is in [LICENSE](../LICENSE).
+Maker Workbox SCAD is licensed under [AGPL-3.0-or-later](../LICENSE). If you modify the program and let users interact with that version over a network, give those users a prominent, free link to the corresponding source, including your changes and build scripts. Update the source links in the app and notices for your deployment.
 
-Built programs contain Manifold and other software under the Apache License 2.0. That licence fits version 3 of the GPL but not version 2, so distribute built programs under version 3. [licenses.txt](../app/public/licenses.txt) has its text, and the licences of all software and fonts inside. The apps show it too.
+The published v0.1.2 release retains its original license. See the [v0.1.2 notices](https://github.com/MakerWorkbox/makerworkbox-scad/blob/v0.1.2/docs/licences.md).
+
+Manifold and other dependencies keep their own licenses. See [software and font notices](../app/public/licenses.txt).
 
 The sample projects in [app/examples](../app/examples) use [CC0 1.0](../app/examples/COPYING-CC0.txt). Parts box, Sketch with constraints, and Fillets and chamfers come from this project. The other 30 examples come from [OpenSCAD](https://github.com/openscad/openscad/tree/737235573b8d8b0adfb6144ebce3eab2b188abfb/examples). Keep the notices in each source file. The DXF drawing, surface image, and both JSON presets match the files in that collection.
 

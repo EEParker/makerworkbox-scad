@@ -32,5 +32,5 @@ test('the web app starts without a network after the first visit', async () => {
   await expect.poll(async () => (await page.locator('.readout output').allTextContents()).map(Number)).toEqual([20, 20, 6]);
 
   await page.goto(new URL('licenses.txt', page.url()).href);
-  expect(await page.locator('body').innerText()).toContain('GNU General Public License, version 3');
+  expect(await page.locator('body').innerText()).toContain('GNU Affero General Public License, version 3 or later');
 });

@@ -48,6 +48,6 @@ You can also [build the app from source](docs/building.md).
 
 ## Licence
 
-[GPL-2.0-or-later](LICENSE). [More about licences](docs/licences.md).
+[AGPL-3.0-or-later](LICENSE). [More about licences](docs/licences.md).
 
 Copyright (C) 2026 EEParker

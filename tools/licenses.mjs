@@ -106,19 +106,16 @@ writeFileSync(
 Copyright (C) 2026 EEParker
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU
-General Public License as published by the Free Software Foundation, either version 2 of the License,
+Affero General Public License as published by the Free Software Foundation, either version 3 of the License,
 or (at your option) any later version. It comes without any warranty.
-
-Built programs contain software under the Apache License 2.0, which fits version 3 but not version 2.
-They are therefore distributed under version 3, whose text follows.
 
 Source code: https://github.com/MakerWorkbox/makerworkbox-scad
 
 ${line}
-GNU General Public License, version 3
+GNU Affero General Public License, version 3 or later
 ${line}
 
-${readFileSync(join(root, 'tools/licenses/GPL-3.0.txt'), 'utf8').trim()}
+${readFileSync(join(root, 'LICENSE'), 'utf8').trim()}
 
 ${line}
 Software and fonts in this program
