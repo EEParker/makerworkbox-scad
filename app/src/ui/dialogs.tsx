@@ -607,6 +607,7 @@ function Question({ question }: { question: NonNullable<ReturnType<typeof useApp
           answer(value);
         }}
       >
+        {question.details && <p style={{ whiteSpace: 'pre-wrap', maxHeight: '35vh', overflow: 'auto' }}>{question.details}</p>}
         {asksText && <input aria-label={text} value={value} onChange={(event) => setValue(event.target.value)} autoFocus />}
         {options && (
           <select aria-label={text} value={value} onChange={(event) => setValue(event.target.value)}>

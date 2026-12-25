@@ -48,6 +48,7 @@ export interface Notice {
 
 /** Something the user has to decide or type before the app goes on. */
 export interface Question {
+  details?: string;
   text: string;
   /** What the button says. */
   action: string;

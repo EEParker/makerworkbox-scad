@@ -14,6 +14,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const texts = new Map();
 /** Packages that leave out their licence text, and where to find it: in another one, or in tools/licenses. */
 const elsewhere = {
+  'libappindicator-sys': 'libappindicator',
+  dlopen2: 'dlopen2.txt',
+  dlopen2_derive: 'dlopen2.txt',
+  block2: 'objc2.txt',
+  dispatch2: 'objc2.txt',
   'alloc-stdlib': 'alloc-no-stdlib',
   selectors: 'cssparser',
   'webview2-com': 'webview2-rs.txt',
@@ -61,7 +66,9 @@ function addCrates(manifest, platform) {
 }
 
 const crates = new Map();
-addCrates(join(root, 'Cargo.toml'), 'x86_64-pc-windows-msvc');
+for (const target of ['x86_64-pc-windows-msvc', 'x86_64-unknown-linux-gnu', 'aarch64-apple-darwin', 'x86_64-apple-darwin']) {
+  addCrates(join(root, 'Cargo.toml'), target);
+}
 addCrates(join(root, 'wasm/Cargo.toml'), 'wasm32-unknown-unknown');
 for (const [name, { license, folder }] of [...crates].sort(([a], [b]) => a.localeCompare(b))) add(name, license, folder);
 
@@ -81,7 +88,7 @@ add('Liberation fonts', 'OFL-1.1', join(root, 'crates/scad-engine/fonts'));
 
 const missing = [];
 for (const [name, licence] of withoutText) {
-  const source = elsewhere[name.split(' ')[0]];
+  const source = /^objc2[- ]/.test(name) ? 'objc2.txt' : elsewhere[name.split(' ')[0]];
   const own = join(root, 'tools/licenses', source ?? '');
   const text = source?.endsWith('.txt')
     ? readFileSync(own, 'utf8').trim()
@@ -117,6 +124,6 @@ ${line}
 Software and fonts in this program
 ${line}
 
-${parts.join('\n')}`,
+${parts.join('\n').replace(/[ \t]+$/gm, '')}`,
 );
 console.log(`${crates.size} crates, ${visited.size} npm packages, ${texts.size} licence texts`);

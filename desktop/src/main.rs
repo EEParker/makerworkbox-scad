@@ -31,6 +31,7 @@ fn main() -> ExitCode {
     };
     let app = tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(home)
         .manage(engine::Engines::default())
         .manage(watch::Watch::default())

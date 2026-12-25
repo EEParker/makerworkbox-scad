@@ -38,6 +38,9 @@ export function Toolbar() {
 
   const projectMenu = () => [
     { label: 'New project', onSelect: newProject },
+    ...(import.meta.env.MODE === 'desktop'
+      ? [{ label: 'Check for updates', onSelect: () => void import('../host/updates.ts').then(({ checkUpdates }) => checkUpdates()) }]
+      : []),
     ...['projects', 'open-folder', 'export-project', 'share']
       .map((id) => commands.find((command) => command.id === id)!)
       .filter(isAvailable)

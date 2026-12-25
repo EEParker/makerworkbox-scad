@@ -3,5 +3,6 @@
   "identifier": "main",
   "description": "What the user interface may ask of the system, besides the commands of the app",
   "windows": ["main"],
-  "permissions": ["core:event:default", "core:window:allow-set-title", "core:window:allow-destroy"]
+  "permissions": ["core:event:default", "core:window:allow-set-title", "core:window:allow-destroy",
+    "updater:allow-check", "updater:allow-download", "updater:allow-install", "core:resources:allow-close"]
 }

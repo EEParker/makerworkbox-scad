@@ -29,9 +29,17 @@
       "dangerousDisableAssetCspModification": ["style-src"]
     }
   },
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://github.com/EEParker/makerworkbox-scad/releases/latest/download/latest.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ4RjQ2Mjk0NDYwQzM2OEQKUldTTk5neEdsR0wwMktnelZUWkEzL3NPTEE3MDNQaWZUNXpCWmdPSWluRldXcm1QVWtENkpWMDIK",
+      "requireSignedVersion": true,
+      "windows": { "installMode": "passive" }
+    }
+  },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": ["nsis", "appimage", "app", "dmg"],
     "category": "GraphicsAndDesign",
     "shortDescription": "Program solid models with the OpenSCAD language",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"]

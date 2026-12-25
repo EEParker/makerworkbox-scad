@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "rootDirs": ["../wasm/dist", "../wasm/js"],
     "target": "ES2023",
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
     "module": "ESNext",

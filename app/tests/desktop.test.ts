@@ -65,6 +65,12 @@ describe.skipIf(process.platform !== 'win32' || !existsSync(program))('desktop a
     expect(await page.locator('.project-button').innerText()).toContain('bracket');
   });
 
+  test('offers update checks in the project menu', async () => {
+    await page.locator('.project-button').click();
+    await page.getByRole('menuitem', { name: 'Check for updates' }).waitFor({ timeout: 3000 });
+    await page.keyboard.press('Escape');
+  });
+
   test('uses unsaved text and saves with the line ends of the file', async () => {
     await page.locator('.file', { hasText: 'size.scad' }).locator('.file-name').click();
     await write('size = 9;');

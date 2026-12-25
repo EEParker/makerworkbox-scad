@@ -496,7 +496,7 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
 name = "scad-check"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "rayon",
  "scad-geom",
@@ -505,7 +505,7 @@ dependencies = [
 
 [[package]]
 name = "scad-engine"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "fontdb",
  "scad-eval",
@@ -516,7 +516,7 @@ dependencies = [
 
 [[package]]
 name = "scad-eval"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "libm",
  "rustc-hash",
@@ -527,14 +527,14 @@ dependencies = [
 
 [[package]]
 name = "scad-format"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "scad-syntax",
 ]
 
 [[package]]
 name = "scad-geom"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clipper2-rust",
  "harfrust",
@@ -555,7 +555,7 @@ dependencies = [
 
 [[package]]
 name = "scad-language"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "rustc-hash",
  "scad-eval",
@@ -565,7 +565,7 @@ dependencies = [
 
 [[package]]
 name = "scad-service"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "scad-check",
  "scad-engine",
@@ -577,14 +577,14 @@ dependencies = [
 
 [[package]]
 name = "scad-syntax"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "unicode-ident",
 ]
 
 [[package]]
 name = "scad-wasm"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "manifold3d",
  "scad-engine",

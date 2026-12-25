@@ -50,7 +50,10 @@ async function start() {
   } else useApp.setState({ host: (await import('./host/web.ts')).webHost() });
   createRoot(document.getElementById('root')!).render(<App />);
   await openFirst().catch((error: Error) => notify(error.message, 'error'));
-  if (isGuest) (await import('./embed.ts')).startEmbedding();
+  if (import.meta.env.MODE === 'desktop' && import.meta.env.PROD) {
+    void import('./host/updates.ts').then(({ checkUpdates }) => checkUpdates(true));
+  }
+  if (import.meta.env.MODE !== 'desktop' && isGuest) (await import('./embed.ts')).startEmbedding();
   if (import.meta.env.PROD && 'serviceWorker' in navigator && useApp.getState().host.platform === 'web') {
     navigator.serviceWorker.register('./service-worker.js').catch(() => {
       // Without it the app needs a network connection, but it works.

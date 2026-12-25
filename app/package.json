@@ -1,6 +1,6 @@
 {
   "name": "makerworkbox-scad-app",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -24,6 +24,7 @@
     "@fontsource/barlow-semi-condensed": "^5.3.1",
     "@lezer/highlight": "^1.2.5",
     "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-updater": "^2.14.1",
     "fflate": "^0.8.4",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
