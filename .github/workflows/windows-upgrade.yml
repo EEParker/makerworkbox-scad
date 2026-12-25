@@ -25,11 +25,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-          package-manager-cache: false
-      - run: npm ci --prefix app --ignore-scripts
       - name: Install previous version on clean runner
         shell: pwsh
         run: |
@@ -50,13 +45,11 @@ jobs:
           $exe = Join-Path $env:LOCALAPPDATA 'makerworkbox-scad/makerworkbox-scad-desktop.exe'
           if ((Get-Item $exe).VersionInfo.ProductVersion -ne $env:FROM) { throw 'Wrong starting version' }
           "Installed $env:FROM"
-          Get-ChildItem "${env:ProgramFiles(x86)}/Microsoft/EdgeWebView/Application/*/msedgewebview2.exe" | Select-Object FullName
-          Get-Process -Name makerworkbox-scad-desktop -ErrorAction SilentlyContinue | Select-Object Id,MainWindowTitle
-          exit 0
       - name: Exercise automatic detection, unsaved protection and installation
         env:
           RUNNER_KIND: ${{ runner.environment }}
-        run: node app/test-upgrade.mjs
+        shell: pwsh
+        run: ./app/test-upgrade.ps1
       - name: Verify automatic restart, installed version and project
         shell: pwsh
         run: |
