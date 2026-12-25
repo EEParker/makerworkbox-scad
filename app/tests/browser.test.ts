@@ -647,10 +647,12 @@ test('moves and resizes parts with handles, one undo step each', async () => {
 
   await bar.getByRole('button', { name: 'Move', exact: true }).click();
   await dragHandle('Move along X', 60, 0);
-  // The view shows the change before it is in the code.
+  // The editor previews the change before release.
   await expect.poll(() => status.innerText()).toMatch(/^translate\(\[\d+, 0, 0\]\)$/);
-  expect(await text()).toBe(source);
+  expect(await text()).toContain(await status.innerText());
+  expect(await page.locator('.cm-preview-edit').count()).toBeGreaterThan(0);
   await page.mouse.up();
+  await expect.poll(() => page.locator('.cm-preview-edit').count()).toBe(0);
   await expect.poll(text).toMatch(/^w = 40;\ntranslate\(\[\d+, 0, 0\]\) cube\(\[w, 30, 12\]\);\nrotate/);
   const x = Number(await bar.getByLabel('X').inputValue());
   expect(x).toBeGreaterThan(5);
@@ -690,8 +692,10 @@ test('leaves the code alone when a drag is given up, and says what cannot change
   await page.locator('.model-pane canvas').click();
   await dragHandle('Width', 60, 0);
   await expect.poll(() => status.innerText()).toMatch(/^cube/);
+  expect(await text()).not.toBe(source);
   await page.keyboard.press('Escape');
   await page.mouse.up();
+  await expect.poll(text).toBe(source);
   await expect.poll(() => bar.getByLabel('Width').inputValue()).toBe('30');
   // A press without a move changes nothing.
   await dragHandle('Width', 0, 0);
@@ -1041,7 +1045,9 @@ test('rotation rings snap by radius and scale boxes edit factors', async () => {
     await page.mouse.move(x + radius * r * Math.cos(angle), y - radius * r * Math.sin(angle));
     await expect.poll(() => ring.getAttribute('aria-valuenow')).toBe(String(value));
   }
+  await expect.poll(text).toBe(source.replace('0,0,0', '0,0,45'));
   await page.mouse.up();
+  await expect.poll(() => page.locator('.cm-preview-edit').count()).toBe(0);
   await expect.poll(text).toBe(source.replace('0,0,0', '0,0,45'));
   await row('scale').click();
   const scale = page.getByRole('slider', { name: 'Scale X' });

@@ -23,7 +23,7 @@ import { rowsOf, rowsTo, selectAt, stayHere } from '../selection.ts';
 import { assistance, closeSignature, goToDefinition, setFolds } from './assist.ts';
 import { indentation, visible } from './changes.ts';
 import { openscad } from './language.ts';
-import { markCall, selectedCall } from './selected.ts';
+import { markCall, selectedCall, liveEdits, previewEdits } from './selected.ts';
 
 const wrapping = new Compartment();
 /** Marks changes that come from outside the editor. */
@@ -56,6 +56,7 @@ function extensions(path: string, text: string, wrap: boolean): Extension[] {
     highlightSelectionMatches(),
     search({ top: true }),
     selectedCall,
+    liveEdits,
     language,
     wrapping.of(wrap ? EditorView.lineWrapping : []),
     keymap.of([
@@ -126,7 +127,10 @@ export function Editor({ path }: { path: string }) {
     const editor = view.current!;
     if (text === undefined) return;
     if (shown.current !== path) {
-      if (shown.current) states.current.set(shown.current, editor.state);
+      if (shown.current) {
+        if (editor.state.field(liveEdits).size) editor.dispatch({ effects: previewEdits.of([]) });
+        states.current.set(shown.current, editor.state);
+      }
       const known = states.current.get(path);
       editor.setState(known ?? EditorState.create({ doc: text, extensions: extensions(path, text, wrapLines) }));
       shown.current = path;

@@ -511,6 +511,11 @@ main {
   padding: 4px 12px;
   color: var(--muted);
 }
+.cm-preview-edit {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline dotted;
+}
 .cm-selected-call {
   background: var(--accent-soft);
 }

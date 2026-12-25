@@ -1,7 +1,8 @@
 import { CodeXml, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { createStore, useStore } from 'zustand';
-import { applyChange } from '../editor/changes.ts';
+import { liveEdits, previewEdits } from '../editor/selected.ts';
+import { applyChange, visible } from '../editor/changes.ts';
 import { Cancelled, type AdjustReport, type Call, type Handle, type Made, type Selection, type Vec3 } from '../host/types.ts';
 import { askModel, attempt, goTo, mainFile, runModel, textForEditor, useApp } from '../store.ts';
 import { rowsOf, rowsTo, stayHere } from '../selection.ts';
@@ -108,6 +109,7 @@ class PartEditor {
   #start(state: Partial<PartState> = {}) {
     this.#session++;
     this.#tried = undefined;
+    this.#showCode();
     this.viewport.setPreview(undefined);
     this.state.setState({ ...nothing, moving: !!state.selection && this.state.getState().moving, ...state });
   }
@@ -196,6 +198,13 @@ class PartEditor {
     void this.#try().catch(() => {});
   }
 
+  #showCode(answer?: Answer) {
+    const { view, path } = visible;
+    if (!view || !view.state.field(liveEdits, false)) return;
+    const edits = answer && path === answer.change.path && view.state.doc.toString() === answer.before ? answer.change.edits : [];
+    if (edits.length || view.state.field(liveEdits).size) view.dispatch({ effects: previewEdits.of(edits) });
+  }
+
   async #try() {
     const { selection, depth, values } = this.state.getState();
     const session = this.#session;
@@ -204,10 +213,15 @@ class PartEditor {
       const { json: report, answer, preview } = await askForChange<AdjustReport>(request);
       if (session !== this.#session) return;
       this.#tried = { values, answer, report };
+      this.#showCode(answer);
       this.viewport.setPreview(preview);
       this.state.setState({ shown: partOf(report), calls: report.change.calls, problem: undefined });
     } catch (error) {
-      if (session === this.#session && !(error instanceof Cancelled)) this.state.setState({ problem: messageOf(error) });
+      if (session === this.#session && !(error instanceof Cancelled)) {
+        this.#showCode();
+        this.viewport.setPreview(undefined);
+        this.state.setState({ shown: undefined, calls: [], problem: messageOf(error) });
+      }
       throw error;
     }
   }

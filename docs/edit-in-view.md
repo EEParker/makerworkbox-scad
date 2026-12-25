@@ -28,7 +28,7 @@ The code of the call is highlighted, and the view shows its handles and sizes. A
 
 1. Choose "Move and resize parts" and click a part.
 2. Drag a face box to resize one dimension or a teal corner to keep proportions. For a shape with both controls, choose **Move** for arrows or **Resize** for boxes. Shift makes the steps finer, and Escape gives up. The numbers can be typed in the bar, too.
-3. Release the mouse. The new numbers are in the code.
+3. Watch the underlined numbers change in the editor as you drag. Release to apply the edit in one undo step, or press Escape to cancel.
 
 The bar lists the calls around the clicked part. Choose an outer one, such as `difference`, to move everything in it.
 
